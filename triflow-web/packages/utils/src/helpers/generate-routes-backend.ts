@@ -9,7 +9,7 @@ import type {
 import { mapTree } from '@vben-core/shared/utils';
 
 /**
- * 动态生成路由 - 后端方式
+ * Generate routes from backend menu data.
  */
 async function generateRoutesByBackend(
   options: GenerateMenuAndRoutesOptions,
@@ -28,9 +28,13 @@ async function generateRoutesByBackend(
       normalizePageMap[normalizeViewPath(key)] = value;
     }
 
-    const routes = convertRoutes(menuRoutes, layoutMap, normalizePageMap);
+    const { routes: validMenuRoutes } = pruneInvalidRoutes(
+      menuRoutes,
+      layoutMap,
+      normalizePageMap,
+    );
 
-    return routes;
+    return convertRoutes(validMenuRoutes, layoutMap, normalizePageMap);
   } catch (error) {
     console.error(error);
     throw error;
@@ -50,20 +54,12 @@ function convertRoutes(
       console.error('route name is required', route);
     }
 
-    // layout转换
     if (component && layoutMap[component]) {
       route.component = layoutMap[component];
-      // 页面组件转换
     } else if (component) {
-      const normalizePath = normalizeViewPath(component);
-      const pageKey = normalizePath.endsWith('.vue')
-        ? normalizePath
-        : `${normalizePath}.vue`;
+      const pageKey = getPageKey(component);
       if (pageMap[pageKey]) {
         route.component = pageMap[pageKey];
-      } else {
-        console.error(`route component is invalid: ${pageKey}`, route);
-        route.component = pageMap['/_core/fallback/not-found.vue'];
       }
     }
 
@@ -71,16 +67,76 @@ function convertRoutes(
   });
 }
 
-function normalizeViewPath(path: string): string {
-  // 去除相对路径前缀
-  const normalizedPath = path.replace(/^(\.\/|\.\.\/)+/, '');
+function pruneInvalidRoutes(
+  routes: RouteRecordStringComponent[],
+  layoutMap: ComponentRecordType,
+  pageMap: ComponentRecordType,
+): {
+  invalidPageKeys: string[];
+  routes: RouteRecordStringComponent[];
+} {
+  const invalidPageKeys: string[] = [];
 
-  // 确保路径以 '/' 开头
+  const validRoutes = routes.flatMap((route) => {
+    const childResult = route.children
+      ? pruneInvalidRoutes(route.children, layoutMap, pageMap)
+      : { invalidPageKeys: [], routes: [] };
+
+    invalidPageKeys.push(...childResult.invalidPageKeys);
+
+    const nextRoute: RouteRecordStringComponent = {
+      ...route,
+      children: childResult.routes,
+    };
+
+    if (!route.component) {
+      return nextRoute.children && nextRoute.children.length > 0
+        ? [nextRoute]
+        : [];
+    }
+
+    const pageKey = getPageKey(route.component);
+    const hasValidComponent =
+      !!layoutMap[route.component] || !!pageMap[pageKey];
+
+    if (hasValidComponent) {
+      return [nextRoute];
+    }
+
+    invalidPageKeys.push(pageKey);
+
+    if (nextRoute.children && nextRoute.children.length > 0) {
+      return [
+        {
+          ...nextRoute,
+          component: undefined,
+        },
+      ];
+    }
+
+    return [];
+  });
+
+  return {
+    invalidPageKeys,
+    routes: validRoutes,
+  };
+}
+
+function getPageKey(component: string) {
+  const normalizePath = normalizeViewPath(component);
+  return normalizePath.endsWith('.vue')
+    ? normalizePath
+    : `${normalizePath}.vue`;
+}
+
+function normalizeViewPath(path: string): string {
+  const normalizedPath = path.replace(/^(\.\/|\.\.\/)+/, '');
   const viewPath = normalizedPath.startsWith('/')
     ? normalizedPath
     : `/${normalizedPath}`;
 
-  // 这里耦合了vben-admin的目录结构
   return viewPath.replace(/^\/views/, '');
 }
+
 export { generateRoutesByBackend };

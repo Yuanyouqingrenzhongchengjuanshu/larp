@@ -15,6 +15,7 @@
     <description>Triflow 业务模块聚合</description>
 
     <modules>
+        <module>larp-business</module>
     </modules>
 
 </project>

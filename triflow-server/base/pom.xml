@@ -22,6 +22,11 @@
             <artifactId>common-business</artifactId>
             <version>${revision}</version>
         </dependency>
+        <dependency>
+            <groupId>com.glowxq.triflow</groupId>
+            <artifactId>larp-business</artifactId>
+            <version>${revision}</version>
+        </dependency>
 
         <!-- Flyway 数据库迁移 -->
         <dependency>
