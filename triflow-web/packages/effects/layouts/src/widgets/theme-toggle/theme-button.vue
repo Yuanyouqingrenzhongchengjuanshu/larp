@@ -126,6 +126,29 @@ function toggleTheme(event: MouseEvent) {
 
 <style scoped>
 .theme-toggle {
+  --theme-toggle-light-bg: linear-gradient(135deg, #dbc28d 0%, #b4893d 100%);
+  --theme-toggle-light-border: rgba(248, 228, 184, 0.62);
+  --theme-toggle-light-shadow:
+    0 12px 24px -16px rgba(201, 169, 110, 0.88),
+    inset 0 1px 0 rgba(255, 247, 229, 0.42);
+  --theme-toggle-dark-bg: linear-gradient(135deg, rgba(48, 33, 20, 0.96) 0%, rgba(19, 14, 10, 0.98) 100%);
+  --theme-toggle-dark-border: rgba(201, 169, 110, 0.26);
+  --theme-toggle-dark-shadow:
+    0 12px 24px -16px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 234, 197, 0.08);
+  --theme-toggle-light-icon: #2d1d0d;
+  --theme-toggle-dark-icon: #f2dfbf;
+
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  backdrop-filter: blur(14px);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s ease;
+
   &__moon {
     & > circle {
       transition: transform 0.5s cubic-bezier(0, 0, 0.3, 1);
@@ -133,30 +156,34 @@ function toggleTheme(event: MouseEvent) {
   }
 
   &__sun {
-    @apply fill-foreground/90 stroke-none;
+    fill: currentColor;
+    stroke: none;
 
     transform-origin: center center;
     transition: transform 1.6s cubic-bezier(0.25, 0, 0.2, 1);
-
-    &:hover > svg > & {
-      @apply fill-foreground/90;
-    }
   }
 
   &__sun-beams {
-    @apply stroke-foreground/90 stroke-[2px];
+    stroke: currentColor;
+    stroke-width: 2px;
 
     transform-origin: center center;
     transition:
       transform 1.6s cubic-bezier(0.5, 1.5, 0.75, 1.25),
       opacity 0.6s cubic-bezier(0.25, 0, 0.3, 1);
+  }
 
-    &:hover > svg > & {
-      @apply stroke-foreground;
-    }
+  & > svg {
+    position: relative;
+    z-index: 1;
   }
 
   &.is-light {
+    background: var(--theme-toggle-light-bg);
+    border-color: var(--theme-toggle-light-border);
+    box-shadow: var(--theme-toggle-light-shadow);
+    color: var(--theme-toggle-light-icon);
+
     .theme-toggle__sun {
       @apply scale-50;
     }
@@ -167,6 +194,11 @@ function toggleTheme(event: MouseEvent) {
   }
 
   &.is-dark {
+    background: var(--theme-toggle-dark-bg);
+    border-color: var(--theme-toggle-dark-border);
+    box-shadow: var(--theme-toggle-dark-shadow);
+    color: var(--theme-toggle-dark-icon);
+
     .theme-toggle__moon {
       & > circle {
         transform: translateX(-20px);
@@ -178,11 +210,34 @@ function toggleTheme(event: MouseEvent) {
     }
   }
 
-  &:hover > svg {
-    .theme-toggle__sun,
-    .theme-toggle__moon {
-      @apply fill-foreground;
-    }
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba(201, 169, 110, 0.18),
+      var(--theme-toggle-light-shadow);
+  }
+
+  &.is-light:hover {
+    box-shadow:
+      0 18px 30px -18px rgba(201, 169, 110, 0.95),
+      inset 0 1px 0 rgba(255, 250, 237, 0.5);
+  }
+
+  &.is-dark:hover {
+    border-color: rgba(201, 169, 110, 0.4);
+    box-shadow:
+      0 18px 30px -20px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(255, 234, 197, 0.12);
+  }
+
+  &.is-dark:focus-visible {
+    box-shadow:
+      0 0 0 3px rgba(201, 169, 110, 0.16),
+      var(--theme-toggle-dark-shadow);
   }
 }
 </style>

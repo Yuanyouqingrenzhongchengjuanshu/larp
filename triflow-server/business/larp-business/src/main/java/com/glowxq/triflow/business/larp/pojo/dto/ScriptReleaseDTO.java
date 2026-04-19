@@ -9,6 +9,12 @@ import java.io.Serializable;
 @Schema(description = "Script release dto")
 public class ScriptReleaseDTO implements Serializable {
 
-    private String releaseMode;
-    private String note;
+    @Schema(description = "Version identifier")
+    private Long versionId;
+
+    @Schema(description = "Release note")
+    private String releaseNote;
+
+    @Schema(description = "Whether matching can be enabled after review")
+    private Boolean enableMatching;
 }

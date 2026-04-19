@@ -10,9 +10,11 @@ import java.time.LocalDateTime;
 @Schema(description = "Session risk event vo")
 public class SessionRiskEventVO implements BaseVO {
 
-    private Long eventId;
+    private Long riskEventId;
     private Long sessionId;
     private String riskType;
-    private String riskLevel;
-    private LocalDateTime detectedAt;
+    private Long scriptId;
+    private String sessionStatus;
+    private LocalDateTime occurredAt;
+    private String summary;
 }

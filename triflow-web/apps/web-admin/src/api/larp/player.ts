@@ -2,11 +2,13 @@ import type {
   LarpPageResult,
   MatchTicketCreateDTO,
   MatchTicketVO,
+  PlayerActiveSessionVO,
   PlayerScriptCard,
   PlayerScriptDetail,
   PlayerScriptPageQuery,
   RoomOpeningVO,
   SessionActionDTO,
+  SessionActionResult,
   SessionContextVO,
   SessionSettlementVO,
   SessionTimelineItem,
@@ -16,11 +18,32 @@ import { requestClient } from '#/api/request';
 
 const PLAYER_BASE_URL = '/larp/player';
 
+export type {
+  MatchTicketCreateDTO,
+  MatchTicketVO,
+  PlayerActiveSessionVO,
+  PlayerScriptCard,
+  PlayerScriptDetail,
+  PlayerScriptPageQuery,
+  RoomOpeningVO,
+  SessionActionDTO,
+  SessionActionResult,
+  SessionContextVO,
+  SessionSettlementVO,
+  SessionTimelineItem,
+} from './types';
+
 interface RawLarpPageResult<T> {
   items?: T[];
   records?: T[];
   total?: number;
   totalRow?: number;
+}
+
+export interface SessionTimelineQuery {
+  eventType?: string;
+  pageNum?: number;
+  pageSize?: number;
 }
 
 export async function getPlayerScriptPage(params?: PlayerScriptPageQuery) {
@@ -61,6 +84,12 @@ export async function getMatchTicketDetail(ticketId: string) {
   );
 }
 
+export async function acceptMatchTicket(ticketId: string) {
+  return requestClient.post<MatchTicketVO>(
+    `${PLAYER_BASE_URL}/match-tickets/${ticketId}/accept`,
+  );
+}
+
 export async function cancelMatchTicket(ticketId: string) {
   return requestClient.delete<MatchTicketVO>(
     `${PLAYER_BASE_URL}/match-tickets/${ticketId}`,
@@ -70,6 +99,18 @@ export async function cancelMatchTicket(ticketId: string) {
 export async function getRoomOpening(roomId: string) {
   return requestClient.get<RoomOpeningVO>(
     `${PLAYER_BASE_URL}/rooms/${roomId}/opening`,
+  );
+}
+
+export async function getActivePlayerSession() {
+  return requestClient.get<PlayerActiveSessionVO | null>(
+    `${PLAYER_BASE_URL}/active-session`,
+  );
+}
+
+export async function clearActivePlayerSession() {
+  return requestClient.delete<void>(
+    `${PLAYER_BASE_URL}/active-session`,
   );
 }
 
@@ -83,16 +124,23 @@ export async function submitSessionAction(
   sessionId: string,
   data: SessionActionDTO,
 ) {
-  return requestClient.post<Record<string, unknown>>(
+  return requestClient.post<SessionActionResult>(
     `${PLAYER_BASE_URL}/sessions/${sessionId}/actions`,
     data,
   );
 }
 
-export async function getSessionTimeline(sessionId: string) {
-  return requestClient.get<SessionTimelineItem[]>(
+export async function getSessionTimeline(sessionId: string, params?: SessionTimelineQuery) {
+  const result = await requestClient.get<RawLarpPageResult<SessionTimelineItem>>(
     `${PLAYER_BASE_URL}/sessions/${sessionId}/timeline`,
+    { params },
   );
+
+  return Array.isArray(result.items)
+    ? result.items
+    : Array.isArray(result.records)
+      ? result.records
+      : [];
 }
 
 export function buildSessionStreamUrl(sessionId: string) {

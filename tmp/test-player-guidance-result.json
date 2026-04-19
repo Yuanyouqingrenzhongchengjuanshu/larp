@@ -1,0 +1,29 @@
+{
+  "matched_users": [
+    "jack",
+    "mask",
+    "admin",
+    "root"
+  ],
+  "session_url": "http://127.0.0.1:7200/player/sessions/8002",
+  "session_checks": {
+    "has_stage_objective": true,
+    "has_next_step": false,
+    "has_recommended_actions": false,
+    "has_recommended_targets": false,
+    "has_recommended_clues": false,
+    "has_guide": true,
+    "has_npc_summary": false
+  },
+  "action_checks": {
+    "has_action_feedback": false,
+    "has_immediate_cue": false,
+    "has_reply_next_step": false,
+    "has_risk_level": false
+  },
+  "lobby_checks": {
+    "has_continue_game": false,
+    "has_room_hint": false
+  },
+  "errors": []
+}

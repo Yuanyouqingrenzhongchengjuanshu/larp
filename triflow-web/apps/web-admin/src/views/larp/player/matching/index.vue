@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { MatchTicketVO } from '#/api/larp';
+import type { MatchTicketVO } from '#/api/larp/player';
 
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { cancelMatchTicket, getMatchTicketDetail } from '#/api/larp';
+import { cancelMatchTicket, getMatchTicketDetail } from '#/api/larp/player';
 import { useLarpStore } from '#/store/larp';
 
 const route = useRoute();
@@ -15,39 +15,87 @@ const loading = ref(false);
 const actionLoading = ref(false);
 const errorMessage = ref('');
 const ticket = ref<MatchTicketVO | null>(null);
+const matchTimer = ref(0);
+let pollTimer: ReturnType<typeof setInterval> | null = null;
+let timerInterval: ReturnType<typeof setInterval> | null = null;
 
 const ticketId = computed(() => String(route.params.ticketId ?? ''));
 const isTerminalStatus = computed(() =>
   ['MATCHED', 'FAILED', 'CANCELLED'].includes(ticket.value?.matchStatus ?? ''),
 );
+const playerCountText = computed(() => {
+  const required = ticket.value?.requiredPlayerCount ?? 0;
+  if (required <= 0) {
+    return '--';
+  }
+  return `${ticket.value?.currentPlayerCount ?? 0}/${required}`;
+});
 
-const stageMessage = computed(() => {
+const statusText = computed(() => {
   switch (ticket.value?.matchStatus) {
-    case 'PENDING_MATCH':
-      return '当前处于排队中，系统会先按剧本人数和体验质量生成候选局。';
-    case 'CANDIDATE_READY':
-      return '已找到候选局，正在补满并准备进入开局环节。';
-    case 'MATCHED':
-      return '已满足成局条件，可以前往开局页查看角色和开场信息。';
-    case 'FAILED':
-      return '当前轮匹配已结束，请根据回退建议重新选择剧本或重新入队。';
-    case 'CANCELLED':
-      return '当前匹配已取消，可返回大厅重新开始。';
-    default:
-      return '等待获取匹配状态。';
+    case 'PENDING_MATCH': return '正在匹配中...';
+    case 'CANDIDATE_READY': return '已找到对手！准备开战';
+    case 'MATCHED': return '匹配成功！准备进入';
+    case 'FAILED': return '匹配超时，请重试';
+    case 'CANCELLED': return '已取消匹配';
+    default: return '加载中...';
   }
 });
+
+const statusTagText = computed(() => {
+  switch (ticket.value?.matchStatus) {
+    case 'PENDING_MATCH': return '匹配中';
+    case 'CANDIDATE_READY': return '候选已就绪';
+    case 'MATCHED': return '匹配成功';
+    case 'FAILED': return '匹配失败';
+    case 'CANCELLED': return '已取消';
+    default: return '加载中';
+  }
+});
+
+const statusTagClass = computed(() => {
+  switch (ticket.value?.matchStatus) {
+    case 'PENDING_MATCH':
+      return 'border-[var(--larp-gold)]/35 bg-[var(--larp-gold-soft)] text-[var(--larp-gold-strong)]';
+    case 'CANDIDATE_READY':
+      return 'border-[var(--larp-gold)]/45 bg-[var(--larp-gold-soft)] text-[var(--larp-gold)]';
+    case 'MATCHED':
+      return 'border-[var(--larp-success-border)] bg-[var(--larp-success-bg)] text-[var(--larp-success-text)]';
+    case 'FAILED':
+    case 'CANCELLED':
+      return 'border-[var(--larp-danger-border)] bg-[var(--larp-danger-bg)] text-[var(--larp-danger-text)]';
+    default:
+      return 'border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] text-[var(--larp-text-secondary)]';
+  }
+});
+
+const statusIconClass = computed(() => {
+  switch (ticket.value?.matchStatus) {
+    case 'MATCHED':
+      return 'bg-[var(--larp-success-bg)] text-[var(--larp-success-text)] ring-1 ring-[var(--larp-success-border)]';
+    case 'FAILED':
+      return 'bg-[var(--larp-danger-bg)] text-[var(--larp-danger-text)] ring-1 ring-[var(--larp-danger-border)]';
+    default:
+      return 'bg-[var(--larp-gold-soft)] text-[var(--larp-gold)] ring-1 ring-[var(--larp-panel-border-strong)]';
+  }
+});
+
+function formatTimer(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
 
 async function loadTicket() {
   loading.value = true;
   errorMessage.value = '';
-
   try {
     const result = await getMatchTicketDetail(ticketId.value);
     ticket.value = result;
     larpStore.updateCurrentContext({
       ticketId: ticketId.value,
       roomId: result.candidateRoomId ? String(result.candidateRoomId) : '',
+      sessionId: result.candidateSessionId ? String(result.candidateSessionId) : '',
     });
     larpStore.setPageStatus('playerMatching', result.matchStatus as never);
   } catch (error) {
@@ -58,12 +106,24 @@ async function loadTicket() {
   }
 }
 
+async function startPolling() {
+  matchTimer.value = 0;
+  timerInterval = setInterval(() => { matchTimer.value++; }, 1000);
+  pollTimer = setInterval(loadTicket, 3000);
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
 async function handleCancel() {
   actionLoading.value = true;
   errorMessage.value = '';
   try {
     ticket.value = await cancelMatchTicket(ticketId.value);
     larpStore.setPageStatus('playerMatching', ticket.value.matchStatus as never);
+    stopPolling();
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '取消匹配失败';
   } finally {
@@ -72,135 +132,159 @@ async function handleCancel() {
 }
 
 function goToRoom() {
-  if (!ticket.value?.candidateRoomId) {
+  if (ticket.value?.candidateSessionId) {
+    router.push(`/player/sessions/${ticket.value.candidateSessionId}`);
     return;
   }
+  if (!ticket.value?.candidateRoomId) return;
   router.push(`/player/rooms/${ticket.value.candidateRoomId}/opening`);
+}
+
+function goBackToLobby() {
+  stopPolling();
+  router.push('/player/lobby');
 }
 
 onMounted(() => {
   larpStore.markVisited('playerMatching');
   larpStore.updateCurrentContext({ ticketId: ticketId.value });
-  void loadTicket();
+  void loadTicket().then(() => {
+    if (!isTerminalStatus.value) {
+      startPolling();
+    }
+  });
+});
+
+onUnmounted(() => {
+  stopPolling();
 });
 </script>
 
 <template>
-  <div class="min-h-full bg-[#f5efe6] px-6 py-6 text-[#38261f]">
-    <section class="rounded-[28px] border border-[#dcc8aa] bg-white p-6 shadow-sm">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div class="space-y-2">
-          <p class="text-xs uppercase tracking-[0.32em] text-[#9c7144]">Match Queue</p>
-          <h1 class="text-3xl font-semibold">队列状态与结果返回</h1>
-          <p class="max-w-3xl text-sm leading-6 text-[#6b4f3a]">
-            本页聚焦等待阶段、成局结果、失败回退和房间跳转。为了便于验证，当前通过显式刷新来推进状态变化。
-          </p>
-        </div>
-        <div class="rounded-2xl bg-[#f9f1e3] px-4 py-3 text-sm text-[#6b4f3a]">
-          当前票据：#{{ ticketId }}
-        </div>
+  <div class="flex h-screen flex-col items-center justify-center bg-[radial-gradient(circle_at_top,rgba(201,169,110,0.18),transparent_28%),linear-gradient(180deg,var(--larp-page-bg)_0%,var(--larp-page-bg-deep)_100%)] px-4 text-[var(--larp-text-primary)]">
+    <!-- Match Card -->
+    <div class="relative w-full max-w-lg">
+      <!-- Top decorative line -->
+      <div class="absolute inset-x-0 -top-8 flex justify-center">
+        <div class="h-px w-32 bg-gradient-to-r from-transparent via-[var(--larp-gold)] to-transparent"></div>
       </div>
-    </section>
 
-    <section v-if="errorMessage" class="mt-4 rounded-2xl border border-[#e5b7b7] bg-[#fff3f3] px-4 py-3 text-sm text-[#a33a3a]">
-      {{ errorMessage }}
-    </section>
+      <div class="rounded-3xl border border-[var(--larp-panel-border-strong)] bg-[linear-gradient(180deg,var(--larp-panel-bg)_0%,var(--larp-panel-bg-strong)_100%)] p-8 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.58)] backdrop-blur-sm">
+        <!-- Top glow -->
+        <div class="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[var(--larp-gold)] to-transparent"></div>
 
-    <section v-if="ticket" class="mt-5 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
-      <article class="rounded-[28px] border border-[#dcc8aa] bg-white p-6 shadow-sm">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="rounded-full bg-[#f6ede0] px-3 py-1 text-xs text-[#8b5e34]">票据 #{{ ticket.ticketId }}</span>
-          <span class="rounded-full bg-[#f6ede0] px-3 py-1 text-xs text-[#8b5e34]">剧本 {{ ticket.scriptId }}</span>
-          <span class="rounded-full bg-[#3c2a21] px-3 py-1 text-xs text-white">{{ ticket.matchStatus }}</span>
-        </div>
-        <h2 class="mt-5 text-2xl font-semibold">当前阶段：{{ ticket.waitStage }}</h2>
-        <p class="mt-3 text-sm leading-6 text-[#5f4533]">{{ stageMessage }}</p>
-
-        <div class="mt-6 grid gap-3 md:grid-cols-2">
-          <div class="rounded-2xl bg-[#fbf5ec] p-4">
-            <p class="text-xs uppercase tracking-[0.28em] text-[#a67a4b]">Estimated Wait</p>
-            <p class="mt-3 text-2xl font-semibold">{{ ticket.estimatedWaitSeconds ?? '待确认' }}</p>
-            <p class="mt-1 text-sm text-[#6b4f3a]">秒</p>
+        <!-- Ticket info -->
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-[var(--larp-text-muted)]">票据编号</p>
+            <p class="font-mono text-sm text-[var(--larp-text-secondary)]">#{{ ticketId }}</p>
           </div>
-          <div class="rounded-2xl bg-[#fbf5ec] p-4">
-            <p class="text-xs uppercase tracking-[0.28em] text-[#a67a4b]">Candidate Room</p>
-            <p class="mt-3 text-2xl font-semibold">
-              {{ ticket.candidateRoomId ?? ticket.currentCandidateId ?? '尚未生成' }}
-            </p>
-            <p class="mt-1 text-sm text-[#6b4f3a]">
-              {{ ticket.currentCandidateId ? '候选局已生成' : '等待候选局' }}
-            </p>
-          </div>
-        </div>
-
-        <section class="mt-6 rounded-[24px] bg-[#fbf5ec] p-5">
-          <h3 class="text-lg font-semibold">系统建议</h3>
-          <p v-if="ticket.fallbackSuggestion" class="mt-3 rounded-2xl bg-white px-4 py-3 text-sm text-[#6b4f3a]">
-            {{ ticket.fallbackSuggestion }}
-          </p>
-          <ul class="mt-3 space-y-2 text-sm text-[#6b4f3a]">
-            <li
-              v-for="suggestion in ticket.suggestions || []"
-              :key="suggestion"
-              class="rounded-2xl bg-white px-4 py-3"
-            >
-              {{ suggestion }}
-            </li>
-          </ul>
-        </section>
-      </article>
-
-      <aside class="rounded-[28px] border border-[#dcc8aa] bg-[linear-gradient(180deg,#fffdf8_0%,#f3e2c9_100%)] p-6 shadow-sm">
-        <p class="text-sm uppercase tracking-[0.28em] text-[#9c7144]">Actions</p>
-        <h2 class="mt-2 text-2xl font-semibold">匹配操作</h2>
-        <p class="mt-3 text-sm leading-6 text-[#6b4f3a]">
-          当前主链路支持手动刷新、取消匹配，以及在成局后跳转到开局页。
-        </p>
-
-        <div class="mt-5 space-y-3">
-          <button
-            class="w-full rounded-2xl bg-[#3c2a21] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#2f2019]"
-            type="button"
-            @click="loadTicket"
+          <div
+            class="rounded-xl border px-3 py-1 text-xs font-medium"
+            :class="statusTagClass"
           >
-            {{ loading ? '刷新中...' : '刷新状态' }}
-          </button>
+            {{ statusTagText }}
+          </div>
+        </div>
 
+        <!-- Status -->
+        <div class="mt-6 text-center">
+          <!-- Animated dots for waiting -->
+          <div v-if="ticket?.matchStatus === 'PENDING_MATCH'" class="mb-4 flex justify-center gap-2">
+            <div class="h-3 w-3 animate-bounce rounded-full bg-[var(--larp-gold)] shadow-[0_0_18px_rgba(201,169,110,0.45)]" style="animation-delay: 0ms"></div>
+            <div class="h-3 w-3 animate-bounce rounded-full bg-[var(--larp-gold)] shadow-[0_0_18px_rgba(201,169,110,0.45)]" style="animation-delay: 150ms"></div>
+            <div class="h-3 w-3 animate-bounce rounded-full bg-[var(--larp-gold)] shadow-[0_0_18px_rgba(201,169,110,0.45)]" style="animation-delay: 300ms"></div>
+          </div>
+
+          <!-- Success icon -->
+          <div v-else-if="ticket?.matchStatus === 'MATCHED'" class="mb-4 flex justify-center">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full" :class="statusIconClass">
+              <span class="text-3xl">⚔️</span>
+            </div>
+          </div>
+
+          <!-- Failed icon -->
+          <div v-else-if="ticket?.matchStatus === 'FAILED'" class="mb-4 flex justify-center">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full" :class="statusIconClass">
+              <span class="text-3xl">⏰</span>
+            </div>
+          </div>
+
+          <p class="text-lg font-medium text-[var(--larp-text-primary)]">{{ statusText }}</p>
+          <p v-if="ticket?.requiredPlayerCount" class="mt-2 text-sm text-[var(--larp-text-secondary)]">
+            当前队列 <span class="font-semibold text-[var(--larp-gold)]">{{ playerCountText }}</span>
+          </p>
+        </div>
+
+        <!-- Timer -->
+        <div v-if="!isTerminalStatus" class="mt-6">
+          <div class="flex items-center justify-between text-xs text-[var(--larp-text-muted)]">
+            <span>已等待</span>
+            <span class="font-mono text-[var(--larp-gold)]">{{ formatTimer(matchTimer) }}</span>
+          </div>
+          <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--larp-gold-soft)]">
+            <div
+              class="h-full animate-pulse rounded-full bg-gradient-to-r from-[var(--larp-gold-strong)] to-[var(--larp-gold)]"
+              :style="{ width: Math.min(100, matchTimer / 60 * 100) + '%' }"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Candidate prompt -->
+        <div v-if="ticket?.matchStatus === 'CANDIDATE_READY'" class="mt-6 rounded-2xl border border-[var(--larp-gold)]/35 bg-[var(--larp-gold-soft)] p-4 text-center">
+          <p class="text-xs text-[var(--larp-text-secondary)]">对局已成型</p>
+          <p class="mt-1 text-sm text-[var(--larp-gold-strong)]">对手已就绪，系统正在确认房间信息</p>
+        </div>
+
+        <!-- Room info when matched -->
+        <div v-if="ticket?.matchStatus === 'MATCHED' && ticket.candidateRoomId" class="mt-6 rounded-2xl border border-[var(--larp-success-border)] bg-[var(--larp-success-bg)] p-4 text-center">
+          <p class="text-xs text-[var(--larp-text-secondary)]">房间号</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-[var(--larp-success-text)]">{{ ticket.candidateRoomId }}</p>
+        </div>
+
+        <!-- Error -->
+        <div v-if="errorMessage" class="mt-4 rounded-xl border border-[var(--larp-danger-border)] bg-[var(--larp-danger-bg)] px-4 py-3 text-sm text-[var(--larp-danger-text)]">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-6 space-y-3">
+          <!-- Matched: Enter room -->
           <button
-            v-if="ticket.matchStatus === 'MATCHED'"
-            data-testid="enter-room"
-            class="w-full rounded-2xl bg-[#8b5e34] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#75481f]"
-            type="button"
+            v-if="ticket?.matchStatus === 'MATCHED'"
+            class="w-full rounded-2xl border border-[rgba(240,219,168,0.32)] bg-[linear-gradient(135deg,var(--larp-gold)_0%,var(--larp-gold-strong)_100%)] px-4 py-4 text-base font-bold text-[#1f160a] shadow-[0_18px_36px_-24px_rgba(201,169,110,0.68)] transition hover:-translate-y-0.5 hover:brightness-105"
             @click="goToRoom"
           >
-            进入房间
+            ⚔️ 进入房间
           </button>
 
+          <!-- Pending: Cancel -->
           <button
             v-if="!isTerminalStatus"
-            class="w-full rounded-2xl border border-[#d8c5aa] bg-white px-4 py-3 text-sm font-medium text-[#6b4f3a] transition hover:border-[#8b5e34]"
-            type="button"
+            :disabled="actionLoading"
+            class="w-full rounded-2xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-4 py-3 text-sm text-[var(--larp-text-secondary)] transition hover:border-[var(--larp-panel-border-strong)] hover:text-[var(--larp-gold)] disabled:cursor-not-allowed disabled:opacity-70"
             @click="handleCancel"
           >
             {{ actionLoading ? '取消中...' : '取消匹配' }}
           </button>
 
+          <!-- Any status: Back to lobby -->
           <button
-            class="w-full rounded-2xl border border-[#d8c5aa] bg-white px-4 py-3 text-sm font-medium text-[#6b4f3a] transition hover:border-[#8b5e34]"
-            type="button"
-            @click="router.push('/player/lobby')"
+            class="w-full rounded-2xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-4 py-3 text-sm text-[var(--larp-text-secondary)] transition hover:border-[var(--larp-panel-border-strong)] hover:text-[var(--larp-gold)]"
+            @click="goBackToLobby"
           >
             返回大厅
           </button>
         </div>
-      </aside>
-    </section>
 
-    <section
-      v-else-if="loading"
-      class="mt-5 rounded-[28px] border border-[#dcc8aa] bg-white p-6 shadow-sm"
-    >
-      正在加载匹配状态...
-    </section>
+        <!-- Back to script -->
+        <p class="mt-4 text-center text-xs text-[var(--larp-text-muted)]">
+          或者
+          <button class="text-[var(--larp-gold)] underline underline-offset-2" @click="router.push(`/player/scripts/${ticket?.scriptId ?? ''}`)">
+            返回剧本详情
+          </button>
+        </p>
+      </div>
+    </div>
   </div>
 </template>

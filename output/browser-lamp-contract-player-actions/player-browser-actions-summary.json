@@ -1,0 +1,56 @@
+{
+  "scriptId": 14,
+  "sessionId": "8007",
+  "players": {
+    "jack": "8007",
+    "mask": "8007",
+    "chen": "8007"
+  },
+  "actions": [
+    {
+      "username": "jack",
+      "actionTypeLabel": "调查",
+      "result": {
+        "accepted": true,
+        "observedInTimeline": true,
+        "currentStageName": "调查追问",
+        "settlementButtonVisible": true
+      }
+    },
+    {
+      "username": "mask",
+      "actionTypeLabel": "说话",
+      "result": {
+        "accepted": true,
+        "observedInTimeline": true,
+        "currentStageName": "调查追问",
+        "settlementButtonVisible": true
+      }
+    },
+    {
+      "username": "chen",
+      "actionTypeLabel": "使用线索",
+      "result": {
+        "accepted": true,
+        "observedInTimeline": true,
+        "currentStageName": "祠堂对质",
+        "settlementButtonVisible": true
+      }
+    }
+  ],
+  "settlement": {
+    "url": "http://127.0.0.1:7200/player/sessions/8007/settlement",
+    "screenshot": "output\\browser-lamp-contract-player-actions\\jack-settlement.png",
+    "requiredText": [
+      "真相成立",
+      "查明真相阵营",
+      "灭证保身阵营",
+      "陆青瓷"
+    ]
+  },
+  "consoleErrors": {
+    "jack": [],
+    "mask": [],
+    "chen": []
+  }
+}

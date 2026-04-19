@@ -8,5 +8,5 @@ defineOptions({ name: 'LayoutContentSpinner' });
 const { spinning } = useContentSpinner();
 </script>
 <template>
-  <VbenSpinner :spinning="spinning" />
+  <VbenSpinner class="larp-route-spinner" :spinning="spinning" />
 </template>

@@ -4,6 +4,20 @@
     line-height: 1.15;
   }
 
+  html {
+    --app-loading-bg: #f4f7f9;
+    --app-loading-bg-image: none;
+    --app-loading-title: rgb(0 0 0 / 85%);
+    --app-loading-primary-color: hsl(var(--primary, 210 100% 50%));
+    --app-loading-primary: var(--app-loading-primary-color);
+    --app-loading-primary-shadow: color-mix(
+      in srgb,
+      var(--app-loading-primary-color) 50%,
+      transparent
+    );
+    --app-loading-loader-shadow: none;
+  }
+
   .loading {
     position: fixed;
     top: 0;
@@ -16,7 +30,8 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #f4f7f9;
+    background-color: var(--app-loading-bg);
+    background-image: var(--app-loading-bg-image);
 
     /* transition: all 0.8s ease-out; */
   }
@@ -28,19 +43,11 @@
     transition: all 0.8s ease-out;
   }
 
-  .dark .loading {
-    background: #0d0d10;
-  }
-
   .title {
     margin-top: 66px;
     font-size: 28px;
     font-weight: 600;
-    color: rgb(0 0 0 / 85%);
-  }
-
-  .dark .title {
-    color: #fff;
+    color: var(--app-loading-title);
   }
 
   .loader {
@@ -56,7 +63,7 @@
     width: 48px;
     height: 5px;
     content: '';
-    background: hsl(var(--primary, 210 100% 50%) / 50%);
+    background: var(--app-loading-primary-shadow);
     border-radius: 50%;
     animation: shadow-ani 0.5s linear infinite;
   }
@@ -68,9 +75,77 @@
     width: 100%;
     height: 100%;
     content: '';
-    background: hsl(var(--primary, 210 100% 50%));
+    background: var(--app-loading-primary);
     border-radius: 4px;
+    box-shadow: var(--app-loading-loader-shadow);
     animation: jump-ani 0.5s linear infinite;
+  }
+
+  html[data-app-loading-theme='larp'] {
+    --app-loading-bg: #f7efe2;
+    --app-loading-bg-image:
+      radial-gradient(
+        circle at top,
+        color-mix(in srgb, var(--app-loading-primary-color) 18%, transparent),
+        transparent 30%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--app-loading-primary-color) 10%, transparent) 0%,
+        rgba(234, 219, 197, 0.6) 100%
+      );
+    --app-loading-title: #3b2a18;
+    --app-loading-primary:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--app-loading-primary-color) 70%, white) 0%,
+        color-mix(in srgb, var(--app-loading-primary-color) 55%, black) 100%
+      );
+    --app-loading-primary-shadow: color-mix(
+      in srgb,
+      var(--app-loading-primary-color) 36%,
+      transparent
+    );
+    --app-loading-loader-shadow:
+      0 12px 26px -16px
+        color-mix(in srgb, var(--app-loading-primary-color) 78%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--app-loading-primary-color) 18%, white);
+  }
+
+  html.dark[data-app-loading-theme='larp'] {
+    --app-loading-bg: #0d0b09;
+    --app-loading-bg-image:
+      radial-gradient(
+        circle at top,
+        color-mix(in srgb, var(--app-loading-primary-color) 18%, transparent),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 18% 24%,
+        color-mix(in srgb, var(--app-loading-primary-color) 14%, black),
+        transparent 24%
+      ),
+      radial-gradient(
+        circle at 82% 12%,
+        color-mix(in srgb, var(--app-loading-primary-color) 22%, black),
+        transparent 22%
+      ),
+      linear-gradient(180deg, #0d0b09 0%, #1a1510 100%);
+    --app-loading-title: #e8d5b7;
+    --app-loading-primary:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--app-loading-primary-color) 82%, black) 0%,
+        color-mix(in srgb, var(--app-loading-primary-color) 38%, white) 100%
+      );
+    --app-loading-primary-shadow: color-mix(
+      in srgb,
+      var(--app-loading-primary-color) 42%,
+      transparent
+    );
+    --app-loading-loader-shadow:
+      0 14px 28px -18px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 color-mix(in srgb, var(--app-loading-primary-color) 8%, white);
   }
 
   @keyframes jump-ani {

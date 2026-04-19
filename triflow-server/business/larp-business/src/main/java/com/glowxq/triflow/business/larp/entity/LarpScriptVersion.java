@@ -20,6 +20,8 @@ public class LarpScriptVersion implements BaseEntity {
     private Integer versionNo;
     private Integer status;
     private String releaseStatus;
+    private String releaseNote;
+    private Boolean matchingRequested;
     private Long sourceVersionId;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;

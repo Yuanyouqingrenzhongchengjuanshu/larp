@@ -1,0 +1,21 @@
+INPUTS=[{'i': 0, 'type': 'text', 'placeholder': '请输入用户名', 'name': 'username', 'value': 'root', 'aria': None}, {'i': 1, 'type': 'password', 'placeholder': '密码', 'name': 'password', 'value': 'root', 'aria': None}]
+BUTTONS=[{'i': 12, 'text': '登录', 'title': None, 'type': None}, {'i': 13, 'text': '手机号登录', 'title': None, 'type': None}, {'i': 14, 'text': '扫码登录', 'title': None, 'type': None}, {'i': 15, 'text': '', 'title': '飞书登录', 'type': None}]
+BODY=沉浸式国风剧本杀平台
+
+沉浸式国风剧本杀平台
+
+连接剧本创作者、玩家与 AI 虚拟角色
+围绕创作、匹配、沉浸互动与动态剧情推进的统一入口。
+欢迎进入沉浸式国风剧本世界
+
+登录后默认进入平台首页，继续创作、组队、互动与剧情推进。
+
+记住账号
+忘记密码?
+登录
+手机号登录
+扫码登录
+其他登录方式
+还没有账号? 创建账号
+Copyright © 2025
+沉浸式国风剧本杀平台

@@ -4,7 +4,15 @@ import { unmountGlobalLoading } from '@vben/utils';
 import { getConfigVersion } from '#/api/system/config';
 import { checkAndClearPreferencesCache } from '#/utils/cache-manager';
 
-import { overridesPreferences } from './preferences';
+import {
+  LEGACY_THEME_BUILTIN_TYPE,
+  LEGACY_THEME_PRIMARY_COLOR,
+  LEGACY_THEME_WARNING_COLOR,
+  LARP_THEME_BUILTIN_TYPE,
+  LARP_THEME_PRIMARY_COLOR,
+  LARP_THEME_WARNING_COLOR,
+  overridesPreferences,
+} from './preferences';
 
 /**
  * 清除旧的偏好设置缓存（当 logo 配置变更时需要）
@@ -42,9 +50,36 @@ function clearSinglePreferencesCache(cacheKey: string) {
       const parsed = JSON.parse(cached);
       // StorageManager 格式：{ value: { logo: { source: '...' } } }
       const logoSource = parsed?.value?.logo?.source;
+      const appName = parsed?.value?.app?.name;
+      const defaultHomePath = parsed?.value?.app?.defaultHomePath;
       // 如果缓存的 logo 配置是旧的外部 URL，清除缓存
-      if (logoSource && logoSource.includes('unpkg.com')) {
+      if (
+        (logoSource && logoSource.includes('unpkg.com')) ||
+        appName === 'Triflow Admin' ||
+        defaultHomePath === '/analytics'
+      ) {
         localStorage.removeItem(cacheKey);
+        return;
+      }
+
+      const theme = parsed?.value?.theme;
+      const isLegacyBuiltinType =
+        !theme?.builtinType || theme.builtinType === LEGACY_THEME_BUILTIN_TYPE;
+      const isLegacyPrimaryColor =
+        !theme?.colorPrimary || theme.colorPrimary === LEGACY_THEME_PRIMARY_COLOR;
+
+      if (isLegacyBuiltinType && isLegacyPrimaryColor) {
+        parsed.value.theme = {
+          ...theme,
+          builtinType: LARP_THEME_BUILTIN_TYPE,
+          colorPrimary: LARP_THEME_PRIMARY_COLOR,
+          colorWarning:
+            !theme?.colorWarning ||
+            theme.colorWarning === LEGACY_THEME_WARNING_COLOR
+              ? LARP_THEME_WARNING_COLOR
+              : theme.colorWarning,
+        };
+        localStorage.setItem(cacheKey, JSON.stringify(parsed));
       }
     } catch {
       // 忽略解析错误

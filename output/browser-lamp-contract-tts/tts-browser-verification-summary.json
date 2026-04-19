@@ -1,0 +1,36 @@
+{
+  "sessionId": "8007",
+  "checks": {
+    "manualReadAll": true,
+    "replyAfterOwnAction": true,
+    "autoReadIncoming": true
+  },
+  "jackActionContent": "TTS验证 1776587554：我请更夫阿戚复述三更时灯牌为何错位。",
+  "maskIncomingContent": "TTS自动播报 1776587554：我补充小掌柜周循说旧契夹在账册第七页。",
+  "screenshot": "output\\browser-lamp-contract-tts\\jack-tts-enabled.png",
+  "speakCallCount": 3,
+  "speakCalls": [
+    {
+      "type": "speak",
+      "text": "Chen Wen说：我把安神散药包与账册撕痕放在一起，说明掌柜死因异常但不能直接定罪。。小掌柜周循说：“这安神散药包不是寻常交接能留下的物件。你们若要问出实情，须把它和今夜的口供一道对照，单看一面还不够。”。系统说：剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)",
+      "rate": 1,
+      "lang": "zh-CN"
+    },
+    {
+      "type": "speak",
+      "text": "“我只说自己担得住的一段：负责灯影巷三更报时，看见过谁离开当铺。我说话短句、谨慎，只在被问到三更、灯牌、离开时间时补充口供，验证三更时间线可以查，但不要主动说出凶手；若要继续，先把错置灯牌同我这段口供对上。”",
+      "rate": 1,
+      "lang": "zh-CN"
+    },
+    {
+      "type": "speak",
+      "text": "Mask Chen说：TTS自动播报 1776587554：我补充小掌柜周循说旧契夹在账册第七页。",
+      "rate": 1,
+      "lang": "zh-CN"
+    }
+  ],
+  "consoleErrors": {
+    "jack": [],
+    "mask": []
+  }
+}

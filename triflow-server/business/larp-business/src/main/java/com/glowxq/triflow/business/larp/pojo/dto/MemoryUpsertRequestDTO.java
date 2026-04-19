@@ -12,5 +12,9 @@ public class MemoryUpsertRequestDTO implements Serializable {
 
     private Long sessionId;
     private String memoryType;
+    private String sourceEventId;
+    private String summaryText;
+    private List<String> tags;
+    private Double importance;
     private List<String> memoryFragments;
 }

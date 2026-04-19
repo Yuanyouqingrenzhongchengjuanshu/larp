@@ -10,6 +10,7 @@ import com.glowxq.triflow.business.larp.pojo.dto.SessionTimelineQueryDTO;
 import com.glowxq.triflow.business.larp.pojo.vo.MatchTicketVO;
 import com.glowxq.triflow.business.larp.pojo.vo.NpcResponseVO;
 import com.glowxq.triflow.business.larp.pojo.vo.OpeningContextVO;
+import com.glowxq.triflow.business.larp.pojo.vo.PlayerActiveSessionVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptCardVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptDetailVO;
 import com.glowxq.triflow.business.larp.pojo.vo.SessionContextVO;
@@ -56,6 +57,12 @@ public class LarpPlayerController extends BaseApi {
         return ApiResult.success(larpPlayerService.getMatchTicket(ticketId));
     }
 
+    @Operation(summary = "Confirm match ticket")
+    @PostMapping("/match-tickets/{ticketId}/accept")
+    public ApiResult<MatchTicketVO> accept(@PathVariable Long ticketId) {
+        return ApiResult.success(larpPlayerService.confirmMatchTicket(ticketId));
+    }
+
     @Operation(summary = "Cancel match ticket")
     @DeleteMapping("/match-tickets/{ticketId}")
     public ApiResult<MatchTicketVO> cancel(@PathVariable Long ticketId) {
@@ -66,6 +73,19 @@ public class LarpPlayerController extends BaseApi {
     @GetMapping("/rooms/{roomId}/opening")
     public ApiResult<OpeningContextVO> opening(@PathVariable Long roomId) {
         return ApiResult.success(larpPlayerService.getOpeningContext(roomId));
+    }
+
+    @Operation(summary = "Get active session")
+    @GetMapping("/active-session")
+    public ApiResult<PlayerActiveSessionVO> activeSession() {
+        return ApiResult.success(larpPlayerService.getActiveSession());
+    }
+
+    @Operation(summary = "Clear active session")
+    @DeleteMapping("/active-session")
+    public ApiResult<Void> clearActiveSession() {
+        larpPlayerService.clearActiveSession();
+        return ApiResult.success();
     }
 
     @Operation(summary = "Get session context")

@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-04-19T09:05:57.128924+00:00",
+  "sampleCount": 9,
+  "overallSuccessRate": 1.0,
+  "endpoints": [
+    {
+      "name": "ai_consistency_check",
+      "method": "POST",
+      "url": "http://127.0.0.1:8001/internal/ai/consistency/check",
+      "sampleCount": 3,
+      "successCount": 3,
+      "successRate": 1.0,
+      "p50Ms": 17.95,
+      "p95Ms": 492.68,
+      "avgMs": 175.18,
+      "minMs": 14.9,
+      "maxMs": 492.68,
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "server_doc",
+      "method": "GET",
+      "url": "http://127.0.0.1:7100/doc.html",
+      "sampleCount": 3,
+      "successCount": 3,
+      "successRate": 1.0,
+      "p50Ms": 21.6,
+      "p95Ms": 53.97,
+      "avgMs": 26.96,
+      "minMs": 5.3,
+      "maxMs": 53.97,
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "web_home",
+      "method": "GET",
+      "url": "http://127.0.0.1:7200",
+      "sampleCount": 3,
+      "successCount": 3,
+      "successRate": 1.0,
+      "p50Ms": 63.11,
+      "p95Ms": 180.16,
+      "avgMs": 94.51,
+      "minMs": 40.26,
+      "maxMs": 180.16,
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    }
+  ]
+}

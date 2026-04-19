@@ -18,6 +18,7 @@ public class SessionContextVO implements BaseVO {
     private String sessionStatus;
     private String currentStageId;
     private String currentStageName;
+    private StageGuidance stageGuidance;
     private SelfRole selfRole;
     private List<VisibleClue> visibleClues;
     private List<String> allowedActions;
@@ -27,6 +28,13 @@ public class SessionContextVO implements BaseVO {
     public static class SelfRole {
         private Long roleId;
         private String roleName;
+        private String roleType;
+        private String camp;
+        private String publicSetting;
+        private String privateSetting;
+        private String speakingStyle;
+        private List<String> goals;
+        private List<String> taboos;
     }
 
     @Data
@@ -41,5 +49,14 @@ public class SessionContextVO implements BaseVO {
         private String eventId;
         private String summary;
         private LocalDateTime occurredAt;
+    }
+
+    @Data
+    public static class StageGuidance {
+        private String objective;
+        private String nextStepHint;
+        private List<String> suggestedActions;
+        private List<String> suggestedTargets;
+        private List<String> suggestedClues;
     }
 }

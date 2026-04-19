@@ -11,7 +11,9 @@ import java.time.LocalDateTime;
 public class ScriptReviewVO implements BaseVO {
 
     private Long scriptId;
-    private String scriptTitle;
+    private Long versionId;
+    private String title;
+    private String creatorId;
     private String reviewStatus;
-    private LocalDateTime submitTime;
+    private LocalDateTime submittedAt;
 }

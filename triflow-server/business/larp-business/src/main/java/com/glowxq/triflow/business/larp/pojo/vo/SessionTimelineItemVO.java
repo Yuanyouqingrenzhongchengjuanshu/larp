@@ -16,6 +16,11 @@ public class SessionTimelineItemVO implements BaseVO {
     private Long id;
     private String eventType;
     private String speakerType;
+    private Long speakerUserId;
+    private Long speakerRoleId;
+    private String speakerDisplayName;
+    private String speakerRoleName;
+    private String speakerAvatar;
     private String eventSummary;
     private LocalDateTime createTime;
 }

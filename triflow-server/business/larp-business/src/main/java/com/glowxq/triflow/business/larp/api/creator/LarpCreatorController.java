@@ -1,20 +1,24 @@
 package com.glowxq.triflow.business.larp.api.creator;
 
-import com.glowxq.common.core.common.annotation.AdminApi;
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import com.glowxq.common.core.common.annotation.ClientApi;
 import com.glowxq.common.core.common.api.BaseApi;
 import com.glowxq.common.core.common.entity.ApiResult;
 import com.glowxq.triflow.business.larp.pojo.dto.AiAssistTaskCreateDTO;
-import com.glowxq.triflow.business.larp.pojo.dto.PlotClueSaveDTO;
+import com.glowxq.triflow.business.larp.pojo.dto.PlotClueBatchSaveDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.PlotGraphSaveDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ScriptCreateDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ScriptQueryDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ScriptReleaseDTO;
-import com.glowxq.triflow.business.larp.pojo.dto.ScriptRoleSaveDTO;
+import com.glowxq.triflow.business.larp.pojo.dto.ScriptRoleBatchSaveDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ScriptUpdateDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ScriptVersionCreateDTO;
 import com.glowxq.triflow.business.larp.pojo.vo.AiAssistTaskVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptCardVO;
+import com.glowxq.triflow.business.larp.pojo.vo.ScriptCreateResultVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptDetailVO;
+import com.glowxq.triflow.business.larp.pojo.vo.ScriptReleaseResultVO;
+import com.glowxq.triflow.business.larp.pojo.vo.ScriptVersionWorkspaceVO;
 import com.glowxq.triflow.business.larp.service.LarpCreatorService;
 import com.mybatisflex.core.paginate.Page;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,11 +26,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
 @Tag(name = "Larp Creator API")
-@AdminApi
+@ClientApi
+@SaCheckLogin
 @RestController
 @RequestMapping("/larp/creator")
 @RequiredArgsConstructor
@@ -42,7 +44,7 @@ public class LarpCreatorController extends BaseApi {
 
     @Operation(summary = "Create script")
     @PostMapping("/scripts")
-    public ApiResult<Long> create(@Valid @RequestBody ScriptCreateDTO dto) {
+    public ApiResult<ScriptCreateResultVO> create(@Valid @RequestBody ScriptCreateDTO dto) {
         return ApiResult.success(larpCreatorService.createScript(dto));
     }
 
@@ -50,6 +52,12 @@ public class LarpCreatorController extends BaseApi {
     @GetMapping("/scripts/{scriptId}")
     public ApiResult<ScriptDetailVO> detail(@PathVariable Long scriptId) {
         return ApiResult.success(larpCreatorService.getScriptDetail(scriptId));
+    }
+
+    @Operation(summary = "Get version workspace overview")
+    @GetMapping("/script-versions/{versionId}/overview")
+    public ApiResult<ScriptVersionWorkspaceVO> workspace(@PathVariable Long versionId) {
+        return ApiResult.success(larpCreatorService.getVersionWorkspace(versionId));
     }
 
     @Operation(summary = "Update script")
@@ -68,15 +76,15 @@ public class LarpCreatorController extends BaseApi {
     }
 
     @Operation(summary = "Save roles")
-    @PostMapping("/script-versions/{versionId}/roles")
+    @PutMapping("/script-versions/{versionId}/roles")
     public ApiResult<Boolean> saveRoles(
             @PathVariable Long versionId,
-            @RequestBody List<ScriptRoleSaveDTO> dtos) {
-        return ApiResult.success(larpCreatorService.saveRoles(versionId, dtos));
+            @RequestBody ScriptRoleBatchSaveDTO dto) {
+        return ApiResult.success(larpCreatorService.saveRoles(versionId, dto));
     }
 
     @Operation(summary = "Save plot graph")
-    @PostMapping("/script-versions/{versionId}/plot-graph")
+    @PutMapping("/script-versions/{versionId}/plot-graph")
     public ApiResult<Boolean> savePlotGraph(
             @PathVariable Long versionId,
             @RequestBody PlotGraphSaveDTO dto) {
@@ -84,11 +92,11 @@ public class LarpCreatorController extends BaseApi {
     }
 
     @Operation(summary = "Save clues")
-    @PostMapping("/script-versions/{versionId}/clues")
+    @PutMapping("/script-versions/{versionId}/clues")
     public ApiResult<Boolean> saveClues(
             @PathVariable Long versionId,
-            @RequestBody List<PlotClueSaveDTO> dtos) {
-        return ApiResult.success(larpCreatorService.saveClues(versionId, dtos));
+            @RequestBody PlotClueBatchSaveDTO dto) {
+        return ApiResult.success(larpCreatorService.saveClues(versionId, dto));
     }
 
     @Operation(summary = "Create ai assist task")
@@ -99,7 +107,7 @@ public class LarpCreatorController extends BaseApi {
 
     @Operation(summary = "Submit release")
     @PostMapping("/script-versions/{versionId}/release")
-    public ApiResult<Boolean> submitRelease(
+    public ApiResult<ScriptReleaseResultVO> submitRelease(
             @PathVariable Long versionId,
             @RequestBody ScriptReleaseDTO dto) {
         return ApiResult.success(larpCreatorService.submitRelease(versionId, dto));

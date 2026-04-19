@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(codex:*)",
+      "Bash(npm install:*)",
+      "Bash(claude mcp:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:7200)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:7100/doc.html)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8001/docs)",
+      "Bash(npx playwright:*)"
+    ]
+  }
+}

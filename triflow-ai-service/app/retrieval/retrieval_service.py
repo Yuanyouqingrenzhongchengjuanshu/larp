@@ -39,6 +39,12 @@ class RetrievalService:
             limit=2,
             filters={"scriptId": request.scriptId},
         )
+        plot_hits = self.vector_store.search(
+            collection_name="plot_memory",
+            query=query_text,
+            limit=2,
+            filters={"sessionId": request.sessionId},
+        )
         recent_memories = self.memory_store.list_recent(request.sessionId, limit=self.recent_limit)
         evidence_refs = [
             EvidenceRef(
@@ -48,7 +54,7 @@ class RetrievalService:
                 score=hit.score,
                 metadata=hit.metadata,
             )
-            for hit in script_hits
+            for hit in [*script_hits, *plot_hits]
         ]
         for memory in recent_memories[:2]:
             evidence_refs.append(
@@ -57,7 +63,7 @@ class RetrievalService:
                     source="redis_hot_memory",
                     snippet=memory.summary_text,
                     score=0.68,
-                    metadata={"memoryType": memory.memory_type},
+                    metadata={"memoryType": memory.memory_type, "tags": memory.tags},
                 )
             )
         if evidence_refs:

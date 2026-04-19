@@ -1,0 +1,36 @@
+{
+  "title": "灯影旧契",
+  "sourceText": "春灯会闭市后，旧当铺灯牌错置，账册第七页留下撕痕，旧契残页牵出陆青瓷藏契灭证。",
+  "generationMode": "local-rule-prototype",
+  "generatedAt": "2026-04-19T09:38:23.417274+00:00",
+  "shots": [
+    {
+      "shotNo": 1,
+      "sceneDescription": "春灯会闭市后的灯影巷，旧当铺门前只剩半盏风灯，错置灯牌压在门槛旁。",
+      "characterAction": "沈砚俯身查看灯牌，确认灯牌编号与更夫报时不一致。",
+      "cameraAngle": "低机位近景，从灯牌刻痕推到沈砚手中的账册。",
+      "culturalElement": "春灯会、木制灯牌、古风当铺门面"
+    },
+    {
+      "shotNo": 2,
+      "sceneDescription": "当铺内账房昏黄，账册第七页边缘有新撕痕，墨迹尚未完全干透。",
+      "characterAction": "韩知微翻开账册，将撕痕与旧契残页的纸纹对齐。",
+      "cameraAngle": "俯拍特写，纸纹、墨迹和手指动作形成证据焦点。",
+      "culturalElement": "线装账册、宣纸纹理、传统账房陈设"
+    },
+    {
+      "shotNo": 3,
+      "sceneDescription": "巷口更楼下，更夫阿戚回忆三更前后看见的人影，远处祠堂钟声压低氛围。",
+      "characterAction": "更夫阿戚避开直接指认，只说明最后离开者的衣角颜色与报时差异。",
+      "cameraAngle": "中景侧逆光，人物半隐在灯影里，保留悬疑感。",
+      "culturalElement": "更楼、三更报时、祠堂钟声"
+    },
+    {
+      "shotNo": 4,
+      "sceneDescription": "祠堂对质时，旧契残页、账册撕痕与三更口供被摆在供桌前。",
+      "characterAction": "陆青瓷试图转移话题，沈砚和韩知微共同指出藏契灭证链条。",
+      "cameraAngle": "广角正反打，先压迫陆青瓷，再切到证据全景。",
+      "culturalElement": "宗祠供桌、契书、家族名声与礼法冲突"
+    }
+  ]
+}

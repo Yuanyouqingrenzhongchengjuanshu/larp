@@ -17,12 +17,14 @@ public class NpcResponseVO implements BaseVO {
     private String responseMode;
     private String replyText;
     private Long nextNodeId;
+    private String nextNodeCode;
     private List<NpcReply> npcReplies;
     private SceneAction sceneAction;
     private StageTransition stageTransition;
     private List<ClueUpdate> clueUpdates;
     private List<MemoryWrite> memoryWrites;
     private Boolean settlementReady;
+    private String riskLevel;
     private String riskNotice;
 
     @Data

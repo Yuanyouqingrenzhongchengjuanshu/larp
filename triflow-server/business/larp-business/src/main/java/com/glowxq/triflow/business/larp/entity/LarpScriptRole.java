@@ -15,9 +15,15 @@ public class LarpScriptRole implements BaseEntity {
     @Id(keyType = KeyType.Auto)
     private Long id;
     private Long scriptVersionId;
+    private String roleCode;
     private String roleName;
     private String roleType;
     private Integer npcEnabled;
+    private String publicSetting;
+    private String privateSetting;
+    private String speakingStyle;
+    private String goalsJson;
+    private String taboosJson;
     private String initialPersona;
     private String visibilityScope;
 }

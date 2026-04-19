@@ -1,0 +1,46 @@
+{
+  "roomId": 7009,
+  "sessionId": 8009,
+  "captures": [
+    {
+      "name": "opening",
+      "url": "http://127.0.0.1:7200/player/rooms/7009/opening",
+      "screenshot": "output\\browser-lamp-contract\\opening.png",
+      "expectedText": [
+        "沈砚",
+        "更夫阿戚",
+        "小掌柜周循",
+        "错置灯牌",
+        "账册第七页撕痕"
+      ]
+    },
+    {
+      "name": "session",
+      "url": "http://127.0.0.1:7200/player/sessions/8009",
+      "screenshot": "output\\browser-lamp-contract\\session.png",
+      "expectedText": [
+        "祠堂对质",
+        "更夫阿戚",
+        "小掌柜周循",
+        "旧契残页",
+        "安神散药包",
+        "三更口供"
+      ]
+    },
+    {
+      "name": "settlement",
+      "url": "http://127.0.0.1:7200/player/sessions/8009/settlement",
+      "screenshot": "output\\browser-lamp-contract\\settlement.png",
+      "expectedText": [
+        "真相成立",
+        "查明真相阵营",
+        "灭证保身阵营",
+        "沈砚",
+        "陆青瓷",
+        "韩知微",
+        "未达成"
+      ]
+    }
+  ],
+  "consoleErrors": []
+}

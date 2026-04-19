@@ -1,0 +1,571 @@
+{
+  "status": "PASS",
+  "apiBaseUrl": "http://127.0.0.1:7100",
+  "scriptId": 14,
+  "roomId": 7008,
+  "sessionId": 8008,
+  "matchDurationMs": 4653.66,
+  "totalFlowDurationMs": 17183.88,
+  "players": [
+    {
+      "username": "jack",
+      "userId": 3
+    },
+    {
+      "username": "mask",
+      "userId": 4
+    },
+    {
+      "username": "chen",
+      "userId": 5
+    }
+  ],
+  "actionLatency": {
+    "count": 3,
+    "minMs": 2992.69,
+    "maxMs": 5789.39,
+    "avgMs": 3973.46,
+    "p50Ms": 3138.29,
+    "p95Ms": 5789.39
+  },
+  "endpointLatency": {
+    "count": 46,
+    "minMs": 1.64,
+    "maxMs": 5789.39,
+    "avgMs": 274.22,
+    "p50Ms": 3.72,
+    "p95Ms": 2992.69
+  },
+  "endpointSampleCount": 46,
+  "endpointSamples": [
+    {
+      "sampleType": "login",
+      "method": "POST",
+      "pathname": "/base/client/auth/login",
+      "ok": true,
+      "durationMs": 129.75,
+      "username": "admin"
+    },
+    {
+      "sampleType": "adminFindUser",
+      "method": "GET",
+      "pathname": "/base/admin/system/user/page",
+      "ok": true,
+      "durationMs": 95.78,
+      "username": "chen"
+    },
+    {
+      "sampleType": "login",
+      "method": "POST",
+      "pathname": "/base/client/auth/login",
+      "ok": true,
+      "durationMs": 111.91,
+      "username": "jack"
+    },
+    {
+      "sampleType": "login",
+      "method": "POST",
+      "pathname": "/base/client/auth/login",
+      "ok": true,
+      "durationMs": 102.27,
+      "username": "mask"
+    },
+    {
+      "sampleType": "login",
+      "method": "POST",
+      "pathname": "/base/client/auth/login",
+      "ok": true,
+      "durationMs": 99.97,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketCreate",
+      "method": "POST",
+      "pathname": "/larp/player/match-tickets",
+      "ok": true,
+      "durationMs": 11.54,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketCreate",
+      "method": "POST",
+      "pathname": "/larp/player/match-tickets",
+      "ok": true,
+      "durationMs": 5.74,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketCreate",
+      "method": "POST",
+      "pathname": "/larp/player/match-tickets",
+      "ok": true,
+      "durationMs": 5.54,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 5.84,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 3.88,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 2.7,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 4.22,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 2.97,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 2.45,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 3.48,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 2.16,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 1.64,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 3.44,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 2.82,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 2.36,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 3.28,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 2.55,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 2.03,
+      "username": "chen"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9022",
+      "ok": true,
+      "durationMs": 15.93,
+      "username": "jack"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9023",
+      "ok": true,
+      "durationMs": 2.88,
+      "username": "mask"
+    },
+    {
+      "sampleType": "matchTicketPoll",
+      "method": "GET",
+      "pathname": "/larp/player/match-tickets/9024",
+      "ok": true,
+      "durationMs": 2.04,
+      "username": "chen"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 3.26,
+      "username": "jack"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 2.07,
+      "username": "jack"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 2.26,
+      "username": "mask"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 2.35,
+      "username": "mask"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 2.16,
+      "username": "chen"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 2.39,
+      "username": "chen"
+    },
+    {
+      "sampleType": "preActionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 1.96,
+      "username": "jack",
+      "actionType": "INSPECT"
+    },
+    {
+      "sampleType": "sessionActionSubmit",
+      "method": "POST",
+      "pathname": "/larp/player/sessions/8008/actions",
+      "ok": true,
+      "durationMs": 5789.39,
+      "username": "jack",
+      "actionType": "INSPECT"
+    },
+    {
+      "sampleType": "preActionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 3.72,
+      "username": "mask",
+      "actionType": "SPEAK"
+    },
+    {
+      "sampleType": "sessionActionSubmit",
+      "method": "POST",
+      "pathname": "/larp/player/sessions/8008/actions",
+      "ok": true,
+      "durationMs": 2992.69,
+      "username": "mask",
+      "actionType": "SPEAK"
+    },
+    {
+      "sampleType": "preActionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 3.67,
+      "username": "chen",
+      "actionType": "USE_CLUE"
+    },
+    {
+      "sampleType": "sessionActionSubmit",
+      "method": "POST",
+      "pathname": "/larp/player/sessions/8008/actions",
+      "ok": true,
+      "durationMs": 3138.29,
+      "username": "chen",
+      "actionType": "USE_CLUE"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 5.14,
+      "username": "jack"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 5.09,
+      "username": "jack"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 5.34,
+      "username": "mask"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 5,
+      "username": "mask"
+    },
+    {
+      "sampleType": "roomOpeningRead",
+      "method": "GET",
+      "pathname": "/larp/player/rooms/7008/opening",
+      "ok": true,
+      "durationMs": 5.33,
+      "username": "chen"
+    },
+    {
+      "sampleType": "sessionContextRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/context",
+      "ok": true,
+      "durationMs": 4.94,
+      "username": "chen"
+    },
+    {
+      "sampleType": "sessionTimelineRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/timeline",
+      "ok": true,
+      "durationMs": 5.27,
+      "username": "jack"
+    },
+    {
+      "sampleType": "sessionSettlementRead",
+      "method": "GET",
+      "pathname": "/larp/player/sessions/8008/settlement",
+      "ok": true,
+      "durationMs": 4.77,
+      "username": "jack"
+    }
+  ],
+  "actionResponses": [
+    {
+      "username": "jack",
+      "actionType": "INSPECT",
+      "durationMs": 5789.39,
+      "accepted": true,
+      "responseMode": "TEXT",
+      "npcReplyCount": 1,
+      "npcReplies": [
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "replyText": "“若要细查，先别把线头撒得太开。从错置灯牌往回核对开场导入，比四处追问更稳。”"
+        }
+      ],
+      "stageTransition": {
+        "fromStageId": "stage-opening",
+        "toStageId": "stage-investigation",
+        "toStageName": "调查追问"
+      },
+      "clueUpdates": [
+        {
+          "clueId": "clue-old-contract-fragment",
+          "title": "旧契残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-calming-powder",
+          "title": "安神散药包",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-third-watch-testimony",
+          "title": "三更口供",
+          "status": "DISCOVERED"
+        }
+      ],
+      "settlementReady": false,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    },
+    {
+      "username": "mask",
+      "actionType": "SPEAK",
+      "durationMs": 2992.69,
+      "accepted": true,
+      "responseMode": "TEXT",
+      "npcReplyCount": 1,
+      "npcReplies": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "replyText": "“我只说自己担得住的一段：负责灯影巷三更报时，看见过谁离开当铺。我说话短句、谨慎，只在被问到三更、灯牌、离开时间时补充口供，验证三更时间线可以查，但不要主动说出凶手；若要继续，先把错置灯牌同我这段口供对上。”"
+        }
+      ],
+      "stageTransition": null,
+      "clueUpdates": [],
+      "settlementReady": false,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    },
+    {
+      "username": "chen",
+      "actionType": "USE_CLUE",
+      "durationMs": 3138.29,
+      "accepted": true,
+      "responseMode": "TEXT",
+      "npcReplyCount": 1,
+      "npcReplies": [
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "replyText": "“这安神散药包不是寻常交接能留下的物件。你们若要问出实情，须把它和今夜的口供一道对照，单看一面还不够。”"
+        }
+      ],
+      "stageTransition": {
+        "fromStageId": "stage-investigation",
+        "toStageId": "stage-confrontation",
+        "toStageName": "祠堂对质"
+      },
+      "clueUpdates": [],
+      "settlementReady": true,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    }
+  ],
+  "finalStage": [
+    "祠堂对质(stage-confrontation)"
+  ],
+  "timelineCount": 15,
+  "stageTransitions": [
+    {
+      "id": 5102,
+      "eventType": "STAGE_TRANSITION",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "剧情已从 开场导入(stage-opening) 推进到 调查追问(stage-investigation)",
+      "createTime": "2026-04-19 17:20:49"
+    },
+    {
+      "id": 5109,
+      "eventType": "STAGE_TRANSITION",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)",
+      "createTime": "2026-04-19 17:20:55"
+    }
+  ],
+  "settlement": {
+    "endingType": "真相成立",
+    "campResult": [
+      {
+        "campName": "查明真相阵营",
+        "result": "胜利",
+        "summary": "旧契残页、三更口供与账册撕痕互相印证，藏契灭证链条成立。"
+      },
+      {
+        "campName": "灭证保身阵营",
+        "result": "失败",
+        "summary": "陆青瓷拖延调查和转移视线的策略被拆穿，旧契无法继续隐匿。"
+      }
+    ],
+    "roleOutcome": [
+      {
+        "roleId": 223325971,
+        "roleName": "沈砚",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "串联账册撕痕、旧契残页与三更口供，证明掌柜死前确有第二人接触旧契。"
+      },
+      {
+        "roleId": 1262465695,
+        "roleName": "陆青瓷",
+        "camp": "灭证保身阵营",
+        "result": "未达成",
+        "summary": "藏起旧契并把调查导向货款纠纷的意图被公开，灭证保身失败。"
+      },
+      {
+        "roleId": 636155636,
+        "roleName": "韩知微",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "证明掌柜死因异常，同时避免把安神散药包误当成唯一罪证。"
+      }
+    ]
+  },
+  "measuredAt": "2026-04-19T09:20:55.543Z"
+}

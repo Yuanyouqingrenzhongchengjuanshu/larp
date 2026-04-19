@@ -1,27 +1,26 @@
 package com.glowxq.triflow.business.larp.pojo.dto;
 
-import com.glowxq.common.core.common.entity.base.BaseDTO;
-import com.glowxq.common.core.common.entity.base.BaseEntity;
-import com.glowxq.common.core.util.MapStructUtils;
-import com.glowxq.triflow.business.larp.entity.LarpPlotClue;
-import io.github.linpeilie.annotations.AutoMapper;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.io.Serializable;
+
 @Data
 @Schema(description = "Plot clue save dto")
-@AutoMapper(target = LarpPlotClue.class)
-public class PlotClueSaveDTO implements BaseDTO {
+public class PlotClueSaveDTO implements Serializable {
 
-    private Long id;
-    private Long nodeId;
-    private String clueCode;
-    private String clueTitle;
-    private String visibilityScope;
-    private Integer clueStatus;
+    @Schema(description = "Clue identifier")
+    private String clueId;
 
-    @Override
-    public BaseEntity buildEntity() {
-        return MapStructUtils.convert(this, LarpPlotClue.class);
-    }
+    @Schema(description = "Clue title")
+    private String title;
+
+    @Schema(description = "Reveal stage identifier")
+    private String revealStageId;
+
+    @Schema(description = "Visibility rule")
+    private String visibilityRule;
+
+    @Schema(description = "Verify rule")
+    private String verifyRule;
 }

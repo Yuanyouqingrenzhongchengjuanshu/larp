@@ -1,0 +1,84 @@
+{
+  "consoleErrors": [],
+  "httpFailures": [],
+  "insertCandidateTexts": "候选剧情片段\n\n共 1 个节点候选\n\n采纳方式：插入当前节点后\n\n插入当前节点后\n\n调查\n\n围绕“在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。”补一个承上启下的剧情节点。\n\n风险提示\n当前为本地回退结果，建议人工确认节点与分支后再采纳。",
+  "afterInsert": {
+    "saveMessage": "AI 候选已插入到当前节点后",
+    "cards": [
+      "第 1 幕 / 开场\n\n待填写节点摘要\nnode-1\n→ node-2",
+      "第 2 幕 / 调查\n\n围绕“在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。”补一个承上启下的剧情节点。\nnode-2\n待补分支"
+    ],
+    "activeNodeId": "node-2",
+    "activeSummary": "围绕“在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。”补一个承上启下的剧情节点。"
+  },
+  "rewriteCandidateTexts": "候选剧情片段\n\n共 1 个节点候选\n\n采纳方式：改写当前节点\n\n改写当前节点草稿\n\n调查\n\n围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。\n\n风险提示\n模型结果复用了占位文本或现有分支，已回退为最小剧情候选。\n当前为 rewrite_selected 模式，请只在确认目标节点后再采纳候选。",
+  "afterRewrite": {
+    "saveMessage": "AI 候选已改写当前节点草稿",
+    "cards": [
+      "第 1 幕 / 开场\n\n待填写节点摘要\nnode-1\n→ node-2",
+      "第 2 幕 / 调查\n\n围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。\nnode-2\n待补分支"
+    ],
+    "activeNodeId": "node-2",
+    "activeSummary": "围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。",
+    "node2CardText": " 第 2 幕 / 调查围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。node-2 待补分支 "
+  },
+  "aiResponses": [
+    {
+      "status": 200,
+      "body": {
+        "code": 0,
+        "message": "SUCCESS",
+        "data": {
+          "taskId": 3011,
+          "assistType": "REWRITE_SETTING",
+          "status": "SUCCESS",
+          "previewText": "节点建议：围绕“在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。”补一个承上启下的剧情节点。",
+          "suggestions": [
+            "节点建议：围绕“在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。”补一个承上启下的剧情节点。",
+            "节点类型：INVESTIGATION",
+            "分支建议：优先遵守“世界观 架空古风 的表达应保持国风语义与角色身份一致。”后再推进到下一幕。"
+          ],
+          "riskNotes": [
+            "当前为本地回退结果，建议人工确认节点与分支后再采纳。"
+          ],
+          "operationMode": "insert_after"
+        },
+        "requestId": "B06602F2D2424F66A90B677653187399",
+        "failed": false,
+        "paged": false,
+        "success": true,
+        "alertError": false,
+        "clientError": false,
+        "businessError": false
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "code": 0,
+        "message": "SUCCESS",
+        "data": {
+          "taskId": 3012,
+          "assistType": "REWRITE_SETTING",
+          "status": "SUCCESS",
+          "previewText": "节点建议：围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。",
+          "suggestions": [
+            "节点建议：围绕“把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。”补足一个承上启下的剧情节点。"
+          ],
+          "riskNotes": [
+            "模型结果复用了占位文本或现有分支，已回退为最小剧情候选。",
+            "当前为 rewrite_selected 模式，请只在确认目标节点后再采纳候选。"
+          ],
+          "operationMode": "rewrite_selected"
+        },
+        "requestId": "EF9B2E93AB474291BBC28C15045ED2F0",
+        "failed": false,
+        "paged": false,
+        "success": true,
+        "alertError": false,
+        "clientError": false,
+        "businessError": false
+      }
+    }
+  ]
+}

@@ -105,6 +105,8 @@ services:
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-triflow}
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-triflow123}
       MINIO_BUCKET: ${MINIO_BUCKET:-triflow}
+      TRIFLOW_LARP_AI_BASE_URL: ${TRIFLOW_LARP_AI_BASE_URL:-http://ai-service:8001}
+      TRIFLOW_INTERNAL_SERVICE_TOKEN: ${TRIFLOW_INTERNAL_SERVICE_TOKEN:-dev-internal-token}
     ports:
       - "${SERVER_PORT:-7100}:7100"
     depends_on:
@@ -114,6 +116,43 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    networks:
+      - triflow-network
+
+  ai-service:
+    build:
+      context: ./triflow-ai-service
+      dockerfile: Dockerfile
+    container_name: triflow-ai-service
+    restart: unless-stopped
+    environment:
+      TRIFLOW_AI_SERVICE_NAME: ${TRIFLOW_AI_SERVICE_NAME:-Triflow AI Service}
+      TRIFLOW_AI_API_PREFIX: ${TRIFLOW_AI_API_PREFIX:-/internal/ai}
+      TRIFLOW_INTERNAL_SERVICE_TOKEN: ${TRIFLOW_INTERNAL_SERVICE_TOKEN:-dev-internal-token}
+      TRIFLOW_DEFAULT_MODEL_PROVIDER: ${TRIFLOW_DEFAULT_MODEL_PROVIDER:-qwen}
+      TRIFLOW_OPENAI_BASE_URL: ${TRIFLOW_OPENAI_BASE_URL:-}
+      TRIFLOW_OPENAI_API_KEY: ${TRIFLOW_OPENAI_API_KEY:-}
+      TRIFLOW_QWEN_MODEL: ${TRIFLOW_QWEN_MODEL:-qwen-turbo}
+      TRIFLOW_LLAMA_MODEL: ${TRIFLOW_LLAMA_MODEL:-llama-3.1-8b-instruct}
+      TRIFLOW_OPENAI_TIMEOUT_SECONDS: ${TRIFLOW_OPENAI_TIMEOUT_SECONDS:-30}
+      TRIFLOW_OPENAI_TEMPERATURE: ${TRIFLOW_OPENAI_TEMPERATURE:-0.2}
+      TRIFLOW_MEMORY_RECENT_LIMIT: ${TRIFLOW_MEMORY_RECENT_LIMIT:-5}
+    ports:
+      - "${TRIFLOW_AI_SERVICE_PORT:-8001}:8001"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; import sys; sys.exit(0 if urlopen('http://localhost:8001/docs').status == 200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
     networks:
       - triflow-network
 
@@ -129,6 +168,7 @@ services:
       - "${WEB_PORT:-7200}:8080"
     depends_on:
       - server
+      - ai-service
     networks:
       - triflow-network
 

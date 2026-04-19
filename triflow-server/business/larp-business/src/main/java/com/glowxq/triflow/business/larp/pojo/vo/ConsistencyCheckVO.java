@@ -11,5 +11,8 @@ import java.util.List;
 public class ConsistencyCheckVO implements BaseVO {
 
     private Boolean passed;
+    private String riskFlag;
+    private List<String> issues;
     private List<String> warnings;
+    private String suggestedFallbackReply;
 }

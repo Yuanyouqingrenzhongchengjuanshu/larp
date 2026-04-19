@@ -19,14 +19,36 @@ async function viteInjectAppLoadingPlugin(
   const loadingHtml = await getLoadingRawByHtmlTemplate(loadingTemplate);
   const { version } = await readPackageJSON(process.cwd());
   const envRaw = isBuild ? 'prod' : 'dev';
-  const cacheName = `'${env.VITE_APP_NAMESPACE}-${version}-${envRaw}-preferences-theme'`;
+  const themeCacheName = `'${env.VITE_APP_NAMESPACE}-${version}-${envRaw}-preferences-theme'`;
+  const preferencesCacheName = `'${env.VITE_APP_NAMESPACE}-${version}-${envRaw}-preferences'`;
 
   // 获取缓存的主题
   // 保证黑暗主题下，刷新页面时，loading也是黑暗主题
   const injectScript = `
   <script data-app-loading="inject-js">
-  var theme = localStorage.getItem(${cacheName});
-  document.documentElement.classList.toggle('dark', /dark/.test(theme));
+  (function () {
+    var root = document.documentElement;
+    var theme = localStorage.getItem(${themeCacheName});
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = theme === 'dark' || (theme === 'auto' && prefersDark);
+    root.classList.toggle('dark', isDark);
+    root.setAttribute('data-app-loading-theme', 'larp');
+
+    var cachedPreferences = localStorage.getItem(${preferencesCacheName});
+    if (!cachedPreferences) {
+      return;
+    }
+
+    try {
+      var parsed = JSON.parse(cachedPreferences);
+      var colorPrimary = parsed?.value?.theme?.colorPrimary || parsed?.theme?.colorPrimary;
+      if (typeof colorPrimary === 'string' && colorPrimary.trim()) {
+        root.style.setProperty('--app-loading-primary-color', colorPrimary);
+      }
+    } catch (error) {
+      console.warn('[Triflow] 读取 loading 主题缓存失败:', error);
+    }
+  })();
 </script>
 `;
 

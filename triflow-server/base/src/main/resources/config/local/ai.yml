@@ -4,6 +4,10 @@ triflow:
     default-provider: deepseek
     memory-window-size: 20
     memory-storage: memory
+    larp:
+      internal-base-url: ${TRIFLOW_LARP_AI_BASE_URL:http://127.0.0.1:8001}
+      internal-service-token: ${TRIFLOW_INTERNAL_SERVICE_TOKEN:dev-internal-token}
+      timeout-millis: ${TRIFLOW_LARP_AI_TIMEOUT_MILLIS:60000}
     logging:
       enabled: true
       include-prompt: false

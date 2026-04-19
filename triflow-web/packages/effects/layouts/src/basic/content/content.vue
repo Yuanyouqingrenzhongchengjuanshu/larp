@@ -44,14 +44,11 @@ function getTransitionName(_route: RouteLocationNormalizedLoaded) {
     return transitionName;
   }
 
-  // 如果页面已经加载过，则不使用动画
-  // if (route.meta.loaded) {
-  //   return;
-  // }
-  // 已经打开且已经加载过的页面不使用动画
-  // const inTabs = getCachedTabs.value.includes(route.name as string);
+  // 已访问页面与隐藏路由页禁用 out-in 动画，避免内容区停留在空白中间态。
+  if (_route.meta.loaded || _route.meta.hideInMenu) {
+    return;
+  }
 
-  // return inTabs && route.meta.loaded ? undefined : transitionName;
   return transitionName;
 }
 
@@ -101,7 +98,7 @@ function transformComponent(
     <IFrameRouterView />
     <RouterView v-slot="{ Component, route }">
       <Transition
-        v-if="getEnabledTransition"
+        v-if="getEnabledTransition && getTransitionName(route)"
         :name="getTransitionName(route)"
         appear
         mode="out-in"

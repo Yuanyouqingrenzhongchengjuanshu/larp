@@ -7,6 +7,7 @@ import com.glowxq.triflow.business.larp.pojo.dto.ReviewDecisionDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.ReviewQueueQueryDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.RiskEventQueryDTO;
 import com.glowxq.triflow.business.larp.pojo.vo.AdminSessionDetailVO;
+import com.glowxq.triflow.business.larp.pojo.vo.ReviewDecisionResultVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptReviewVO;
 import com.glowxq.triflow.business.larp.pojo.vo.SessionRiskEventVO;
 import com.glowxq.triflow.business.larp.service.LarpAdminService;
@@ -33,7 +34,7 @@ public class LarpAdminController extends BaseApi {
 
     @Operation(summary = "Submit review decision")
     @PostMapping("/scripts/{scriptId}/review-decisions")
-    public ApiResult<Boolean> reviewDecision(
+    public ApiResult<ReviewDecisionResultVO> reviewDecision(
             @PathVariable Long scriptId,
             @RequestBody ReviewDecisionDTO dto) {
         return ApiResult.success(larpAdminService.submitReviewDecision(scriptId, dto));

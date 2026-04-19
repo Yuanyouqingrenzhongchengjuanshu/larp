@@ -1,0 +1,236 @@
+{
+  "finalUrl": "http://127.0.0.1:7200/creator/script-versions/1/plot",
+  "targetVisible": true,
+  "insertCandidateVisible": true,
+  "insertRiskContainsTarget": true,
+  "rewriteCandidateVisible": true,
+  "rewriteTargetTestId": "plot-node-card-node-2",
+  "aiRequests": [
+    {
+      "scriptId": "1",
+      "scriptVersionId": "1",
+      "assistType": "REWRITE_SETTING",
+      "scene": "PLOT_EDITOR",
+      "contextPayload": {
+        "operationMode": "insert_after",
+        "activeNodeId": "node-1",
+        "targetNodeId": "node-1",
+        "insertAfterToNodeId": "node-2",
+        "nodes": [
+          {
+            "nodeId": "node-1",
+            "nodeType": "OPENING",
+            "stageOrder": 1,
+            "summary": ""
+          },
+          {
+            "nodeId": "node-2",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 2,
+            "summary": ""
+          },
+          {
+            "nodeId": "node-3",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 3,
+            "summary": ""
+          }
+        ],
+        "branches": [
+          {
+            "branchId": "branch-1",
+            "fromNodeId": "node-1",
+            "toNodeId": "node-2",
+            "triggerRule": "完成第 1 幕后进入下一节点"
+          },
+          {
+            "branchId": "branch-2",
+            "fromNodeId": "node-1",
+            "toNodeId": "node-3",
+            "triggerRule": "侍从改口后直转第三幕"
+          },
+          {
+            "branchId": "branch-3",
+            "fromNodeId": "node-2",
+            "toNodeId": "node-3",
+            "triggerRule": ""
+          }
+        ]
+      },
+      "worldType": "架空古风",
+      "sourceText": "大胤王朝盛世之下，皇城之中却诡事频发。三年前，权倾一时的镇北侯府因“通敌谋逆”满门倾覆，真相被尘封，相关卷宗尽数焚毁，只留下一段无人敢提的旧案。如今，随着一场宫宴上的离奇命案重现，一本传闻中记载诸多秘辛的“夜行录”再度现世，引得朝堂、后宫、世家与江湖各方势力暗中争夺。\n\n有人是奉旨查案的清流重臣，有人是深藏身份的旧案遗孤，有人披着忠臣之名步步为营，也有人身处局中却不过是被命运推上棋盘的弃子。众人因不同目的汇聚于这场锦衣夜行的局中，在笙歌夜宴、深宫密道、血色旧宅与边关秘信之间反复试探。每一句话都可能是陷阱，每一次联手都暗藏背叛，每个人都拥有不可告人的秘密。\n\n这是一个融合宫廷权谋、身份悬疑与情感博弈的古风故事。玩家将从一桩命案出发，逐步揭开旧案、秘旨、叛乱与皇权更替背后的层层真相。在迷局之中，没有绝对无辜之人，也没有绝对正确的选择。你以为自己在追查真相，到最后却可能发现，自己本身就是这场阴谋的一部分。",
+      "instruction": "请围绕剧情编排生成候选，不要输出角色卡或线索包。\n请尽量按字段返回：节点建议、节点类型、分支建议。\n本次采纳方式：insert_after\n在夜宴主线和旧案调查之间插入一个侍从改口的转折，只顺延选中的后继分支。",
+      "constraints": [
+        "题材：宫廷悬案",
+        "世界观：架空古风"
+      ]
+    },
+    {
+      "scriptId": "1",
+      "scriptVersionId": "1",
+      "assistType": "REWRITE_SETTING",
+      "scene": "PLOT_EDITOR",
+      "contextPayload": {
+        "operationMode": "rewrite_selected",
+        "activeNodeId": "node-2",
+        "targetNodeId": "node-2",
+        "nodes": [
+          {
+            "nodeId": "node-1",
+            "nodeType": "OPENING",
+            "stageOrder": 1,
+            "summary": ""
+          },
+          {
+            "nodeId": "node-4",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 2,
+            "summary": "待补摘要"
+          },
+          {
+            "nodeId": "node-5",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 3,
+            "summary": "待补摘要"
+          },
+          {
+            "nodeId": "node-2",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 4,
+            "summary": ""
+          },
+          {
+            "nodeId": "node-3",
+            "nodeType": "INVESTIGATION",
+            "stageOrder": 5,
+            "summary": ""
+          }
+        ],
+        "branches": [
+          {
+            "branchId": "branch-1",
+            "fromNodeId": "node-5",
+            "toNodeId": "node-2",
+            "triggerRule": "完成第 1 幕后进入下一节点"
+          },
+          {
+            "branchId": "branch-2",
+            "fromNodeId": "node-1",
+            "toNodeId": "node-3",
+            "triggerRule": "侍从改口后直转第三幕"
+          },
+          {
+            "branchId": "branch-3",
+            "fromNodeId": "node-2",
+            "toNodeId": "node-3",
+            "triggerRule": ""
+          },
+          {
+            "branchId": "branch-4",
+            "fromNodeId": "node-1",
+            "toNodeId": "node-4",
+            "triggerRule": "完成第 1 幕后推进到第 4 幕"
+          },
+          {
+            "branchId": "branch-5",
+            "fromNodeId": "node-4",
+            "toNodeId": "node-5",
+            "triggerRule": "完成第 4 幕后推进到第 5 幕"
+          }
+        ]
+      },
+      "worldType": "架空古风",
+      "sourceText": "大胤王朝盛世之下，皇城之中却诡事频发。三年前，权倾一时的镇北侯府因“通敌谋逆”满门倾覆，真相被尘封，相关卷宗尽数焚毁，只留下一段无人敢提的旧案。如今，随着一场宫宴上的离奇命案重现，一本传闻中记载诸多秘辛的“夜行录”再度现世，引得朝堂、后宫、世家与江湖各方势力暗中争夺。\n\n有人是奉旨查案的清流重臣，有人是深藏身份的旧案遗孤，有人披着忠臣之名步步为营，也有人身处局中却不过是被命运推上棋盘的弃子。众人因不同目的汇聚于这场锦衣夜行的局中，在笙歌夜宴、深宫密道、血色旧宅与边关秘信之间反复试探。每一句话都可能是陷阱，每一次联手都暗藏背叛，每个人都拥有不可告人的秘密。\n\n这是一个融合宫廷权谋、身份悬疑与情感博弈的古风故事。玩家将从一桩命案出发，逐步揭开旧案、秘旨、叛乱与皇权更替背后的层层真相。在迷局之中，没有绝对无辜之人，也没有绝对正确的选择。你以为自己在追查真相，到最后却可能发现，自己本身就是这场阴谋的一部分。\n待补摘要\n待补摘要",
+      "instruction": "请围绕剧情编排生成候选，不要输出角色卡或线索包。\n请尽量按字段返回：节点建议、节点类型、分支建议。\n本次采纳方式：rewrite_selected\n把当前调查节点改成侍从当庭改口、矛盾提前爆发的版本。",
+      "constraints": [
+        "题材：宫廷悬案",
+        "世界观：架空古风"
+      ]
+    }
+  ],
+  "aiResponses": [
+    {
+      "status": 200,
+      "body": {
+        "code": 0,
+        "message": "SUCCESS",
+        "data": {
+          "taskId": 3003,
+          "assistType": "REWRITE_SETTING",
+          "status": "SUCCESS",
+          "previewText": "节点建议：待补摘要",
+          "suggestions": [
+            "节点建议：待补摘要",
+            "节点类型：INVESTIGATION",
+            "节点建议：待补摘要",
+            "节点类型：INVESTIGATION"
+          ],
+          "riskNotes": [
+            "当前为 insert_after 模式，将只顺延目标后继节点 node-2。"
+          ],
+          "operationMode": "insert_after"
+        },
+        "requestId": "0176C6021E2A4581A9DDE4B6413EC4F0",
+        "failed": false,
+        "paged": false,
+        "success": true,
+        "alertError": false,
+        "clientError": false,
+        "businessError": false
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "code": 0,
+        "message": "SUCCESS",
+        "data": {
+          "taskId": 3004,
+          "assistType": "REWRITE_SETTING",
+          "status": "SUCCESS",
+          "previewText": "节点建议：侍从改口",
+          "suggestions": [
+            "节点建议：侍从改口",
+            "节点类型：INVESTIGATION",
+            "节点建议：直转第三幕",
+            "节点类型：INVESTIGATION"
+          ],
+          "riskNotes": [
+            "当前为 rewrite_selected 模式，请只在确认目标节点后再采纳候选。"
+          ],
+          "operationMode": "rewrite_selected"
+        },
+        "requestId": "A81FEFA5FBC1410FA58FEE628058CC93",
+        "failed": false,
+        "paged": false,
+        "success": true,
+        "alertError": false,
+        "clientError": false,
+        "businessError": false
+      }
+    }
+  ],
+  "nodeCards": [
+    " 第 1 幕 / 开场待填写节点摘要node-1 → node-3 → node-4",
+    " 第 2 幕 / 调查待补摘要node-4 → node-5",
+    " 第 3 幕 / 调查待补摘要node-5 → node-2",
+    " 第 4 幕 / 调查待填写节点摘要node-2 → node-3",
+    " 第 5 幕 / 调查待填写节点摘要node-3 待补分支 "
+  ],
+  "branchTexts": [
+    "node-5 → node-2",
+    "node-1 → node-3",
+    "node-2 → node-3",
+    "node-1 → node-4",
+    "node-4 → node-5"
+  ],
+  "activeNodeId": "node-2",
+  "activeSummary": "",
+  "rememberedMode": "rewrite_selected",
+  "insertMessageVisible": false,
+  "rewriteMessageVisible": false,
+  "insertErrorContains": false,
+  "rewriteErrorContains": false,
+  "consoleErrors": [],
+  "httpFailures": []
+}

@@ -1,0 +1,696 @@
+html.larp-creator-theme,
+body.larp-creator-theme {
+  --larp-theme-primary-50: var(--primary-50, 42 63% 96%);
+  --larp-theme-primary-100: var(--primary-100, 41 61% 91%);
+  --larp-theme-primary-200: var(--primary-200, 40 58% 84%);
+  --larp-theme-primary-300: var(--primary-300, 40 55% 74%);
+  --larp-theme-primary-400: var(--primary-400, 39 52% 63%);
+  --larp-theme-primary-500: var(--primary-500, 39 49% 52%);
+  --larp-theme-primary-600: var(--primary-600, 39 54% 44%);
+  --larp-theme-primary-700: var(--primary-700, 39 57% 36%);
+  --larp-theme-primary-800: var(--primary-800, 38 59% 28%);
+  --larp-theme-primary-900: var(--primary-900, 36 60% 20%);
+  --larp-theme-primary-950: var(--primary-950, 35 66% 14%);
+  --creator-primary: hsl(var(--larp-theme-primary-500));
+  --creator-primary-dark: hsl(var(--larp-theme-primary-700));
+  --creator-accent: hsl(var(--larp-theme-primary-700));
+  --creator-accent-dark: hsl(var(--larp-theme-primary-900));
+  --creator-surface: rgba(255, 249, 239, 0.94);
+  --creator-surface-strong: rgba(249, 239, 221, 0.98);
+  --creator-surface-soft: hsl(var(--larp-theme-primary-500) / 0.1);
+  --creator-border: hsl(var(--larp-theme-primary-700) / 0.2);
+  --creator-border-strong: hsl(var(--larp-theme-primary-700) / 0.34);
+  --creator-text: #3b2a18;
+  --creator-muted: #7a6247;
+  --creator-placeholder: #a48663;
+  --creator-success: #5d876d;
+  --creator-danger: #b25f4e;
+  --larp-page-bg: #f7efe2;
+  --larp-page-bg-deep: #eadbc5;
+  --larp-panel-bg: rgba(255, 250, 242, 0.9);
+  --larp-panel-bg-strong: rgba(248, 239, 225, 0.96);
+  --larp-panel-border: hsl(var(--larp-theme-primary-700) / 0.2);
+  --larp-panel-border-strong: hsl(var(--larp-theme-primary-700) / 0.34);
+  --larp-text-primary: #3b2a18;
+  --larp-text-secondary: #7a6247;
+  --larp-text-muted: #a48663;
+  --larp-gold: hsl(var(--larp-theme-primary-500));
+  --larp-gold-soft: hsl(var(--larp-theme-primary-500) / 0.16);
+  --larp-gold-strong: hsl(var(--larp-theme-primary-700));
+  --larp-success-bg: rgba(93, 135, 109, 0.14);
+  --larp-success-border: rgba(93, 135, 109, 0.3);
+  --larp-success-text: #3f6d51;
+  --larp-danger-bg: rgba(178, 95, 78, 0.12);
+  --larp-danger-border: rgba(178, 95, 78, 0.28);
+  --larp-danger-text: #b25f4e;
+  --larp-sidebar-bg: rgba(247, 238, 221, 0.98);
+  --larp-sidebar-bg-deep: rgba(236, 223, 199, 0.98);
+  --larp-sidebar-border: hsl(var(--larp-theme-primary-700) / 0.2);
+  --larp-sidebar-text: rgba(59, 42, 24, 0.78);
+  --larp-sidebar-text-strong: #3b2a18;
+  --larp-sidebar-hover-bg: hsl(var(--larp-theme-primary-500) / 0.14);
+  --larp-sidebar-active-bg:
+    linear-gradient(
+      135deg,
+      hsl(var(--larp-theme-primary-500) / 0.96) 0%,
+      hsl(var(--larp-theme-primary-700) / 0.96) 100%
+    );
+  --larp-sidebar-active-text: #1f160a;
+
+  --background: 36 48% 96%;
+  --background-deep: 38 38% 91%;
+  --foreground: 28 34% 20%;
+  --card: 40 43% 97%;
+  --card-foreground: 28 34% 20%;
+  --popover: 36 45% 95%;
+  --popover-foreground: 28 34% 20%;
+  --muted: 36 30% 90%;
+  --muted-foreground: 28 18% 42%;
+  --primary: var(--larp-theme-primary-500);
+  --primary-foreground: 28 42% 13%;
+  --secondary: 34 31% 89%;
+  --secondary-foreground: 28 34% 20%;
+  --accent: 36 36% 87%;
+  --accent-dark: 35 31% 82%;
+  --accent-darker: 32 29% 77%;
+  --accent-lighter: 42 46% 98%;
+  --accent-hover: 36 34% 83%;
+  --accent-foreground: 28 34% 20%;
+  --heavy: 35 31% 84%;
+  --heavy-foreground: 28 34% 20%;
+  --border: 33 29% 78%;
+  --input: 33 29% 82%;
+  --input-background: 40 43% 98%;
+  --input-placeholder: 30 19% 58%;
+  --ring: var(--larp-theme-primary-500);
+  --sidebar: 36 48% 95%;
+  --sidebar-deep: 34 37% 90%;
+  --menu: var(--sidebar);
+  --header: 36 48% 95%;
+  --overlay: 30 18% 12% / 38%;
+  --overlay-content: 36 40% 90% / 58%;
+
+  --el-bg-color: rgb(252, 247, 239);
+  --el-bg-color-overlay: rgb(248, 240, 227);
+  --el-bg-color-page: rgb(238, 228, 214);
+  --el-text-color-primary: var(--creator-text);
+  --el-text-color-regular: var(--creator-text);
+  --el-text-color-secondary: var(--creator-muted);
+  --el-border-color: var(--creator-border);
+  --el-border-color-light: hsl(var(--larp-theme-primary-700) / 0.14);
+  --el-border-color-lighter: hsl(var(--larp-theme-primary-700) / 0.12);
+  --el-fill-color: hsl(var(--larp-theme-primary-500) / 0.12);
+  --el-fill-color-light: hsl(var(--larp-theme-primary-500) / 0.12);
+  --el-fill-color-lighter: hsl(var(--larp-theme-primary-500) / 0.07);
+  --el-fill-color-dark: hsl(var(--larp-theme-primary-700) / 0.16);
+  --el-fill-color-darker: hsl(var(--larp-theme-primary-700) / 0.22);
+  --el-color-primary: hsl(var(--larp-theme-primary-500));
+  --el-color-primary-light-3: hsl(var(--larp-theme-primary-400));
+  --el-color-primary-light-5: hsl(var(--larp-theme-primary-300));
+  --el-color-primary-light-7: hsl(var(--larp-theme-primary-200));
+  --el-color-primary-light-8: hsl(var(--larp-theme-primary-100));
+  --el-color-primary-light-9: hsl(var(--larp-theme-primary-50));
+  --el-color-primary-dark-2: hsl(var(--larp-theme-primary-600));
+  --el-color-success: var(--creator-success);
+  --el-color-success-light-5: rgba(93, 135, 109, 0.28);
+  --el-color-success-light-9: rgba(93, 135, 109, 0.12);
+  --el-color-danger: var(--creator-danger);
+  --el-color-danger-light-5: rgba(178, 95, 78, 0.28);
+  --el-color-danger-light-9: rgba(178, 95, 78, 0.1);
+  --el-color-warning: #a6762c;
+  --el-color-warning-light-5: rgba(166, 118, 44, 0.24);
+  --el-color-warning-light-9: rgba(166, 118, 44, 0.12);
+  --el-mask-color: rgba(45, 30, 16, 0.28);
+
+  color-scheme: light;
+}
+
+html.dark.larp-creator-theme,
+html.dark body.larp-creator-theme,
+body.dark.larp-creator-theme {
+  --creator-surface: rgba(25, 19, 13, 0.96);
+  --creator-surface-strong: rgba(16, 13, 10, 0.98);
+  --creator-surface-soft: hsl(var(--larp-theme-primary-500) / 0.08);
+  --creator-border: hsl(var(--larp-theme-primary-500) / 0.22);
+  --creator-border-strong: hsl(var(--larp-theme-primary-400) / 0.38);
+  --creator-text: #f4e8d3;
+  --creator-muted: #baa17f;
+  --creator-placeholder: #8f7655;
+  --creator-success: #c7e2d7;
+  --creator-danger: #f3c1b5;
+  --larp-page-bg: #0d0b09;
+  --larp-page-bg-deep: #1a1510;
+  --larp-panel-bg: rgba(26, 21, 16, 0.92);
+  --larp-panel-bg-strong: rgba(42, 32, 21, 0.96);
+  --larp-panel-border: hsl(var(--larp-theme-primary-500) / 0.18);
+  --larp-panel-border-strong: hsl(var(--larp-theme-primary-400) / 0.3);
+  --larp-text-primary: #e8d5b7;
+  --larp-text-secondary: #8b7355;
+  --larp-text-muted: #6b5a4a;
+  --larp-gold: hsl(var(--larp-theme-primary-400));
+  --larp-gold-soft: hsl(var(--larp-theme-primary-500) / 0.14);
+  --larp-gold-strong: hsl(var(--larp-theme-primary-200));
+  --larp-success-bg: rgba(61, 107, 42, 0.18);
+  --larp-success-border: rgba(74, 222, 128, 0.22);
+  --larp-success-text: #a8e06a;
+  --larp-danger-bg: rgba(127, 29, 29, 0.28);
+  --larp-danger-border: rgba(248, 113, 113, 0.22);
+  --larp-danger-text: #f3c1b5;
+  --larp-sidebar-bg: rgba(18, 14, 10, 0.98);
+  --larp-sidebar-bg-deep: rgba(11, 9, 7, 0.98);
+  --larp-sidebar-border: hsl(var(--larp-theme-primary-500) / 0.18);
+  --larp-sidebar-text: rgba(232, 213, 183, 0.78);
+  --larp-sidebar-text-strong: #f4e8d3;
+  --larp-sidebar-hover-bg: hsl(var(--larp-theme-primary-500) / 0.12);
+  --larp-sidebar-active-bg:
+    linear-gradient(
+      135deg,
+      hsl(var(--larp-theme-primary-500) / 0.96) 0%,
+      hsl(var(--larp-theme-primary-700) / 0.96) 100%
+    );
+  --larp-sidebar-active-text: #1f160a;
+
+  --background: 24 27% 8%;
+  --background-deep: 24 31% 6%;
+  --foreground: 40 47% 90%;
+  --card: 24 22% 10%;
+  --card-foreground: 40 47% 90%;
+  --popover: 22 22% 11%;
+  --popover-foreground: 40 47% 90%;
+  --muted: 24 12% 16%;
+  --muted-foreground: 33 22% 62%;
+  --primary: var(--larp-theme-primary-500);
+  --primary-foreground: 28 42% 13%;
+  --secondary: 24 12% 16%;
+  --secondary-foreground: 40 47% 90%;
+  --accent: 24 15% 15%;
+  --accent-dark: 24 14% 18%;
+  --accent-darker: 24 13% 22%;
+  --accent-lighter: 24 18% 12%;
+  --accent-hover: 24 16% 20%;
+  --accent-foreground: 40 47% 90%;
+  --heavy: 24 16% 21%;
+  --heavy-foreground: 40 47% 90%;
+  --border: 34 24% 24%;
+  --input: 0 0% 100% / 10%;
+  --input-background: 0 0% 100% / 6%;
+  --input-placeholder: 33 22% 52%;
+  --ring: var(--larp-theme-primary-500);
+  --sidebar: 24 24% 9%;
+  --sidebar-deep: 24 28% 7%;
+  --menu: var(--sidebar);
+  --header: 24 24% 9%;
+  --overlay: 0 0% 0% / 52%;
+  --overlay-content: 24 22% 10% / 70%;
+
+  --el-bg-color: rgb(23, 18, 14);
+  --el-bg-color-overlay: rgb(28, 22, 17);
+  --el-bg-color-page: rgb(16, 13, 10);
+  --el-text-color-primary: var(--creator-text);
+  --el-text-color-regular: var(--creator-text);
+  --el-text-color-secondary: var(--creator-muted);
+  --el-border-color: var(--creator-border);
+  --el-border-color-light: hsl(var(--larp-theme-primary-500) / 0.16);
+  --el-border-color-lighter: hsl(var(--larp-theme-primary-500) / 0.12);
+  --el-fill-color: hsl(var(--larp-theme-primary-500) / 0.08);
+  --el-fill-color-light: hsl(var(--larp-theme-primary-500) / 0.08);
+  --el-fill-color-lighter: hsl(var(--larp-theme-primary-500) / 0.05);
+  --el-fill-color-dark: hsl(var(--larp-theme-primary-500) / 0.14);
+  --el-fill-color-darker: hsl(var(--larp-theme-primary-500) / 0.18);
+  --el-color-primary: hsl(var(--larp-theme-primary-500));
+  --el-color-primary-light-3: hsl(var(--larp-theme-primary-600));
+  --el-color-primary-light-5: hsl(var(--larp-theme-primary-700));
+  --el-color-primary-light-7: hsl(var(--larp-theme-primary-800));
+  --el-color-primary-light-8: hsl(var(--larp-theme-primary-900));
+  --el-color-primary-light-9: hsl(var(--larp-theme-primary-950));
+  --el-color-primary-dark-2: hsl(var(--larp-theme-primary-300));
+  --el-color-success: var(--creator-success);
+  --el-color-success-light-5: rgba(86, 131, 107, 0.3);
+  --el-color-success-light-9: rgba(86, 131, 107, 0.2);
+  --el-color-danger: var(--creator-danger);
+  --el-color-danger-light-5: rgba(186, 95, 78, 0.32);
+  --el-color-danger-light-9: rgba(125, 50, 36, 0.18);
+  --el-color-warning: hsl(var(--warning, 37 58% 46%));
+  --el-color-warning-light-5: rgba(140, 104, 36, 0.28);
+  --el-color-warning-light-9: rgba(140, 104, 36, 0.2);
+  --el-mask-color: rgba(0, 0, 0, 0.62);
+
+  color-scheme: dark;
+}
+
+html.larp-creator-theme body {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.14), transparent 32%),
+    linear-gradient(180deg, hsl(var(--larp-theme-primary-700) / 0.04) 0%, transparent 22%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+html.dark.larp-creator-theme body {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.18), transparent 34%),
+    radial-gradient(circle at 18% 24%, hsl(var(--larp-theme-primary-700) / 0.16), transparent 24%),
+    radial-gradient(circle at 82% 12%, hsl(var(--larp-theme-primary-800) / 0.14), transparent 22%),
+    hsl(var(--background));
+}
+
+html.larp-creator-theme .theme-toggle {
+  --theme-toggle-light-bg:
+    linear-gradient(
+      135deg,
+      hsl(var(--larp-theme-primary-300)) 0%,
+      hsl(var(--larp-theme-primary-600)) 100%
+    );
+  --theme-toggle-light-border: hsl(var(--larp-theme-primary-200) / 0.62);
+  --theme-toggle-light-shadow:
+    0 12px 24px -16px hsl(var(--larp-theme-primary-500) / 0.88),
+    inset 0 1px 0 rgba(255, 247, 229, 0.42);
+  --theme-toggle-dark-bg: linear-gradient(135deg, rgba(48, 33, 20, 0.96) 0%, rgba(19, 14, 10, 0.98) 100%);
+  --theme-toggle-dark-border: hsl(var(--larp-theme-primary-500) / 0.26);
+  --theme-toggle-dark-shadow:
+    0 12px 24px -16px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 234, 197, 0.08);
+  --theme-toggle-light-icon: #2d1d0d;
+  --theme-toggle-dark-icon: #f2dfbf;
+}
+
+html.larp-creator-theme .larp-route-spinner {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.12), transparent 34%),
+    linear-gradient(180deg, hsl(var(--larp-theme-primary-700) / 0.08) 0%, rgba(255, 250, 242, 0.3) 100%) !important;
+  backdrop-filter: blur(10px);
+}
+
+html.dark.larp-creator-theme .larp-route-spinner {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.18), transparent 34%),
+    linear-gradient(180deg, rgba(16, 13, 10, 0.62) 0%, rgba(26, 21, 16, 0.8) 100%) !important;
+}
+
+html.larp-creator-theme .larp-route-spinner .loader::before {
+  background: hsl(var(--larp-theme-primary-500) / 0.36) !important;
+}
+
+html.dark.larp-creator-theme .larp-route-spinner .loader::before {
+  background: hsl(var(--larp-theme-primary-500) / 0.42) !important;
+}
+
+html.larp-creator-theme .larp-route-spinner .loader::after {
+  background: linear-gradient(135deg, var(--larp-gold) 0%, var(--larp-gold-strong) 100%) !important;
+  box-shadow:
+    0 10px 22px -14px hsl(var(--larp-theme-primary-500) / 0.7),
+    inset 0 1px 0 rgba(255, 245, 220, 0.42);
+}
+
+html.dark.larp-creator-theme .el-loading-mask,
+html.dark.larp-creator-theme .v-loading-mask,
+html.larp-creator-theme .el-loading-mask,
+html.larp-creator-theme .v-loading-mask {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(26, 21, 16, 0.22) 0%, rgba(16, 13, 10, 0.38) 100%) !important;
+  backdrop-filter: blur(6px);
+}
+
+html.larp-creator-theme .el-loading-spinner .path,
+html.larp-creator-theme .el-loading-spinner .circular {
+  stroke: var(--larp-gold) !important;
+}
+
+html.larp-creator-theme #nprogress .bar {
+  background: linear-gradient(90deg, var(--larp-gold-strong) 0%, var(--larp-gold) 100%) !important;
+  box-shadow: 0 0 12px hsl(var(--larp-theme-primary-500) / 0.42);
+}
+
+html.larp-creator-theme #nprogress .peg {
+  box-shadow:
+    0 0 12px hsl(var(--larp-theme-primary-500) / 0.72),
+    0 0 6px hsl(var(--larp-theme-primary-500) / 0.56) !important;
+}
+
+html.larp-creator-theme #nprogress .spinner-icon {
+  border-top-color: var(--larp-gold) !important;
+  border-left-color: var(--larp-gold) !important;
+}
+
+html.larp-creator-theme .bg-header.dark,
+html.larp-creator-theme .dark.bg-header {
+  --foreground: 40 47% 90%;
+  --accent: 24 15% 15%;
+  --accent-hover: 24 16% 20%;
+  --accent-foreground: 40 47% 90%;
+  --border: 34 24% 24%;
+  --heavy: 24 16% 21%;
+  border-color: hsl(var(--larp-theme-primary-500) / 0.14) !important;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(21, 16, 12, 0.96) 0%, rgba(13, 11, 9, 0.98) 100%) !important;
+  box-shadow:
+    inset 0 -1px 0 hsl(var(--larp-theme-primary-500) / 0.1),
+    0 18px 36px -30px rgba(0, 0, 0, 0.9);
+  color: var(--larp-text-primary);
+}
+
+html.larp-creator-theme .bg-sidebar.dark,
+html.larp-creator-theme .dark.bg-sidebar,
+html.larp-creator-theme .bg-sidebar-deep.dark,
+html.larp-creator-theme .dark.bg-sidebar-deep {
+  --foreground: 40 47% 90%;
+  --accent: 24 15% 15%;
+  --accent-hover: 24 16% 20%;
+  --accent-foreground: 40 47% 90%;
+  --border: 34 24% 24%;
+  --heavy: 24 16% 21%;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.14), transparent 34%),
+    linear-gradient(180deg, var(--larp-sidebar-bg) 0%, var(--larp-sidebar-bg-deep) 100%) !important;
+  color: var(--larp-sidebar-text-strong);
+}
+
+html.larp-creator-theme .bg-sidebar.dark,
+html.larp-creator-theme .dark.bg-sidebar {
+  box-shadow:
+    inset -1px 0 0 var(--larp-sidebar-border),
+    0 28px 52px -38px rgba(0, 0, 0, 0.88);
+}
+
+html.larp-creator-theme .bg-sidebar-deep.dark,
+html.larp-creator-theme .dark.bg-sidebar-deep {
+  box-shadow: inset -1px 0 0 var(--larp-sidebar-border);
+}
+
+html.larp-creator-theme .bg-sidebar.dark.border-border,
+html.larp-creator-theme .dark.bg-sidebar.border-border,
+html.larp-creator-theme .bg-sidebar-deep.dark.border-border,
+html.larp-creator-theme .dark.bg-sidebar-deep.border-border,
+html.larp-creator-theme .border-border.bg-sidebar.dark,
+html.larp-creator-theme .border-border.dark.bg-sidebar,
+html.larp-creator-theme .border-border.bg-sidebar-deep.dark,
+html.larp-creator-theme .border-border.dark.bg-sidebar-deep,
+html.larp-creator-theme .bg-sidebar.dark .border-border,
+html.larp-creator-theme .dark.bg-sidebar .border-border,
+html.larp-creator-theme .bg-sidebar-deep.dark .border-border,
+html.larp-creator-theme .dark.bg-sidebar-deep .border-border {
+  border-color: var(--larp-sidebar-border) !important;
+}
+
+html.larp-creator-theme .vben-menu.is-dark,
+html.larp-creator-theme .vben-menu__popup-container.is-dark {
+  --menu-background-color: transparent;
+  --menu-item-background-color: transparent;
+  --menu-item-color: var(--larp-sidebar-text);
+  --menu-item-hover-color: var(--larp-sidebar-text-strong);
+  --menu-item-hover-background-color: var(--larp-sidebar-hover-bg);
+  --menu-item-active-color: var(--larp-sidebar-active-text);
+  --menu-item-active-background-color: var(--larp-sidebar-active-bg);
+  --menu-submenu-hover-color: var(--larp-sidebar-text-strong);
+  --menu-submenu-hover-background-color: var(--larp-sidebar-hover-bg);
+  --menu-submenu-active-color: var(--larp-sidebar-text-strong);
+  --menu-submenu-active-background-color: var(--larp-sidebar-hover-bg);
+  --menu-submenu-background-color: transparent;
+  --menu-item-radius: 12px;
+  --menu-item-margin-x: 10px;
+  --menu-item-margin-y: 4px;
+  --menu-item-collapse-margin-x: 8px;
+}
+
+html.larp-creator-theme .vben-menu__popup-container.is-dark {
+  background:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.16), transparent 34%),
+    linear-gradient(180deg, var(--larp-panel-bg) 0%, var(--larp-panel-bg-strong) 100%) !important;
+  border: 1px solid var(--larp-sidebar-border) !important;
+  box-shadow:
+    0 24px 50px -34px rgba(38, 21, 8, 0.58),
+    inset 0 1px 0 rgba(255, 244, 220, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-menu-item,
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu-content,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item {
+  border: 1px solid transparent;
+  backdrop-filter: blur(4px);
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-menu-item:hover,
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu-content:hover,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item:hover {
+  border-color: var(--larp-sidebar-border);
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-menu-item.is-active,
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu.is-active > .vben-sub-menu-content,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item.is-active {
+  border-color: hsl(var(--larp-theme-primary-200) / 0.24);
+  box-shadow:
+    0 18px 28px -22px hsl(var(--larp-theme-primary-500) / 0.88),
+    inset 0 1px 0 rgba(255, 243, 214, 0.24);
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu.is-active > .vben-sub-menu-content {
+  color: var(--larp-sidebar-text-strong) !important;
+  background: var(--larp-sidebar-hover-bg) !important;
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu.is-active > .vben-sub-menu-content .vben-menu__icon,
+html.larp-creator-theme .vben-menu.is-dark .vben-sub-menu.is-active > .vben-sub-menu-content .vben-sub-menu-content__title {
+  color: var(--larp-sidebar-text-strong) !important;
+}
+
+html.larp-creator-theme .vben-menu.is-dark .vben-menu__icon,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__icon,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__name {
+  color: inherit;
+}
+
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item {
+  color: var(--larp-sidebar-text);
+}
+
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item:not(.is-active):hover {
+  background: var(--larp-sidebar-hover-bg) !important;
+  color: var(--larp-sidebar-text-strong) !important;
+}
+
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item.is-active {
+  background: var(--larp-sidebar-active-bg) !important;
+  color: var(--larp-sidebar-active-text) !important;
+}
+
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item.is-active .vben-normal-menu__icon,
+html.larp-creator-theme .vben-normal-menu.is-dark .vben-normal-menu__item.is-active .vben-normal-menu__name {
+  color: var(--larp-sidebar-active-text) !important;
+}
+
+html.larp-creator-theme .bg-sidebar.dark .bg-accent,
+html.larp-creator-theme .dark.bg-sidebar .bg-accent,
+html.larp-creator-theme .bg-sidebar-deep.dark .bg-accent,
+html.larp-creator-theme .dark.bg-sidebar-deep .bg-accent {
+  border: 1px solid var(--larp-sidebar-border);
+  background: var(--larp-sidebar-hover-bg) !important;
+  color: var(--larp-sidebar-text) !important;
+  box-shadow:
+    0 14px 24px -22px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 245, 225, 0.08);
+}
+
+html.larp-creator-theme .bg-sidebar.dark .bg-accent:hover,
+html.larp-creator-theme .dark.bg-sidebar .bg-accent:hover,
+html.larp-creator-theme .bg-sidebar-deep.dark .bg-accent:hover,
+html.larp-creator-theme .dark.bg-sidebar-deep .bg-accent:hover {
+  border-color: hsl(var(--larp-theme-primary-200) / 0.24);
+  background: var(--larp-sidebar-active-bg) !important;
+  color: var(--larp-sidebar-active-text) !important;
+}
+
+.larp-creator-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background-color: var(--creator-surface) !important;
+  background-image:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.1), transparent 38%),
+    radial-gradient(circle at 16% 20%, hsl(var(--larp-theme-primary-700) / 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%) !important;
+  color: var(--creator-text);
+}
+
+html.dark.larp-creator-theme .larp-creator-shell {
+  background-image:
+    radial-gradient(circle at top, hsl(var(--larp-theme-primary-500) / 0.18), transparent 34%),
+    radial-gradient(circle at 18% 24%, hsl(var(--larp-theme-primary-700) / 0.18), transparent 24%),
+    radial-gradient(circle at 82% 12%, hsl(var(--larp-theme-primary-800) / 0.16), transparent 22%) !important;
+}
+
+.larp-creator-shell::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image:
+    radial-gradient(circle at 20% 20%, hsl(var(--larp-theme-primary-200)) 0, transparent 18%),
+    radial-gradient(circle at 80% 0%, hsl(var(--larp-theme-primary-800)) 0, transparent 20%),
+    linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+}
+
+html.dark.larp-creator-theme .larp-creator-shell::before {
+  opacity: 0.03;
+}
+
+.larp-creator-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.larp-creator-shell,
+.larp-creator-shell section,
+.larp-creator-shell article,
+.larp-creator-shell aside,
+.larp-creator-shell .el-card,
+.larp-creator-shell .el-card__body {
+  background-image: none !important;
+}
+
+.larp-creator-shell .bg-white,
+.larp-creator-shell section,
+.larp-creator-shell article,
+.larp-creator-shell aside,
+.larp-creator-shell .el-card {
+  background-color: var(--creator-surface) !important;
+  color: var(--creator-text) !important;
+}
+
+.larp-creator-shell .el-card__body {
+  background-color: transparent !important;
+}
+
+.larp-creator-shell .shadow-sm {
+  box-shadow:
+    0 18px 42px -28px rgba(73, 43, 12, 0.35),
+    inset 0 1px 0 rgba(255, 251, 245, 0.42) !important;
+}
+
+html.dark.larp-creator-theme .larp-creator-shell .shadow-sm {
+  box-shadow:
+    0 18px 42px -28px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 244, 220, 0.04) !important;
+}
+
+.larp-creator-shell input,
+.larp-creator-shell textarea,
+.larp-creator-shell select {
+  background-color: var(--el-bg-color-overlay) !important;
+  color: var(--creator-text) !important;
+  border-color: var(--creator-border) !important;
+}
+
+.larp-creator-shell input::placeholder,
+.larp-creator-shell textarea::placeholder {
+  color: var(--creator-placeholder) !important;
+}
+
+.larp-creator-shell input:focus,
+.larp-creator-shell textarea:focus,
+.larp-creator-shell select:focus {
+  border-color: var(--creator-border-strong) !important;
+  box-shadow: 0 0 0 3px hsl(var(--larp-theme-primary-500) / 0.16) !important;
+}
+
+.larp-creator-shell option {
+  background: var(--el-bg-color-overlay);
+  color: var(--creator-text);
+}
+
+.larp-creator-btn-primary,
+.larp-creator-btn-accent,
+.larp-creator-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.larp-creator-btn-primary:hover,
+.larp-creator-btn-accent:hover,
+.larp-creator-btn-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.larp-creator-btn-primary {
+  border: 1px solid hsl(var(--larp-theme-primary-200) / 0.32);
+  background: linear-gradient(135deg, var(--creator-primary) 0%, var(--creator-primary-dark) 100%);
+  color: #1f160a;
+  box-shadow: 0 14px 28px -18px hsl(var(--larp-theme-primary-500) / 0.6);
+}
+
+.larp-creator-btn-accent {
+  border: 1px solid hsl(var(--larp-theme-primary-700) / 0.32);
+  background: linear-gradient(135deg, var(--creator-accent) 0%, var(--creator-accent-dark) 100%);
+  color: #f8efe0;
+  box-shadow: 0 14px 28px -18px hsl(var(--larp-theme-primary-700) / 0.6);
+}
+
+.larp-creator-btn-secondary {
+  border: 1px solid var(--creator-border);
+  background: hsl(var(--larp-theme-primary-500) / 0.08);
+  color: var(--creator-text);
+}
+
+.larp-creator-btn-primary:disabled,
+.larp-creator-btn-accent:disabled,
+.larp-creator-btn-secondary:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+.larp-creator-note {
+  border: 1px dashed var(--creator-border);
+  background:
+    linear-gradient(
+      180deg,
+      hsl(var(--larp-theme-primary-500) / 0.1) 0%,
+      hsl(var(--larp-theme-primary-500) / 0.04) 100%
+    );
+}
+
+.larp-creator-empty {
+  border: 1px dashed var(--creator-border);
+  background: hsl(var(--larp-theme-primary-500) / 0.04);
+}
+
+.larp-creator-nav-link {
+  border: 1px solid transparent;
+  background: hsl(var(--larp-theme-primary-500) / 0.06);
+  color: var(--creator-text);
+}
+
+.larp-creator-nav-link:hover {
+  border-color: var(--creator-border);
+  background: hsl(var(--larp-theme-primary-500) / 0.12);
+}
+
+.larp-creator-nav-link[data-active='true'] {
+  border-color: hsl(var(--larp-theme-primary-200) / 0.28);
+  background:
+    linear-gradient(
+      135deg,
+      hsl(var(--larp-theme-primary-500) / 0.96) 0%,
+      hsl(var(--larp-theme-primary-700) / 0.96) 100%
+    );
+  color: #1f160a;
+  box-shadow: 0 14px 28px -22px hsl(var(--larp-theme-primary-500) / 0.9);
+}
+
+.larp-creator-field-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--creator-danger);
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "vectorStoreProvider": "memory",
+  "seedKnowledgeId": "vec_af783842c5d74c1bbff79f2e09b43008",
+  "memoryId": "mem_90a0681df50d42b48e33eec8c074fc9c",
+  "checks": {
+    "creatorKnowledgeRetrieved": true,
+    "plotMemoryRetrieved": true,
+    "hotMemoryRetrieved": true
+  },
+  "creatorEvidenceSources": [
+    "guofeng_knowledge"
+  ],
+  "creatorEvidence": [
+    {
+      "reference_id": "vec_af783842c5d74c1bbff79f2e09b43008",
+      "source": "guofeng_knowledge",
+      "snippet": "春灯会闭市后，旧当铺、灯牌、账册与婚契残页可组成架空古风悬疑场景。",
+      "score": 0.5,
+      "metadata": {
+        "worldType": "架空古风",
+        "topic": "灯影旧契",
+        "source": "local-demo"
+      }
+    }
+  ],
+  "npcEvidenceSources": [
+    "plot_memory",
+    "redis_hot_memory"
+  ],
+  "npcEvidence": [
+    {
+      "referenceId": "vec_5d68cea1bfb849d6be71081ec0376903",
+      "source": "plot_memory",
+      "snippet": "旧契残页、三更口供与账册第七页撕痕形成闭环，指向陆青瓷藏契灭证。",
+      "score": 0.52,
+      "metadata": {
+        "sessionId": "session_local_rag",
+        "memoryType": "PLOT_SUMMARY",
+        "sourceEventId": "event_local_001",
+        "tags": [
+          "script:demo-three-lamp",
+          "stage:confrontation",
+          "clue:old-contract"
+        ]
+      }
+    },
+    {
+      "referenceId": "mem_90a0681df50d42b48e33eec8c074fc9c",
+      "source": "redis_hot_memory",
+      "snippet": "旧契残页、三更口供与账册第七页撕痕形成闭环，指向陆青瓷藏契灭证。",
+      "score": 0.68,
+      "metadata": {
+        "memoryType": "PLOT_SUMMARY",
+        "tags": [
+          "script:demo-three-lamp",
+          "stage:confrontation",
+          "clue:old-contract"
+        ]
+      }
+    }
+  ]
+}

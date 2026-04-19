@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from app.schemas.common import EvidenceRef, MemoryCandidate
@@ -16,6 +16,16 @@ class GeneratedNpcReply:
     confidence_level: str
 
 
+@dataclass(frozen=True)
+class GeneratedCreatorAssist:
+    suggestions: list[str]
+    risk_notes: list[str] = field(default_factory=list)
+    risk_flag: str = "LOW"
+    confidence_level: str = "MEDIUM"
+    operation_mode: str | None = None
+    structured_payload: dict[str, Any] = field(default_factory=dict)
+
+
 class ModelAdapter(ABC):
 
     provider_name: str
@@ -25,7 +35,7 @@ class ModelAdapter(ABC):
         self,
         request: CreatorAssistRequest,
         evidence: list[EvidenceRef],
-    ) -> list[str]:
+    ) -> GeneratedCreatorAssist:
         raise NotImplementedError
 
     @abstractmethod

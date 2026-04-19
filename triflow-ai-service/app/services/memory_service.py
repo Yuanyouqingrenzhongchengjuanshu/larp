@@ -25,6 +25,7 @@ class MemoryService:
                 "sessionId": request.sessionId,
                 "memoryType": request.memoryType,
                 "sourceEventId": request.sourceEventId,
+                "tags": request.tags,
             },
         )
         return MemoryUpsertResponse(

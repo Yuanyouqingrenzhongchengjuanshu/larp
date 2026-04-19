@@ -1,20 +1,29 @@
 package com.glowxq.triflow.business.larp.pojo.vo;
 
 import com.glowxq.common.core.common.entity.base.BaseVO;
-import com.glowxq.triflow.business.larp.entity.LarpPlotSession;
-import io.github.linpeilie.annotations.AutoMapper;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Data
 @Schema(description = "Admin session detail vo")
-@AutoMapper(target = LarpPlotSession.class)
 public class AdminSessionDetailVO implements BaseVO {
 
-    private Long id;
+    private Long sessionId;
     private Long roomId;
-    private Long scriptVersionId;
-    private Long currentNodeId;
-    private Integer sessionStatus;
-    private Integer roundNo;
+    private Long scriptId;
+    private String sessionStatus;
+    private String currentStageId;
+    private String riskSummary;
+    private List<RecentEventVO> recentEvents;
+
+    @Data
+    public static class RecentEventVO {
+
+        private String eventId;
+        private String summary;
+        private LocalDateTime occurredAt;
+    }
 }

@@ -18,6 +18,8 @@ public class OpeningContextVO implements BaseVO {
     private AssignedRole assignedRole;
     private String openingNarrative;
     private String currentStageId;
+    private String currentStageName;
+    private StageGuidance stageGuidance;
     private List<VisibleClue> visibleClues;
     private List<NpcSummary> npcSummaries;
 
@@ -25,6 +27,13 @@ public class OpeningContextVO implements BaseVO {
     public static class AssignedRole {
         private Long roleId;
         private String roleName;
+        private String roleType;
+        private String camp;
+        private String publicSetting;
+        private String privateSetting;
+        private String speakingStyle;
+        private List<String> goals;
+        private List<String> taboos;
     }
 
     @Data
@@ -39,5 +48,14 @@ public class OpeningContextVO implements BaseVO {
         private Long npcRoleId;
         private String roleName;
         private String shortIntro;
+    }
+
+    @Data
+    public static class StageGuidance {
+        private String objective;
+        private String nextStepHint;
+        private List<String> suggestedActions;
+        private List<String> suggestedTargets;
+        private List<String> suggestedClues;
     }
 }

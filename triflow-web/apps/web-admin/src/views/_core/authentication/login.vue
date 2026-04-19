@@ -6,7 +6,6 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { AuthenticationLogin, SliderCaptcha, z } from '@vben/common-ui';
 import { $t } from '@vben/locales';
-import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { ElMessage } from 'element-plus';
@@ -18,6 +17,12 @@ import {
   getFeishuAuthUrl,
 } from '#/api/core/auth';
 import { getUserInfoApi } from '#/api/core/user';
+import {
+  LARP_LOGIN_SUBTITLE,
+  LARP_LOGIN_TITLE,
+  resolveLarpHomePath,
+} from '#/larp/branding';
+import { enableLarpDefaultContentFullscreen } from '#/larp/layout-preferences';
 import { useAuthStore } from '#/store';
 
 defineOptions({ name: 'Login' });
@@ -128,11 +133,12 @@ async function handleFeishuCallback() {
 
       userStore.setUserInfo(userInfo);
       accessStore.setAccessCodes(accessCodes);
+      enableLarpDefaultContentFullscreen();
 
       ElMessage.success('飞书登录成功');
 
       // 跳转到首页
-      await router.push(userInfo.homePath || preferences.app.defaultHomePath);
+      await router.push(resolveLarpHomePath(userInfo.homePath));
     }
   } catch (error: any) {
     ElMessage.error(error.message || '飞书登录失败');
@@ -186,6 +192,8 @@ const formSchema = computed((): VbenFormSchema[] => {
   <AuthenticationLogin
     :form-schema="formSchema"
     :loading="authStore.loginLoading || feishuLoading"
+    :sub-title="LARP_LOGIN_SUBTITLE"
+    :title="LARP_LOGIN_TITLE"
     @submit="authStore.authLogin"
   >
     <!-- 自定义第三方登录 -->

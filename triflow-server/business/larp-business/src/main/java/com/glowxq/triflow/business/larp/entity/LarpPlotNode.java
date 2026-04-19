@@ -19,4 +19,6 @@ public class LarpPlotNode implements BaseEntity {
     private String nodeTitle;
     private String nodeType;
     private Integer sort;
+    private Integer stageOrder;
+    private String summary;
 }

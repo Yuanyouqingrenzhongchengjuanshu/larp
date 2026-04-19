@@ -27,4 +27,15 @@ public class ScriptDetailVO implements BaseVO {
     private Integer status;
     private String publishStatus;
     private Long currentVersionId;
+    private Long currentEditableVersionId;
+    private List<VersionSummary> versions;
+
+    @Data
+    public static class VersionSummary {
+
+        private Long versionId;
+        private String versionNo;
+        private String releaseStatus;
+        private String updatedAt;
+    }
 }

@@ -1,0 +1,85 @@
+{
+  "status": "FAIL",
+  "skipReason": null,
+  "generatedAt": "2026-04-19T09:35:59.843867+00:00",
+  "provider": "openai-compatible-local",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "model": "qwen1.5-8B:latest",
+  "quantization": "Q8_0",
+  "sampleCount": 2,
+  "successCount": 2,
+  "jsonParseSuccessCount": 1,
+  "schemaValidationSuccessCount": 0,
+  "latency": {
+    "count": 2,
+    "minMs": 7888.04,
+    "maxMs": 12136.59,
+    "avgMs": 10012.32,
+    "p50Ms": 7888.04,
+    "p95Ms": 12136.59
+  },
+  "tasks": [
+    {
+      "name": "creator_plot_json",
+      "description": "创作者剧情节点 JSON 生成",
+      "requiredFields": [
+        "nodes",
+        "branches"
+      ],
+      "samples": [
+        {
+          "httpStatus": 200,
+          "ok": true,
+          "durationMs": 12136.59,
+          "jsonValid": false,
+          "schemaValid": false,
+          "validationIssues": [
+            "invalid_json_or_missing_fields"
+          ],
+          "jsonError": "JSONDecodeError: Expecting ',' delimiter",
+          "responsePreview": "{ \"nodes\": [ { \"summary\": \"灯影旧契\", \"nodeType\": \"谜题\", \"triggerRule\": \"灯影\" }, { \"summary\": \"旧契初识\", \"nodeType\": \"对话\", \"triggerRule\": \"旧契\" }, { \"summary\": \"契誓山河\", \"nodeType\": \"誓言\", \"triggerRule\": \"契誓\" }, { \"summary\": \"旧契重游\", \"nodeType\": \"回忆\", \"t",
+          "parsedKeys": []
+        }
+      ]
+    },
+    {
+      "name": "npc_reply_json",
+      "description": "NPC 回复 JSON 生成",
+      "requiredFields": [
+        "reply_text",
+        "scene_action",
+        "memory_candidates",
+        "risk_flag",
+        "confidence_level"
+      ],
+      "samples": [
+        {
+          "httpStatus": 200,
+          "ok": true,
+          "durationMs": 7888.04,
+          "jsonValid": true,
+          "schemaValid": false,
+          "validationIssues": [
+            "reply_text_non_empty_string",
+            "scene_action_object",
+            "risk_flag_string",
+            "confidence_level_string"
+          ],
+          "jsonError": null,
+          "responsePreview": "{ \"reply_text\": \"\", \"scene_action\": \"\", \"memory_candidates\": [], \"risk_flag\": false, \"confidence_level\": 100 }",
+          "parsedKeys": [
+            "confidence_level",
+            "memory_candidates",
+            "reply_text",
+            "risk_flag",
+            "scene_action"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "该脚本直接探测本地 OpenAI-compatible 模型接口，不修改主演示链路配置。",
+    "SKIPPED 表示本地模型服务未启动或不可达，不代表项目主链路失败。"
+  ]
+}

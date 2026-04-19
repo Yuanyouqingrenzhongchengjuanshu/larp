@@ -14,6 +14,7 @@ public class ScriptQueryDTO extends PageQuery {
     private String theme;
     private Integer playerCount;
     private String durationLevel;
+    private String status;
     private String publishStatus;
     private Long creatorId;
 }

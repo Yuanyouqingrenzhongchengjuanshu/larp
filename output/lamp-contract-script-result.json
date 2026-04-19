@@ -1,0 +1,118 @@
+{
+  "mode": "created_and_approved",
+  "title": "灯影旧契",
+  "scriptId": 14,
+  "versionId": 15,
+  "aiEvaluation": {
+    "status": "SUCCESS",
+    "previewText": "第一幕：账册残页先一步现身，逼得众人重新审视旧案源头。",
+    "suggestions": [
+      "第一幕：账册残页先一步现身，逼得众人重新审视旧案源头。",
+      "评估等级：READY",
+      "优先补齐：可以提交审核；若要更适合答辩演示，可补充一条备用失败结局。"
+    ],
+    "riskNotes": [],
+    "operationMode": "evaluate_only",
+    "structuredPayload": {
+      "score": 95,
+      "grade": "READY",
+      "checks": [
+        {
+          "id": "script_profile",
+          "label": "主档边界",
+          "status": "PASS",
+          "detail": "标题、摘要、人数和时长已形成创作边界。",
+          "fixSuggestion": "补齐标题、摘要、玩家人数和预计时长。",
+          "points": 15
+        },
+        {
+          "id": "player_roles",
+          "label": "玩家角色",
+          "status": "PASS",
+          "detail": "已配置 3 个玩家角色，目标人数为 3。",
+          "fixSuggestion": "至少补齐目标人数对应的玩家角色，并为每人补公开设定、私密目标和禁忌。",
+          "points": 20
+        },
+        {
+          "id": "npc_roles",
+          "label": "AI NPC 职责",
+          "status": "PASS",
+          "detail": "已配置 2 个 AI NPC，可承接口供、验证或推进。",
+          "fixSuggestion": "至少保留一名能投放口供或验证线索的 AI NPC，并写清目标与禁忌。",
+          "points": 10
+        },
+        {
+          "id": "plot_structure",
+          "label": "剧情阶段",
+          "status": "PASS",
+          "detail": "已覆盖开场、调查和收束/对质阶段。",
+          "fixSuggestion": "补齐至少三段：开场导入、调查追问、对质/结算收束。",
+          "points": 20
+        },
+        {
+          "id": "branch_ending",
+          "label": "分支与结束条件",
+          "status": "PASS",
+          "detail": "已有分支能把调查结果导向对质或结算。",
+          "fixSuggestion": "补齐从调查到对质、从对质到结算的触发规则。",
+          "points": 15
+        },
+        {
+          "id": "clue_chain",
+          "label": "线索链",
+          "status": "PASS",
+          "detail": "已有 5 条具备揭示和验证规则的线索。",
+          "fixSuggestion": "至少补 2-3 条关键线索，并写清可见性和验证规则。",
+          "points": 15
+        }
+      ],
+      "missingSections": [],
+      "recommendedNextActions": [
+        "可以提交审核；若要更适合答辩演示，可补充一条备用失败结局。"
+      ],
+      "demoPath": [
+        "创作者填写主档、角色、剧情、线索",
+        "发布页触发 AI 可玩性评估",
+        "根据评估回到角色/剧情/线索页局部调整",
+        "提交发布申请或直接保留草稿",
+        "玩家组队进入大厅、匹配、开场、调查、对质、结算"
+      ]
+    }
+  },
+  "release": {
+    "versionId": 15,
+    "releaseStatus": "PENDING_REVIEW",
+    "reviewRequired": true
+  },
+  "review": {
+    "item": {
+      "scriptId": 14,
+      "versionId": 15,
+      "title": "灯影旧契",
+      "creatorId": "3",
+      "reviewStatus": "PENDING_REVIEW",
+      "submittedAt": "2026-04-17 21:38:01"
+    },
+    "decision": {
+      "scriptId": 14,
+      "versionId": 15,
+      "reviewStatus": "RELEASED",
+      "effectiveAt": "2026-04-17 21:38:01"
+    }
+  },
+  "lobby": {
+    "id": 14,
+    "scriptId": 14,
+    "title": "灯影旧契",
+    "theme": "国风悬疑",
+    "worldType": "架空古风",
+    "playerCountMin": 3,
+    "playerCountMax": 3,
+    "expectedDurationMinutes": 75,
+    "matchAvailability": true,
+    "publishStatus": "RELEASED",
+    "currentVersionId": 15,
+    "updateTime": "2026-04-17 21:38:01"
+  },
+  "verifiedAt": "2026-04-17T13:38:01.504Z"
+}

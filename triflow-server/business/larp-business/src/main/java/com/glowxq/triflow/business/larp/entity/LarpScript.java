@@ -18,6 +18,11 @@ public class LarpScript implements BaseEntity {
     private Long id;
     private String title;
     private String theme;
+    private String worldType;
+    private String summary;
+    private Integer playerCountMin;
+    private Integer playerCountMax;
+    private Integer expectedDurationMinutes;
     private Integer status;
     private String publishStatus;
     private Long creatorId;

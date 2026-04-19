@@ -13,6 +13,12 @@ WHERE `menu_id` BETWEEN 7200 AND 7234;
 DELETE FROM `sys_menu`
 WHERE `id` BETWEEN 7200 AND 7234;
 
+-- LARP 默认入口不再需要旧 Dashboard 数据分析页作为固定标签。
+UPDATE `sys_menu`
+SET `is_affix` = 0
+WHERE `path` = '/analytics'
+  AND `name` = 'Analytics';
+
 INSERT INTO `sys_menu` (`id`, `parent_id`, `menu_name`, `menu_type`, `path`, `name`, `component`, `redirect`, `permission`, `icon`, `sort`, `visible`, `status`, `is_frame`, `is_cache`, `is_affix`, `remark`, `tenant_id`, `dept_id`, `create_by`, `create_time`, `update_by`, `update_time`, `deleted`) VALUES
 (7200, 0, '剧本杀平台', 'M', '/larp', 'LarpPlatform', NULL, '/larp/home', NULL, 'lucide:drama', 26, 1, 1, 0, 0, 0, '沉浸式国风剧本杀平台菜单目录', NULL, NULL, NULL, '2026-03-25 19:10:00', NULL, '2026-03-25 19:10:00', 0),
 (7201, 7200, '平台首页', 'C', '/larp/home', 'LarpHome', '/larp/home/index', NULL, 'larp:platform:home', 'lucide:house', 1, 1, 1, 0, 0, 0, '剧本杀平台总览页', NULL, NULL, NULL, '2026-03-25 19:10:00', NULL, '2026-03-25 19:10:00', 0),

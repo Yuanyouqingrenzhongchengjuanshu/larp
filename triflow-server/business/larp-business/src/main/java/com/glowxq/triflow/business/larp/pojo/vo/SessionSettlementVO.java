@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Schema(description = "Session settlement vo")
@@ -18,4 +19,37 @@ public class SessionSettlementVO implements BaseVO {
     private String endingType;
     private String resultSummary;
     private LocalDateTime settledAt;
+    private List<CampResult> campResult;
+    private List<RoleOutcome> roleOutcome;
+    private PlayerFeedback playerFeedback;
+
+    @Data
+    public static class CampResult {
+        private String campName;
+        private String result;
+        private String summary;
+    }
+
+    @Data
+    public static class RoleOutcome {
+        private Long roleId;
+        private String roleName;
+        private String camp;
+        private String result;
+        private String summary;
+    }
+
+    @Data
+    public static class PlayerFeedback {
+        private String title;
+        private String description;
+        private List<FeedbackDimension> dimensions;
+    }
+
+    @Data
+    public static class FeedbackDimension {
+        private String code;
+        private String label;
+        private String hint;
+    }
 }

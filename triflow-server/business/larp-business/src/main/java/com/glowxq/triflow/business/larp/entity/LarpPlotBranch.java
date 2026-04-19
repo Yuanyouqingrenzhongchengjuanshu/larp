@@ -18,6 +18,8 @@ public class LarpPlotBranch implements BaseEntity {
     private Long id;
     private Long scriptVersionId;
     private Long fromNodeId;
+    private String fromNodeCode;
+    private String toNodeCode;
     private String branchCode;
     private String branchTitle;
     private String triggerRule;

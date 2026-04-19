@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "apiBaseUrl": "http://127.0.0.1:7100",
+  "scriptId": 14,
+  "versionId": 15,
+  "sessionId": "8007",
+  "runtimeStage": {
+    "currentStageId": "stage-confrontation",
+    "currentStageName": "祠堂对质",
+    "strictRuntimeEndingReached": false
+  },
+  "settlementEvidence": {
+    "endingType": "真相成立",
+    "resultSummary": "错置灯牌、账册撕痕、旧契残页与三更口供已经形成闭环，陆青瓷藏契灭证的动机成立。",
+    "campResult": [
+      {
+        "campName": "查明真相阵营",
+        "result": "胜利",
+        "summary": "旧契残页、三更口供与账册撕痕互相印证，藏契灭证链条成立。"
+      },
+      {
+        "campName": "灭证保身阵营",
+        "result": "失败",
+        "summary": "陆青瓷拖延调查和转移视线的策略被拆穿，旧契无法继续隐匿。"
+      }
+    ],
+    "roleOutcome": [
+      {
+        "roleId": 223325971,
+        "roleName": "沈砚",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "串联账册撕痕、旧契残页与三更口供，证明掌柜死前确有第二人接触旧契。"
+      },
+      {
+        "roleId": 1262465695,
+        "roleName": "陆青瓷",
+        "camp": "灭证保身阵营",
+        "result": "未达成",
+        "summary": "藏起旧契并把调查导向货款纠纷的意图被公开，灭证保身失败。"
+      },
+      {
+        "roleId": 636155636,
+        "roleName": "韩知微",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "证明掌柜死因异常，同时避免把安神散药包误当成唯一罪证。"
+      }
+    ],
+    "playerFeedbackDimensions": [
+      {
+        "code": "immersion",
+        "label": "沉浸感",
+        "hint": "角色代入、氛围和场景叙事是否成立"
+      },
+      {
+        "code": "clue_clarity",
+        "label": "线索清晰度",
+        "hint": "关键线索是否足够好理解、好验证"
+      },
+      {
+        "code": "ai_consistency",
+        "label": "AI 角色稳定性",
+        "hint": "NPC 回复是否保持身份和口径一致"
+      },
+      {
+        "code": "pacing",
+        "label": "节奏感",
+        "hint": "开局、调查、对质与收束是否拖沓"
+      }
+    ]
+  },
+  "timelineEvidence": {
+    "count": 21,
+    "stageTransitions": [
+      {
+        "id": 5081,
+        "eventType": "STAGE_TRANSITION",
+        "speakerType": "SYSTEM",
+        "speakerUserId": null,
+        "speakerRoleId": null,
+        "speakerDisplayName": "",
+        "speakerRoleName": "",
+        "speakerAvatar": "",
+        "eventSummary": "剧情已从 开场导入(stage-opening) 推进到 调查追问(stage-investigation)",
+        "createTime": "2026-04-19 16:32:05"
+      },
+      {
+        "id": 5088,
+        "eventType": "STAGE_TRANSITION",
+        "speakerType": "SYSTEM",
+        "speakerUserId": null,
+        "speakerRoleId": null,
+        "speakerDisplayName": "",
+        "speakerRoleName": "",
+        "speakerAvatar": "",
+        "eventSummary": "剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)",
+        "createTime": "2026-04-19 16:32:19"
+      }
+    ]
+  },
+  "creatorGraphEvidence": {
+    "endingNode": {
+      "nodeId": "node-ending",
+      "nodeType": "ENDING",
+      "stageOrder": 4,
+      "summary": "系统根据线索闭环与指认结果进入结算，输出查明真相阵营与灭证保身阵营结果。"
+    },
+    "endingBranches": [
+      {
+        "branchId": "branch-truth-ending",
+        "fromNodeId": "node-confrontation",
+        "toNodeId": "node-ending",
+        "triggerRule": "正确指出陆青瓷藏契并试图转移调查方向，查明真相阵营胜利。"
+      },
+      {
+        "branchId": "branch-misjudge-ending",
+        "fromNodeId": "node-confrontation",
+        "toNodeId": "node-ending",
+        "triggerRule": "错指沈砚私查账册为主责，或未公开旧契残页，灭证保身阵营胜利。"
+      }
+    ],
+    "plotNodeCount": 4,
+    "plotBranchCount": 4
+  },
+  "validation": {
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "runtimeStage",
+        "passed": true,
+        "expected": "stage-confrontation",
+        "actual": "stage-confrontation"
+      },
+      {
+        "id": "settlementEndingType",
+        "passed": true,
+        "expected": "真相成立",
+        "actual": "真相成立"
+      },
+      {
+        "id": "truthCampResult",
+        "passed": true,
+        "expected": "查明真相阵营:胜利",
+        "actual": "查明真相阵营:胜利"
+      },
+      {
+        "id": "concealCampResult",
+        "passed": true,
+        "expected": "灭证保身阵营:失败",
+        "actual": "灭证保身阵营:失败"
+      },
+      {
+        "id": "luQingciOutcome",
+        "passed": true,
+        "expected": "陆青瓷:未达成",
+        "actual": "陆青瓷:未达成"
+      },
+      {
+        "id": "timelineConfrontationTransition",
+        "passed": true,
+        "expected": "STAGE_TRANSITION -> stage-confrontation",
+        "actual": [
+          "剧情已从 开场导入(stage-opening) 推进到 调查追问(stage-investigation)",
+          "剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)"
+        ]
+      },
+      {
+        "id": "creatorEndingNode",
+        "passed": true,
+        "expected": "node-ending:ENDING",
+        "actual": "node-ending:ENDING"
+      },
+      {
+        "id": "creatorEndingBranch",
+        "passed": true,
+        "expected": "toNodeId=node-ending",
+        "actual": [
+          "node-investigation",
+          "node-confrontation",
+          "node-ending",
+          "node-ending"
+        ]
+      }
+    ],
+    "passedChecks": [
+      {
+        "id": "runtimeStage",
+        "passed": true,
+        "expected": "stage-confrontation",
+        "actual": "stage-confrontation"
+      },
+      {
+        "id": "settlementEndingType",
+        "passed": true,
+        "expected": "真相成立",
+        "actual": "真相成立"
+      },
+      {
+        "id": "truthCampResult",
+        "passed": true,
+        "expected": "查明真相阵营:胜利",
+        "actual": "查明真相阵营:胜利"
+      },
+      {
+        "id": "concealCampResult",
+        "passed": true,
+        "expected": "灭证保身阵营:失败",
+        "actual": "灭证保身阵营:失败"
+      },
+      {
+        "id": "luQingciOutcome",
+        "passed": true,
+        "expected": "陆青瓷:未达成",
+        "actual": "陆青瓷:未达成"
+      },
+      {
+        "id": "timelineConfrontationTransition",
+        "passed": true,
+        "expected": "STAGE_TRANSITION -> stage-confrontation",
+        "actual": [
+          "剧情已从 开场导入(stage-opening) 推进到 调查追问(stage-investigation)",
+          "剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)"
+        ]
+      },
+      {
+        "id": "creatorEndingNode",
+        "passed": true,
+        "expected": "node-ending:ENDING",
+        "actual": "node-ending:ENDING"
+      },
+      {
+        "id": "creatorEndingBranch",
+        "passed": true,
+        "expected": "toNodeId=node-ending",
+        "actual": [
+          "node-investigation",
+          "node-confrontation",
+          "node-ending",
+          "node-ending"
+        ]
+      }
+    ],
+    "failedChecks": [],
+    "strictRuntimeEndingReached": false,
+    "runtimeEndingBoundary": "本地运行时以 stage-confrontation + settlementReady/结算接口作为可演示终局；创作者剧情图包含 node-ending/ENDING，但当前会话 currentStageId 不会单独跳到 node-ending。"
+  },
+  "sourceFiles": {
+    "scriptResult": "output\\lamp-contract-script-result.json",
+    "browserActions": "output\\browser-lamp-contract-player-actions\\player-browser-actions-summary.json",
+    "fallbackSmokeResult": "output\\lamp-contract-player-smoke-result.json"
+  },
+  "verifiedAt": "2026-04-19T10:27:13.513Z"
+}

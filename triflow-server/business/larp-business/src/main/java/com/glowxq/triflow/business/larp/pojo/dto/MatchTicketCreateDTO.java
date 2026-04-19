@@ -23,6 +23,8 @@ public class MatchTicketCreateDTO implements BaseDTO {
     private Integer timeBudgetMinutes;
     private String clientRequestId;
 
+    private List<String> interestTags;
+    private List<String> gamePreferences;
     private List<String> preferredRoleTags;
     private String teamMode;
     private Integer maxWaitSeconds;

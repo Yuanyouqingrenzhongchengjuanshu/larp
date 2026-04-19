@@ -1,0 +1,85 @@
+{
+  "status": "FAIL",
+  "skipReason": null,
+  "generatedAt": "2026-04-19T09:35:57.180717+00:00",
+  "provider": "openai-compatible-local",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "model": "deepseek-r1:1.5b",
+  "quantization": "Q4_K_M",
+  "sampleCount": 2,
+  "successCount": 2,
+  "jsonParseSuccessCount": 2,
+  "schemaValidationSuccessCount": 1,
+  "latency": {
+    "count": 2,
+    "minMs": 5489.61,
+    "maxMs": 12041.02,
+    "avgMs": 8765.31,
+    "p50Ms": 5489.61,
+    "p95Ms": 12041.02
+  },
+  "tasks": [
+    {
+      "name": "creator_plot_json",
+      "description": "创作者剧情节点 JSON 生成",
+      "requiredFields": [
+        "nodes",
+        "branches"
+      ],
+      "samples": [
+        {
+          "httpStatus": 200,
+          "ok": true,
+          "durationMs": 5489.61,
+          "jsonValid": true,
+          "schemaValid": true,
+          "validationIssues": [],
+          "jsonError": null,
+          "responsePreview": "<think> 好的，我现在需要帮用户生成一个关于《灯影旧契》的调查节点和分支。首先，我得明确用户的需求是什么。他们希望这是一个沉浸式剧本杀平台的本地量化模型实验对象，所以必须优先输出合法的JSON。 接下来，我要围绕《灯影旧契》这个作品来设计节点。这可能包括游戏的基本信息、人物设定、剧情结构等。然后，分支部分需要从这些节点出发，展开分析和推理。 首先，节点方面，我可以分成几个部分：游戏背景、人物设定、剧情发展。每个部分下再细分，比如在人物设定里可以有角色类型、性格特点等等。",
+          "parsedKeys": [
+            "branches",
+            "nodes"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npc_reply_json",
+      "description": "NPC 回复 JSON 生成",
+      "requiredFields": [
+        "reply_text",
+        "scene_action",
+        "memory_candidates",
+        "risk_flag",
+        "confidence_level"
+      ],
+      "samples": [
+        {
+          "httpStatus": 200,
+          "ok": true,
+          "durationMs": 12041.02,
+          "jsonValid": true,
+          "schemaValid": false,
+          "validationIssues": [
+            "scene_action_object",
+            "risk_flag_string",
+            "confidence_level_string"
+          ],
+          "jsonError": null,
+          "responsePreview": "<think> 好，我现在需要处理用户的问题。用户希望我扮演《灯影旧契》中的更夫阿戚，只输出合法的JSON，不能提前透露凶手。玩家询问三更时谁最后离开旧当铺，灯牌为什么会错置。 首先，我要分析场景和对话内容。三更时，灯牌被错置，可能是因为有人闯入或有其他原因导致灯牌混乱。阿戚作为更夫，可能会有疑问，想知道谁离开旧当铺，灯牌是否正确。 接下来，我需要构建JSON结构。 reply_text应该是“灯牌被错置”，因为玩家询问了这一点。场景中，三更时，灯牌混乱，可能有人闯入或有其他",
+          "parsedKeys": [
+            "confidence_level",
+            "memory_candidates",
+            "reply_text",
+            "risk_flag",
+            "scene_action"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "该脚本直接探测本地 OpenAI-compatible 模型接口，不修改主演示链路配置。",
+    "SKIPPED 表示本地模型服务未启动或不可达，不代表项目主链路失败。"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "code": 0,
+  "message": "SUCCESS",
+  "data": {
+    "actionId": "6001",
+    "accepted": true,
+    "requestId": "npc-8001-44261208946900",
+    "sessionVersion": 2,
+    "responseMode": "TEXT",
+    "replyText": "昨夜三更后，账房门角确有血迹木牌坠落，我只敢按眼前线索如实相告。",
+    "nextNodeId": 2,
+    "npcReplies": [
+      {
+        "npcRoleId": 841863,
+        "roleName": "更夫",
+        "replyText": "昨夜三更后，账房门角确有血迹木牌坠落，我只敢按眼前线索如实相告。"
+      }
+    ],
+    "sceneAction": {
+      "actionType": "ADVANCE_PLOT",
+      "actionLabel": "更夫压低声音，示意玩家沿着当前线索继续深挖。"
+    },
+    "stageTransition": {
+      "fromStageId": "stage-opening",
+      "toStageId": "stage-investigation",
+      "toStageName": "调查追问"
+    },
+    "clueUpdates": [
+      {
+        "clueId": "值夜册残页",
+        "title": "值夜册残页",
+        "status": "DISCOVERED"
+      },
+      {
+        "clueId": "重贴封签账册",
+        "title": "重贴封签账册",
+        "status": "DISCOVERED"
+      },
+      {
+        "clueId": "涂改出入登记",
+        "title": "涂改出入登记",
+        "status": "DISCOVERED"
+      }
+    ],
+    "memoryWrites": [
+      {
+        "memoryType": "CLUE_MEMORY",
+        "summary": "血迹木牌与账房门角形成新的关联。"
+      }
+    ],
+    "settlementReady": false,
+    "riskNotice": null
+  },
+  "requestId": "C12BC263DFEF475BAC8FB5BD1ADC6770",
+  "paged": false,
+  "success": true,
+  "alertError": false,
+  "failed": false,
+  "businessError": false,
+  "clientError": false
+}

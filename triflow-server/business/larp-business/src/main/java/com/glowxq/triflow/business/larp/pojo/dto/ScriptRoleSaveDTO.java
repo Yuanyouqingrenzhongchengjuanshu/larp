@@ -1,27 +1,36 @@
 package com.glowxq.triflow.business.larp.pojo.dto;
 
-import com.glowxq.common.core.common.entity.base.BaseDTO;
-import com.glowxq.common.core.common.entity.base.BaseEntity;
-import com.glowxq.common.core.util.MapStructUtils;
-import com.glowxq.triflow.business.larp.entity.LarpScriptRole;
-import io.github.linpeilie.annotations.AutoMapper;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.io.Serializable;
+import java.util.List;
+
 @Data
 @Schema(description = "Script role save dto")
-@AutoMapper(target = LarpScriptRole.class)
-public class ScriptRoleSaveDTO implements BaseDTO {
+public class ScriptRoleSaveDTO implements Serializable {
 
-    private Long id;
+    @Schema(description = "Role identifier")
+    private String roleId;
+
+    @Schema(description = "Role name")
     private String roleName;
-    private String roleType;
-    private Integer npcEnabled;
-    private String initialPersona;
-    private String visibilityScope;
 
-    @Override
-    public BaseEntity buildEntity() {
-        return MapStructUtils.convert(this, LarpScriptRole.class);
-    }
+    @Schema(description = "Role type")
+    private String roleType;
+
+    @Schema(description = "Public setting")
+    private String publicSetting;
+
+    @Schema(description = "Private setting")
+    private String privateSetting;
+
+    @Schema(description = "Speaking style")
+    private String speakingStyle;
+
+    @Schema(description = "Role goals")
+    private List<String> goals;
+
+    @Schema(description = "Role taboos")
+    private List<String> taboos;
 }

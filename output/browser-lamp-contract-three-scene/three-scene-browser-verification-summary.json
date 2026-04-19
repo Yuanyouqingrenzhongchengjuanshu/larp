@@ -1,0 +1,14 @@
+{
+  "sessionId": "8007",
+  "url": "http://127.0.0.1:7200/player/sessions/8007",
+  "screenshot": "output\\browser-lamp-contract-three-scene\\session-three-scene.png",
+  "requiredText": [
+    "Three.js 轻场景",
+    "更夫阿戚",
+    "小掌柜周循",
+    "旧契残页"
+  ],
+  "sceneText": "Three.js 轻场景\n\n祠堂对质场 · 祠堂对质\nWebGL 渲染\n2\nNPC\n4\n线索\n1\n角色\n场景窗口\n祠堂对质场\nNPC 动态点位\n线索热区\n\n玩家把灯牌、账册撕痕、死因异常和旧契残页放在一起对质，必须明确指认或表态。\n\n沈砚\n查明真相阵营\nNPC\n更夫阿戚\n负责灯影巷三更报时，看见过谁离开当铺。\nNPC\n小掌柜周循\n死者义子，熟悉当铺账册与旧契存放位置。\n线索\n错置灯牌\nVISIBLE\n线索\n账册第七页撕痕\nVISIBLE\n线索\n旧契残页\nDISCOVERED\n线索\n安神散药包\nDISCOVERED",
+  "canvasHasNonEmptyPixels": true,
+  "consoleErrors": []
+}

@@ -7,6 +7,7 @@ import com.glowxq.triflow.business.larp.pojo.dto.SessionTimelineQueryDTO;
 import com.glowxq.triflow.business.larp.pojo.vo.MatchTicketVO;
 import com.glowxq.triflow.business.larp.pojo.vo.NpcResponseVO;
 import com.glowxq.triflow.business.larp.pojo.vo.OpeningContextVO;
+import com.glowxq.triflow.business.larp.pojo.vo.PlayerActiveSessionVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptCardVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptDetailVO;
 import com.glowxq.triflow.business.larp.pojo.vo.SessionContextVO;
@@ -24,9 +25,15 @@ public interface LarpPlayerService {
 
     MatchTicketVO getMatchTicket(Long ticketId);
 
+    MatchTicketVO confirmMatchTicket(Long ticketId);
+
     MatchTicketVO cancelMatchTicket(Long ticketId);
 
     OpeningContextVO getOpeningContext(Long roomId);
+
+    PlayerActiveSessionVO getActiveSession();
+
+    void clearActiveSession();
 
     SessionContextVO getSessionContext(Long sessionId);
 

@@ -1,0 +1,112 @@
+{
+  "scriptId": 14,
+  "versionId": 15,
+  "captures": [
+    {
+      "name": "scripts",
+      "url": "http://127.0.0.1:7200/creator/scripts",
+      "screenshot": "output\\browser-lamp-contract-creator\\scripts.png",
+      "expectedText": [
+        "创作台首页",
+        "灯影旧契",
+        "国风悬疑",
+        "架空古风",
+        "进入工作台"
+      ]
+    },
+    {
+      "name": "script-detail",
+      "url": "http://127.0.0.1:7200/creator/scripts/14",
+      "screenshot": "output\\browser-lamp-contract-creator\\script-detail.png",
+      "expectedText": [
+        "灯影旧契",
+        "版本历史与高级管理",
+        "国风悬疑",
+        "架空古风",
+        "15"
+      ]
+    },
+    {
+      "name": "overview",
+      "url": "http://127.0.0.1:7200/creator/script-versions/15/overview",
+      "screenshot": "output\\browser-lamp-contract-creator\\overview.png",
+      "expectedText": [
+        "版本工作台总览",
+        "灯影旧契",
+        "完成度",
+        "剧情节点",
+        "主干分支",
+        "发布状态"
+      ]
+    },
+    {
+      "name": "roles",
+      "url": "http://127.0.0.1:7200/creator/script-versions/15/roles",
+      "screenshot": "output\\browser-lamp-contract-creator\\roles.png",
+      "expectedText": [
+        "角色设定页",
+        "当前 AI NPC：2 位",
+        "保存角色设定"
+      ],
+      "expectedFormValues": [
+        "沈砚",
+        "陆青瓷",
+        "韩知微",
+        "更夫阿戚",
+        "小掌柜周循"
+      ],
+      "roleTypeValues": [
+        "PLAYER",
+        "PLAYER",
+        "PLAYER",
+        "AI_NPC",
+        "AI_NPC"
+      ]
+    },
+    {
+      "name": "plot",
+      "url": "http://127.0.0.1:7200/creator/script-versions/15/plot",
+      "screenshot": "output\\browser-lamp-contract-creator\\plot.png",
+      "expectedText": [
+        "可视化脚本编辑区",
+        "剧情节点画布",
+        "node-ending",
+        "结局",
+        "正确指出陆青瓷藏契",
+        "保存剧情草稿"
+      ]
+    },
+    {
+      "name": "clues",
+      "url": "http://127.0.0.1:7200/creator/script-versions/15/clues",
+      "screenshot": "output\\browser-lamp-contract-creator\\clues.png",
+      "expectedText": [
+        "线索编辑页",
+        "保存线索定义"
+      ],
+      "expectedFormValues": [
+        "错置灯牌",
+        "账册第七页撕痕",
+        "旧契残页",
+        "安神散药包",
+        "三更口供"
+      ]
+    },
+    {
+      "name": "release-evaluation",
+      "url": "http://127.0.0.1:7200/creator/script-versions/15/release",
+      "screenshot": "output\\browser-lamp-contract-creator\\release-evaluation.png",
+      "expectedText": [
+        "发布页",
+        "AI 可玩性评估",
+        "15",
+        "提交发布申请",
+        "READY",
+        "主档边界",
+        "玩家角色",
+        "AI NPC 职责"
+      ]
+    }
+  ],
+  "consoleErrors": []
+}

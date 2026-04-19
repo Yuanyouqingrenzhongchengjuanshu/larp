@@ -141,6 +141,7 @@ do_start() {
     wait_for_service "triflow-mysql" "MySQL" 120
     wait_for_service "triflow-redis" "Redis" 30
     wait_for_service "triflow-minio" "MinIO" 30
+    wait_for_service "triflow-ai-service" "AI Service" 60
     wait_for_service "triflow-server" "Server" 300
     wait_for_service "triflow-web" "Web" 60
 
@@ -205,6 +206,7 @@ print_success() {
     source .env 2>/dev/null || true
     local web_port=${WEB_PORT:-7200}
     local server_port=${SERVER_PORT:-7100}
+    local ai_service_port=${TRIFLOW_AI_SERVICE_PORT:-8001}
     local minio_console_port=${MINIO_CONSOLE_PORT:-9001}
 
     echo -e "${GREEN}"
@@ -213,6 +215,7 @@ print_success() {
     echo ""
     echo "  Web 管理后台:   http://localhost:${web_port}"
     echo "  后端 API:       http://localhost:${server_port}"
+    echo "  AI Service:     http://localhost:${ai_service_port}"
     echo "  API 文档:       http://localhost:${server_port}/doc.html"
     echo "  MinIO 控制台:   http://localhost:${minio_console_port}"
     echo ""

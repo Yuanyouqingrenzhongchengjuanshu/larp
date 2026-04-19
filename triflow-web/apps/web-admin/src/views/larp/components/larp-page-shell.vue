@@ -72,12 +72,12 @@ function navigate(to: RouteLocationRaw) {
 </script>
 
 <template>
-  <div class="p-5 space-y-4">
+  <div class="space-y-4 p-5 text-[var(--larp-text-primary)]">
     <ElCard shadow="never">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div class="space-y-3">
           <div class="flex flex-wrap items-center gap-3">
-            <h2 class="text-xl font-semibold">{{ title }}</h2>
+            <h2 class="text-xl font-semibold text-[var(--larp-text-primary)]">{{ title }}</h2>
             <ElTag type="success">{{ pageStatus }}</ElTag>
           </div>
           <p class="max-w-4xl text-sm leading-6 text-[var(--el-text-color-secondary)]">
@@ -110,7 +110,7 @@ function navigate(to: RouteLocationRaw) {
             <div
               v-for="apiContract in apiContracts"
               :key="`${apiContract.method}-${apiContract.path}`"
-              class="mb-3 rounded-lg border border-[var(--el-border-color)] p-3 last:mb-0"
+              class="mb-3 rounded-lg border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] p-3 last:mb-0"
             >
               <div class="mb-2 flex flex-wrap items-center gap-2">
                 <ElTag size="small">{{ apiContract.method }}</ElTag>

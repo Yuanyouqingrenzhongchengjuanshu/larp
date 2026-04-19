@@ -13,6 +13,16 @@ import { requestClient } from '#/api/request';
 
 const ADMIN_BASE_URL = '/larp/admin';
 
+export type {
+  AdminReviewQueueItem,
+  AdminReviewQueueQuery,
+  AdminRiskEventQuery,
+  AdminRiskEventVO,
+  AdminSessionDetailVO,
+  ReviewDecisionDTO,
+  ReviewDecisionResult,
+} from './types';
+
 export async function getAdminReviewQueue(params?: AdminReviewQueueQuery) {
   return requestClient.get<LarpPageResult<AdminReviewQueueItem>>(
     `${ADMIN_BASE_URL}/scripts/review-queue`,

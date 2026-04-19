@@ -20,6 +20,10 @@ class LarpBusinessSkeletonTest {
     @Test
     void creatorSkeletonShouldReturnPendingAiTask() {
         LarpCreatorServiceImpl service = new LarpCreatorServiceImpl();
-        assertTrue(service.createAiAssistTask(new AiAssistTaskCreateDTO()).getTaskId() > 0);
+        AiAssistTaskCreateDTO dto = new AiAssistTaskCreateDTO();
+        dto.setScriptId(1001L);
+        dto.setWorldType("架空国风");
+        dto.setInstruction("生成一段开场白");
+        assertTrue(service.createAiAssistTask(dto).getTaskId() > 0);
     }
 }

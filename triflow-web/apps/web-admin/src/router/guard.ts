@@ -6,7 +6,9 @@ import { useAccessStore, useUserStore } from '@vben/stores';
 import { startProgress, stopProgress } from '@vben/utils';
 
 import { accessRoutes, coreRouteNames } from '#/router/routes';
+import { restorePersistedLarpAccess } from '#/larp/auth-storage';
 import { useAuthStore } from '#/store';
+import { resolveLarpHomePath } from '#/larp/branding';
 
 import { generateAccess } from './access';
 
@@ -60,15 +62,19 @@ function setupAccessGuard(router: Router) {
           return true;
         }
         return decodeURIComponent(
-          (to.query?.redirect as string) ||
-            userStore.userInfo?.homePath ||
-            preferences.app.defaultHomePath,
+          resolveLarpHomePath(
+            (to.query?.redirect as string) || userStore.userInfo?.homePath,
+          ),
         );
       }
       return true;
     }
 
     // accessToken 检查
+    if (!accessStore.accessToken) {
+      restorePersistedLarpAccess(accessStore);
+    }
+
     if (!accessStore.accessToken) {
       // 明确声明忽略权限访问权限，则可以访问
       if (to.meta.ignoreAccess) {
@@ -113,10 +119,12 @@ function setupAccessGuard(router: Router) {
     accessStore.setAccessMenus(accessibleMenus);
     accessStore.setAccessRoutes(accessibleRoutes);
     accessStore.setIsAccessChecked(true);
-    const redirectPath = (from.query.redirect ??
+    const redirectPath = (
+      from.query.redirect ??
       (to.path === preferences.app.defaultHomePath
-        ? userInfo.homePath || preferences.app.defaultHomePath
-        : to.fullPath)) as string;
+        ? resolveLarpHomePath(userInfo.homePath)
+        : to.fullPath)
+    ) as string;
 
     return {
       ...router.resolve(decodeURIComponent(redirectPath)),

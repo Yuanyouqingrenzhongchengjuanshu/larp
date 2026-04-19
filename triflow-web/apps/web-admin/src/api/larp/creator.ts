@@ -15,16 +15,40 @@ import type {
   ScriptReleaseDTO,
   ScriptReleaseResult,
 } from './types';
+import {
+  normalizeCreatorScriptDetail,
+  normalizeCreatorScriptPage,
+  normalizeCreatorVersionWorkspace,
+} from './creator-adapter';
 
 import { requestClient } from '#/api/request';
 
 const CREATOR_BASE_URL = '/larp/creator';
 
+export type {
+  ClueDefinitionSaveDTO,
+  CreatorAiAssistResult,
+  CreatorAiAssistTaskDTO,
+  CreatorScriptCard,
+  CreatorScriptCreateDTO,
+  CreatorScriptCreateResult,
+  CreatorScriptDetail,
+  CreatorScriptPageQuery,
+  CreatorVersionCreateDTO,
+  CreatorVersionWorkspaceVO,
+  PlotGraphSaveDTO,
+  RoleDefinitionSaveDTO,
+  ScriptReleaseDTO,
+  ScriptReleaseResult,
+} from './types';
+
 export async function getCreatorScriptPage(params?: CreatorScriptPageQuery) {
-  return requestClient.get<LarpPageResult<CreatorScriptCard>>(
+  const result = await requestClient.get<LarpPageResult<CreatorScriptCard>>(
     `${CREATOR_BASE_URL}/scripts`,
     { params },
   );
+
+  return normalizeCreatorScriptPage(result);
 }
 
 export async function createCreatorScript(data: CreatorScriptCreateDTO) {
@@ -35,25 +59,33 @@ export async function createCreatorScript(data: CreatorScriptCreateDTO) {
 }
 
 export async function getCreatorScriptDetail(scriptId: string) {
-  return requestClient.get<CreatorScriptDetail>(
+  const result = await requestClient.get<CreatorScriptDetail>(
     `${CREATOR_BASE_URL}/scripts/${scriptId}`,
   );
+
+  return normalizeCreatorScriptDetail(result);
 }
 
 export async function createCreatorVersion(
   scriptId: string,
   data?: CreatorVersionCreateDTO,
 ) {
-  return requestClient.post<{ versionId: string }>(
+  const response = await requestClient.post<{ versionId: string } | number | string>(
     `${CREATOR_BASE_URL}/scripts/${scriptId}/versions`,
     data ?? {},
   );
+  if (typeof response === 'string' || typeof response === 'number') {
+    return { versionId: String(response) };
+  }
+  return response;
 }
 
 export async function getCreatorVersionWorkspace(versionId: string) {
-  return requestClient.get<CreatorVersionWorkspaceVO>(
+  const result = await requestClient.get<CreatorVersionWorkspaceVO>(
     `${CREATOR_BASE_URL}/script-versions/${versionId}/overview`,
   );
+
+  return normalizeCreatorVersionWorkspace(result);
 }
 
 export async function saveVersionRoles(
@@ -87,6 +119,7 @@ export async function createAiAssistTask(data: CreatorAiAssistTaskDTO) {
   return requestClient.post<CreatorAiAssistResult>(
     `${CREATOR_BASE_URL}/ai-assist/tasks`,
     data,
+    { timeout: 60_000 },
   );
 }
 

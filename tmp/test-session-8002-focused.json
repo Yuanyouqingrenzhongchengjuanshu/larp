@@ -1,0 +1,478 @@
+{
+  "responses": [
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/actions",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "actionId",
+        "accepted",
+        "requestId",
+        "sessionVersion",
+        "responseMode",
+        "replyText",
+        "nextNodeId",
+        "npcReplies",
+        "sceneAction",
+        "stageTransition",
+        "clueUpdates",
+        "memoryWrites",
+        "settlementReady",
+        "riskLevel",
+        "riskNotice"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/timeline",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "records",
+        "pageNumber",
+        "pageSize",
+        "totalPage",
+        "totalRow"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:7200/api/larp/player/sessions/8002/context",
+      "status": 200,
+      "keys": [
+        "code",
+        "message",
+        "data",
+        "requestId",
+        "alertError",
+        "paged",
+        "success",
+        "businessError",
+        "clientError",
+        "failed"
+      ],
+      "data_keys": [
+        "sessionId",
+        "roomId",
+        "scriptId",
+        "sessionVersion",
+        "sessionStatus",
+        "currentStageId",
+        "currentStageName",
+        "selfRole",
+        "visibleClues",
+        "allowedActions",
+        "recentEvents"
+      ]
+    }
+  ],
+  "before": {
+    "url": "http://127.0.0.1:7200/player/sessions/8002",
+    "has_stage_objective": true,
+    "has_next_step": false,
+    "has_recommended_actions": false,
+    "has_recommended_targets": false,
+    "has_recommended_clues": false,
+    "has_player_guide": true,
+    "has_npc_intro": true,
+    "has_background": true,
+    "has_action_desc": true
+  },
+  "after": {
+    "has_action_feedback": true,
+    "has_immediate_cue": false,
+    "has_reply_next_step": false,
+    "has_risk_level": false,
+    "contains_new_input_echo": true
+  },
+  "lobby": {
+    "has_continue_game": false,
+    "has_room_hint": false
+  },
+  "page_errors": [],
+  "console_errors": []
+}

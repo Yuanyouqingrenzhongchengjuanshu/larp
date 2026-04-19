@@ -1,0 +1,69 @@
+{
+  "status": "SKIPPED",
+  "skipReason": "local_model_endpoint_unavailable",
+  "generatedAt": "2026-04-19T09:31:41.704468+00:00",
+  "provider": "openai-compatible-local",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "model": "qwen2.5:7b",
+  "quantization": "Ollama-default",
+  "sampleCount": 2,
+  "successCount": 0,
+  "jsonParseSuccessCount": 0,
+  "latency": {
+    "count": 0,
+    "minMs": null,
+    "maxMs": null,
+    "avgMs": null,
+    "p50Ms": null,
+    "p95Ms": null
+  },
+  "tasks": [
+    {
+      "name": "creator_plot_json",
+      "description": "创作者剧情节点 JSON 生成",
+      "requiredFields": [
+        "nodes",
+        "branches"
+      ],
+      "samples": [
+        {
+          "httpStatus": null,
+          "ok": false,
+          "durationMs": 2563.51,
+          "jsonValid": false,
+          "jsonError": "URLError",
+          "error": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+          "responsePreview": "",
+          "parsedKeys": []
+        }
+      ]
+    },
+    {
+      "name": "npc_reply_json",
+      "description": "NPC 回复 JSON 生成",
+      "requiredFields": [
+        "reply_text",
+        "scene_action",
+        "memory_candidates",
+        "risk_flag",
+        "confidence_level"
+      ],
+      "samples": [
+        {
+          "httpStatus": null,
+          "ok": false,
+          "durationMs": 2063.05,
+          "jsonValid": false,
+          "jsonError": "URLError",
+          "error": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+          "responsePreview": "",
+          "parsedKeys": []
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "该脚本直接探测本地 OpenAI-compatible 模型接口，不修改主演示链路配置。",
+    "SKIPPED 表示本地模型服务未启动或不可达，不代表项目主链路失败。"
+  ]
+}

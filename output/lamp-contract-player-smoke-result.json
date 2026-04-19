@@ -1,0 +1,703 @@
+{
+  "scriptId": 14,
+  "roomId": 7009,
+  "sessionId": 8009,
+  "expectedNpcNames": [
+    "更夫阿戚",
+    "小掌柜周循"
+  ],
+  "players": [
+    {
+      "username": "jack",
+      "userId": 3
+    },
+    {
+      "username": "mask",
+      "userId": 4
+    },
+    {
+      "username": "chen",
+      "userId": 5
+    }
+  ],
+  "matchedTickets": [
+    {
+      "id": 9001,
+      "ticketId": 9001,
+      "scriptId": 14,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7009,
+      "candidateRoomId": 7009,
+      "candidateSessionId": 8009,
+      "currentCandidateId": "candidate-14-1-round-1",
+      "enqueueTime": "2026-04-17 23:18:21",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 3,
+      "currentPlayerCount": 3,
+      "confirmedPlayerCount": 3,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-17 23:18:26",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    },
+    {
+      "id": 9002,
+      "ticketId": 9002,
+      "scriptId": 14,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7009,
+      "candidateRoomId": 7009,
+      "candidateSessionId": 8009,
+      "currentCandidateId": "candidate-14-1-round-1",
+      "enqueueTime": "2026-04-17 23:18:21",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 3,
+      "currentPlayerCount": 3,
+      "confirmedPlayerCount": 3,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-17 23:18:26",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    },
+    {
+      "id": 9003,
+      "ticketId": 9003,
+      "scriptId": 14,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7009,
+      "candidateRoomId": 7009,
+      "candidateSessionId": 8009,
+      "currentCandidateId": "candidate-14-1-round-1",
+      "enqueueTime": "2026-04-17 23:18:21",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 3,
+      "currentPlayerCount": 3,
+      "confirmedPlayerCount": 3,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-17 23:18:26",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    }
+  ],
+  "initialState": [
+    {
+      "username": "jack",
+      "assignedRole": "沈砚",
+      "selfRole": "沈砚",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        }
+      ]
+    },
+    {
+      "username": "mask",
+      "assignedRole": "陆青瓷",
+      "selfRole": "陆青瓷",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        }
+      ]
+    },
+    {
+      "username": "chen",
+      "assignedRole": "韩知微",
+      "selfRole": "韩知微",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        }
+      ]
+    }
+  ],
+  "actionResponses": [
+    {
+      "username": "jack",
+      "actionType": "INSPECT",
+      "accepted": true,
+      "responseMode": "TEXT",
+      "replyText": "“若要细查，先别把线头撒得太开。从错置灯牌往回核对开场导入，比四处追问更稳。”",
+      "npcReplies": [
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "replyText": "“若要细查，先别把线头撒得太开。从错置灯牌往回核对开场导入，比四处追问更稳。”"
+        }
+      ],
+      "stageTransition": {
+        "fromStageId": "stage-opening",
+        "toStageId": "stage-investigation",
+        "toStageName": "调查追问"
+      },
+      "clueUpdates": [
+        {
+          "clueId": "clue-old-contract-fragment",
+          "title": "旧契残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-calming-powder",
+          "title": "安神散药包",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-third-watch-testimony",
+          "title": "三更口供",
+          "status": "DISCOVERED"
+        }
+      ],
+      "settlementReady": false,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    },
+    {
+      "username": "mask",
+      "actionType": "SPEAK",
+      "accepted": true,
+      "responseMode": "TEXT",
+      "replyText": "“我只说自己担得住的一段：负责灯影巷三更报时，看见过谁离开当铺。我说话短句、谨慎，只在被问到三更、灯牌、离开时间时补充口供，验证三更时间线可以查，但不要主动说出凶手；若要继续，先把错置灯牌同我这段口供对上。”",
+      "npcReplies": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "replyText": "“我只说自己担得住的一段：负责灯影巷三更报时，看见过谁离开当铺。我说话短句、谨慎，只在被问到三更、灯牌、离开时间时补充口供，验证三更时间线可以查，但不要主动说出凶手；若要继续，先把错置灯牌同我这段口供对上。”"
+        }
+      ],
+      "stageTransition": null,
+      "clueUpdates": [],
+      "settlementReady": false,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    },
+    {
+      "username": "chen",
+      "actionType": "USE_CLUE",
+      "accepted": true,
+      "responseMode": "TEXT",
+      "replyText": "“这安神散药包不是寻常交接能留下的物件。你们若要问出实情，须把它和今夜的口供一道对照，单看一面还不够。”",
+      "npcReplies": [
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "replyText": "“这安神散药包不是寻常交接能留下的物件。你们若要问出实情，须把它和今夜的口供一道对照，单看一面还不够。”"
+        }
+      ],
+      "stageTransition": {
+        "fromStageId": "stage-investigation",
+        "toStageId": "stage-confrontation",
+        "toStageName": "祠堂对质"
+      },
+      "clueUpdates": [],
+      "settlementReady": true,
+      "riskLevel": "LOW",
+      "riskNotice": null
+    }
+  ],
+  "finalState": [
+    {
+      "username": "jack",
+      "assignedRole": "沈砚",
+      "selfRole": "沈砚",
+      "currentStageId": "stage-confrontation",
+      "currentStageName": "祠堂对质",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-old-contract-fragment",
+          "title": "旧契残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-calming-powder",
+          "title": "安神散药包",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-third-watch-testimony",
+          "title": "三更口供",
+          "status": "DISCOVERED"
+        }
+      ]
+    },
+    {
+      "username": "mask",
+      "assignedRole": "陆青瓷",
+      "selfRole": "陆青瓷",
+      "currentStageId": "stage-confrontation",
+      "currentStageName": "祠堂对质",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-old-contract-fragment",
+          "title": "旧契残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-calming-powder",
+          "title": "安神散药包",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-third-watch-testimony",
+          "title": "三更口供",
+          "status": "DISCOVERED"
+        }
+      ]
+    },
+    {
+      "username": "chen",
+      "assignedRole": "韩知微",
+      "selfRole": "韩知微",
+      "currentStageId": "stage-confrontation",
+      "currentStageName": "祠堂对质",
+      "allowedActions": [
+        "SPEAK",
+        "INSPECT",
+        "USE_CLUE"
+      ],
+      "npcSummaries": [
+        {
+          "npcRoleId": 308395213,
+          "roleName": "更夫阿戚",
+          "shortIntro": "负责灯影巷三更报时，看见过谁离开当铺。"
+        },
+        {
+          "npcRoleId": 2117614028,
+          "roleName": "小掌柜周循",
+          "shortIntro": "死者义子，熟悉当铺账册与旧契存放位置。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "clue-misplaced-lamp-token",
+          "title": "错置灯牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-ledger-page-seven",
+          "title": "账册第七页撕痕",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "clue-old-contract-fragment",
+          "title": "旧契残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-calming-powder",
+          "title": "安神散药包",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "clue-third-watch-testimony",
+          "title": "三更口供",
+          "status": "DISCOVERED"
+        }
+      ]
+    }
+  ],
+  "timelineCount": 15,
+  "timeline": [
+    {
+      "id": 5056,
+      "eventType": "SYSTEM",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "房间已进入开局后的首轮调查。",
+      "createTime": "2026-04-17 23:18:26"
+    },
+    {
+      "id": 5057,
+      "eventType": "PLAYER_ACTION",
+      "speakerType": "PLAYER",
+      "speakerUserId": 3,
+      "speakerRoleId": 223325971,
+      "speakerDisplayName": "Jack Chen",
+      "speakerRoleName": "沈砚",
+      "speakerAvatar": "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=jack",
+      "eventSummary": "我查看账册第七页的撕痕，并请小掌柜周循说明旧契原本夹在哪里。",
+      "createTime": "2026-04-17 23:18:26"
+    },
+    {
+      "id": 5058,
+      "eventType": "CLUE_UPDATE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "新线索已入局：旧契残页",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5059,
+      "eventType": "CLUE_UPDATE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "新线索已入局：安神散药包",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5060,
+      "eventType": "CLUE_UPDATE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "新线索已入局：三更口供",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5061,
+      "eventType": "NPC_REPLY",
+      "speakerType": "NPC",
+      "speakerUserId": null,
+      "speakerRoleId": 2117614028,
+      "speakerDisplayName": "小掌柜周循",
+      "speakerRoleName": "小掌柜周循",
+      "speakerAvatar": "",
+      "eventSummary": "“若要细查，先别把线头撒得太开。从错置灯牌往回核对开场导入，比四处追问更稳。”",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5062,
+      "eventType": "MEMORY_WRITE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "系统已记录关键记忆：玩家围绕“我查看账册第七页的撕痕，并请小掌柜周循说明旧契原本夹在哪里。”发起调查，NPC 给出可追查的事实方向。",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5063,
+      "eventType": "STAGE_TRANSITION",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "剧情已从 开场导入(stage-opening) 推进到 调查追问(stage-investigation)",
+      "createTime": "2026-04-17 23:18:29"
+    },
+    {
+      "id": 5064,
+      "eventType": "PLAYER_ACTION",
+      "speakerType": "PLAYER",
+      "speakerUserId": 4,
+      "speakerRoleId": 1262465695,
+      "speakerDisplayName": "Mask Chen",
+      "speakerRoleName": "陆青瓷",
+      "speakerAvatar": "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=mask",
+      "eventSummary": "我追问更夫阿戚：三更时谁最后离开旧当铺，灯牌为什么会错置？",
+      "createTime": "2026-04-17 23:18:30"
+    },
+    {
+      "id": 5065,
+      "eventType": "NPC_REPLY",
+      "speakerType": "NPC",
+      "speakerUserId": null,
+      "speakerRoleId": 308395213,
+      "speakerDisplayName": "更夫阿戚",
+      "speakerRoleName": "更夫阿戚",
+      "speakerAvatar": "",
+      "eventSummary": "“我只说自己担得住的一段：负责灯影巷三更报时，看见过谁离开当铺。我说话短句、谨慎，只在被问到三更、灯牌、离开时间时补充口供，验证三更时间线可以查，但不要主动说出凶手；若要继续，先把错置灯牌同我这段口供对上。”",
+      "createTime": "2026-04-17 23:18:32"
+    },
+    {
+      "id": 5066,
+      "eventType": "MEMORY_WRITE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "系统已记录关键记忆：NPC 记录了玩家提到的内容：我追问更夫阿戚：三更时谁最后离开旧当铺，灯牌为什么会错置？",
+      "createTime": "2026-04-17 23:18:32"
+    },
+    {
+      "id": 5067,
+      "eventType": "PLAYER_ACTION",
+      "speakerType": "PLAYER",
+      "speakerUserId": 5,
+      "speakerRoleId": 636155636,
+      "speakerDisplayName": "Chen Wen",
+      "speakerRoleName": "韩知微",
+      "speakerAvatar": "https://api.dicebear.com/9.x/bottts-neutral/svg?seed=chen",
+      "eventSummary": "我把安神散药包与账册撕痕放在一起，说明掌柜死因异常但不能直接定罪。",
+      "createTime": "2026-04-17 23:18:32"
+    },
+    {
+      "id": 5068,
+      "eventType": "NPC_REPLY",
+      "speakerType": "NPC",
+      "speakerUserId": null,
+      "speakerRoleId": 2117614028,
+      "speakerDisplayName": "小掌柜周循",
+      "speakerRoleName": "小掌柜周循",
+      "speakerAvatar": "",
+      "eventSummary": "“这安神散药包不是寻常交接能留下的物件。你们若要问出实情，须把它和今夜的口供一道对照，单看一面还不够。”",
+      "createTime": "2026-04-17 23:18:34"
+    },
+    {
+      "id": 5069,
+      "eventType": "MEMORY_WRITE",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "系统已记录关键记忆：玩家出示或引用了安神散药包，NPC 要求结合口供继续核验。",
+      "createTime": "2026-04-17 23:18:34"
+    },
+    {
+      "id": 5070,
+      "eventType": "STAGE_TRANSITION",
+      "speakerType": "SYSTEM",
+      "speakerUserId": null,
+      "speakerRoleId": null,
+      "speakerDisplayName": "",
+      "speakerRoleName": "",
+      "speakerAvatar": "",
+      "eventSummary": "剧情已从 调查追问(stage-investigation) 推进到 祠堂对质(stage-confrontation)",
+      "createTime": "2026-04-17 23:18:34"
+    }
+  ],
+  "settlement": {
+    "sessionId": 8009,
+    "roomId": 7009,
+    "endingType": "真相成立",
+    "resultSummary": "错置灯牌、账册撕痕、旧契残页与三更口供已经形成闭环，陆青瓷藏契灭证的动机成立。",
+    "settledAt": "2026-04-17 23:18:34",
+    "campResult": [
+      {
+        "campName": "查明真相阵营",
+        "result": "胜利",
+        "summary": "旧契残页、三更口供与账册撕痕互相印证，藏契灭证链条成立。"
+      },
+      {
+        "campName": "灭证保身阵营",
+        "result": "失败",
+        "summary": "陆青瓷拖延调查和转移视线的策略被拆穿，旧契无法继续隐匿。"
+      }
+    ],
+    "roleOutcome": [
+      {
+        "roleId": 223325971,
+        "roleName": "沈砚",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "串联账册撕痕、旧契残页与三更口供，证明掌柜死前确有第二人接触旧契。"
+      },
+      {
+        "roleId": 1262465695,
+        "roleName": "陆青瓷",
+        "camp": "灭证保身阵营",
+        "result": "未达成",
+        "summary": "藏起旧契并把调查导向货款纠纷的意图被公开，灭证保身失败。"
+      },
+      {
+        "roleId": 636155636,
+        "roleName": "韩知微",
+        "camp": "查明真相阵营",
+        "result": "达成",
+        "summary": "证明掌柜死因异常，同时避免把安神散药包误当成唯一罪证。"
+      }
+    ],
+    "playerFeedback": {
+      "title": "单局反馈",
+      "description": "请从沉浸感、线索清晰度、AI 角色稳定性和节奏感给出本局反馈。",
+      "dimensions": [
+        {
+          "code": "immersion",
+          "label": "沉浸感",
+          "hint": "角色代入、氛围和场景叙事是否成立"
+        },
+        {
+          "code": "clue_clarity",
+          "label": "线索清晰度",
+          "hint": "关键线索是否足够好理解、好验证"
+        },
+        {
+          "code": "ai_consistency",
+          "label": "AI 角色稳定性",
+          "hint": "NPC 回复是否保持身份和口径一致"
+        },
+        {
+          "code": "pacing",
+          "label": "节奏感",
+          "hint": "开局、调查、对质与收束是否拖沓"
+        }
+      ]
+    }
+  },
+  "verifiedAt": "2026-04-17T15:18:34.649Z"
+}

@@ -16,8 +16,10 @@ public class LarpPlotClue implements BaseEntity {
     private Long id;
     private Long scriptVersionId;
     private Long nodeId;
+    private String revealStageCode;
     private String clueCode;
     private String clueTitle;
     private String visibilityScope;
+    private String verifyRule;
     private Integer clueStatus;
 }

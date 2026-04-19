@@ -4,13 +4,14 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { LOGIN_PATH } from '@vben/constants';
-import { preferences } from '@vben/preferences';
 import { resetAllStores, useAccessStore, useUserStore } from '@vben/stores';
 
 import { ElNotification } from 'element-plus';
 import { defineStore } from 'pinia';
 
 import { getAccessCodesApi, getUserInfoApi, loginApi, logoutApi } from '#/api';
+import { resolveLarpHomePath } from '#/larp/branding';
+import { enableLarpDefaultContentFullscreen } from '#/larp/layout-preferences';
 import { $t } from '#/locales';
 
 export const useAuthStore = defineStore('auth', () => {
@@ -50,15 +51,14 @@ export const useAuthStore = defineStore('auth', () => {
 
         userStore.setUserInfo(userInfo);
         accessStore.setAccessCodes(accessCodes);
+        enableLarpDefaultContentFullscreen();
 
         if (accessStore.loginExpired) {
           accessStore.setLoginExpired(false);
         } else {
           onSuccess
             ? await onSuccess?.()
-            : await router.push(
-                userInfo.homePath || preferences.app.defaultHomePath,
-              );
+            : await router.push(resolveLarpHomePath(userInfo.homePath));
         }
 
         if (userInfo?.realName) {
@@ -88,7 +88,8 @@ export const useAuthStore = defineStore('auth', () => {
     accessStore.setLoginExpired(false);
 
     // 回登录页带上当前路由地址
-    await router.replace({
+    // Use push instead of replace so navigation always fires even from login page
+    await router.push({
       path: LOGIN_PATH,
       query: redirect
         ? {

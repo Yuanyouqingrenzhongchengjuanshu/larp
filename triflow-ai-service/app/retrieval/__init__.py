@@ -1,1 +1,1 @@
-"""Retrieval abstractions and placeholder implementations."""
+"""Retrieval abstractions and vector-store implementations."""

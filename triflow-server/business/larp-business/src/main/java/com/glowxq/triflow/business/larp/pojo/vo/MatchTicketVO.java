@@ -22,11 +22,16 @@ public class MatchTicketVO implements BaseVO {
     private Integer waitStage;
     private Long roomId;
     private Long candidateRoomId;
+    private Long candidateSessionId;
     private String currentCandidateId;
     private LocalDateTime enqueueTime;
     private Long waitSeconds;
     private Integer estimatedWaitSeconds;
     private String fallbackSuggestion;
+    private Integer requiredPlayerCount;
+    private Integer currentPlayerCount;
+    private Integer confirmedPlayerCount;
+    private Boolean currentPlayerConfirmed;
     private LocalDateTime lastUpdatedAt;
     private LocalDateTime cancelledAt;
     private List<String> suggestions;

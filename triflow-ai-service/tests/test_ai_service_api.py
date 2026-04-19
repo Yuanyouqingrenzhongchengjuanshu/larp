@@ -49,6 +49,142 @@ class AiServiceApiContractTest(unittest.TestCase):
         self.assertIn("confidenceLevel", data)
         self.assertIsInstance(data["suggestions"], list)
 
+    def test_plot_creator_assist_returns_operation_mode_and_risk_notes(self) -> None:
+        response = self.client.post(
+            "/internal/ai/creator-assist",
+            headers=self.headers,
+            json={
+                "scriptId": "script_1001",
+                "scriptVersionId": "version_2001",
+                "assistType": "PLOT_POLISH",
+                "scene": "PLOT_EDITOR",
+                "contextPayload": {
+                    "operationMode": "append",
+                    "nodes": [],
+                    "branches": [],
+                },
+                "worldType": "ANCIENT_CHINA",
+                "instruction": "补一组从夜宴到旧案调查的剧情候选",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn("operationMode", data)
+        self.assertIn("riskNotes", data)
+        self.assertEqual("append", data["operationMode"])
+        self.assertIsInstance(data["riskNotes"], list)
+
+    def test_playability_evaluation_accepts_release_page_payload_shape(self) -> None:
+        response = self.client.post(
+            "/internal/ai/creator-assist",
+            headers=self.headers,
+            json={
+                "scriptId": "demo-three-lamp",
+                "scriptVersionId": "demo-three-lamp-v1",
+                "assistType": "PLAYABILITY_EVALUATION",
+                "scene": "PLAYABILITY_EVALUATION",
+                "worldType": "ANCIENT_CHINA",
+                "sourceText": "三人本：灯影旧契。",
+                "instruction": "请评估这个三人剧本是否适合提交试玩。",
+                "constraints": ["只评估不覆盖内容"],
+                "contextPayload": {
+                    "script": {
+                        "title": "灯影旧契",
+                        "summary": "花灯会闭市后，三名旧友围绕旧契、账册和错判展开追问。",
+                        "playerCountMin": 3,
+                        "playerCountMax": 3,
+                        "estimatedDuration": 90,
+                    },
+                    "workspace": {
+                        "roleDefinitions": [
+                            {
+                                "name": "沈砚",
+                                "roleType": "PLAYER",
+                                "publicProfile": "修灯匠，负责旧灯楼",
+                                "privateGoal": "确认父亲旧案真相",
+                            },
+                            {
+                                "name": "陆青瓷",
+                                "roleType": "PLAYER",
+                                "publicProfile": "绸庄少东家，熟悉旧契",
+                                "privateGoal": "掩盖母亲替人顶罪的细节",
+                            },
+                            {
+                                "name": "韩知微",
+                                "roleType": "PLAYER",
+                                "publicProfile": "巡街书吏，掌管口供",
+                                "privateGoal": "找出账册被撕原因",
+                            },
+                            {
+                                "name": "更夫阿戚",
+                                "roleType": "AI_NPC",
+                                "publicProfile": "更夫",
+                                "privateGoal": "只回答三更前后的响动",
+                            },
+                        ],
+                        "plotNodes": [
+                            {
+                                "nodeCode": "node-opening",
+                                "title": "春灯闭市",
+                                "stage": "opening",
+                            },
+                            {
+                                "nodeCode": "node-investigation",
+                                "title": "账册追问",
+                                "stage": "investigation",
+                            },
+                            {
+                                "nodeCode": "node-confrontation",
+                                "title": "祠灯对质",
+                                "stage": "confrontation",
+                            },
+                            {
+                                "nodeCode": "node-ending",
+                                "title": "契尽收束",
+                                "stage": "ending",
+                            },
+                        ],
+                        "plotBranches": [
+                            {
+                                "fromNodeCode": "node-investigation",
+                                "toNodeCode": "node-confrontation",
+                                "condition": "找到账册第七页撕痕和三更口供",
+                            },
+                            {
+                                "fromNodeCode": "node-confrontation",
+                                "toNodeCode": "node-ending",
+                                "condition": "选择真相结局并完成指认",
+                            },
+                        ],
+                        "clueDefinitions": [
+                            {
+                                "name": "错置灯牌",
+                                "visibility": "PUBLIC",
+                                "verifyRule": "向更夫阿戚核对三更巡更路线",
+                            },
+                            {
+                                "name": "账册第七页撕痕",
+                                "visibility": "PUBLIC",
+                                "verifyRule": "向小掌柜周循核对账册缺页",
+                            },
+                            {
+                                "name": "三更口供",
+                                "visibility": "PUBLIC",
+                                "verifyRule": "更夫阿戚只确认时间不替玩家推理",
+                            },
+                        ],
+                    },
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual("evaluate_only", data["operationMode"])
+        self.assertEqual("READY", data["structuredPayload"]["grade"])
+        self.assertGreaterEqual(data["structuredPayload"]["score"], 80)
+
     def test_npc_response_returns_structured_fields(self) -> None:
         response = self.client.post(
             "/internal/ai/npc/respond",
@@ -84,6 +220,97 @@ class AiServiceApiContractTest(unittest.TestCase):
         self.assertIn("riskFlag", data)
         self.assertIn("confidenceLevel", data)
         self.assertIn("evidenceRefs", data)
+
+    def test_npc_response_should_offer_non_spoiler_hint_for_progress_request(self) -> None:
+        response = self.client.post(
+            "/internal/ai/npc/respond",
+            headers=self.headers,
+            json={
+                "sessionId": "session_3001",
+                "roomId": "room_4001",
+                "scriptId": "script_1001",
+                "scriptVersionId": "version_2001",
+                "npcRoleId": "npc_5001",
+                "playerAction": {
+                    "actionType": "SPEAK",
+                    "text": "眼下没方向了，下一步该先查什么？",
+                },
+                "hardState": {
+                    "sessionStatus": "PLAYING",
+                    "currentStageId": "stage-opening",
+                    "currentStageName": "开场导入",
+                    "visibleClues": [
+                        {"clueId": "clue_1", "title": "夜巡木牌"},
+                        {"clueId": "clue_2", "title": "更房口供冲突"},
+                    ],
+                },
+                "recentContext": [
+                    {"speaker": "PLAYER", "text": "我们刚到更房，还没理清线索。"},
+                ],
+                "retrievalPolicy": {"mode": "DIALOGUE"},
+                "outputConstraint": {
+                    "tone": "国风克制",
+                    "npcRoleName": "更夫",
+                    "speakingStyle": "谨慎、碎片化作答，只在证据被点中时透露关键信息",
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn(data["sceneAction"]["actionType"], ["GUIDE_PLAYER", "ANSWER_INVESTIGATION"])
+        self.assertTrue(
+            "夜巡木牌" in data["replyText"] or "更房口供冲突" in data["replyText"]
+        )
+        self.assertNotIn("下一步", data["replyText"])
+        self.assertEqual("GUIDE_PLAYER", data["sceneAction"]["actionType"])
+        self.assertTrue(
+            any(item["memoryType"] == "PROGRESS_HINT" for item in data["memoryCandidates"])
+        )
+
+    def test_npc_response_should_react_to_used_clue_with_specific_scene_action(self) -> None:
+        response = self.client.post(
+            "/internal/ai/npc/respond",
+            headers=self.headers,
+            json={
+                "sessionId": "session_3001",
+                "roomId": "room_4001",
+                "scriptId": "script_1001",
+                "scriptVersionId": "version_2001",
+                "npcRoleId": "npc_5001",
+                "playerAction": {
+                    "actionType": "USE_CLUE",
+                    "text": "我把夜巡木牌递给你，你再看清这是哪一班的牌。",
+                },
+                "hardState": {
+                    "sessionStatus": "PLAYING",
+                    "currentStageId": "stage-investigation",
+                    "currentStageName": "调查追问",
+                    "visibleClues": [
+                        {"clueId": "clue_1", "title": "夜巡木牌"},
+                        {"clueId": "clue_2", "title": "更房口供冲突"},
+                    ],
+                },
+                "recentContext": [
+                    {"speaker": "PLAYER", "text": "我们怀疑木牌被人调换过。"},
+                ],
+                "retrievalPolicy": {"mode": "CLUE_QUERY"},
+                "outputConstraint": {
+                    "tone": "国风克制",
+                    "npcRoleName": "更夫",
+                    "speakingStyle": "谨慎、碎片化作答，只在证据被点中时透露关键信息",
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual("REACT_TO_CLUE", data["sceneAction"]["actionType"])
+        self.assertIn("夜巡木牌", data["replyText"])
+        self.assertNotIn("下一步", data["replyText"])
+        self.assertTrue(
+            any(item["memoryType"] == "CLUE_VERIFICATION" for item in data["memoryCandidates"])
+        )
 
     def test_memory_upsert_returns_memory_identifier(self) -> None:
         response = self.client.post(

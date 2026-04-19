@@ -1,0 +1,34 @@
+{
+  "script": {
+    "id": 6,
+    "scriptId": 6,
+    "title": "test1",
+    "theme": "宫廷疑案",
+    "worldType": "架空古风",
+    "playerCountMin": 2,
+    "playerCountMax": 2,
+    "expectedDurationMinutes": 120,
+    "matchAvailability": true,
+    "publishStatus": "RELEASED",
+    "currentVersionId": 6,
+    "updateTime": "2026-04-13 19:45:32"
+  },
+  "matched": {
+    "sessionId": "8001",
+    "roomId": "7001"
+  },
+  "session_checks": {
+    "has_stage_objective": true,
+    "has_next_step": true,
+    "has_recommended_actions": true,
+    "has_npc_intro": true,
+    "has_missing_session_error": false
+  },
+  "lobby_checks": {
+    "has_continue_game": false,
+    "has_room_hint": false,
+    "active_session_success": false,
+    "active_session_data": null
+  },
+  "errors": []
+}

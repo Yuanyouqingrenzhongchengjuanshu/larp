@@ -62,6 +62,11 @@ export interface MatchTicketCreateDTO {
   allowRelaxation?: boolean;
   timeBudgetMinutes?: number;
   clientRequestId?: string;
+  interestTags?: string[];
+  gamePreferences?: string[];
+  preferredRoleTags?: string[];
+  teamMode?: string;
+  maxWaitSeconds?: number;
 }
 
 export interface MatchTicketVO {
@@ -73,7 +78,12 @@ export interface MatchTicketVO {
   estimatedWaitSeconds?: number;
   currentCandidateId?: string;
   candidateRoomId?: LarpId;
+  candidateSessionId?: LarpId;
   fallbackSuggestion?: string;
+  requiredPlayerCount?: number;
+  currentPlayerCount?: number;
+  confirmedPlayerCount?: number;
+  currentPlayerConfirmed?: boolean;
   lastUpdatedAt?: string;
   cancelledAt?: string;
   suggestions?: string[];
@@ -87,9 +97,24 @@ export interface RoomOpeningVO {
   assignedRole: {
     roleId: LarpId;
     roleName: string;
+    roleType?: string;
+    camp?: string;
+    publicSetting?: string;
+    privateSetting?: string;
+    speakingStyle?: string;
+    goals?: string[];
+    taboos?: string[];
   };
   openingNarrative: string;
   currentStageId: string;
+  currentStageName?: string;
+  stageGuidance?: {
+    objective?: string;
+    nextStepHint?: string;
+    suggestedActions?: string[];
+    suggestedTargets?: string[];
+    suggestedClues?: string[];
+  };
   visibleClues: Array<{
     clueId: LarpId;
     title: string;
@@ -102,18 +127,48 @@ export interface RoomOpeningVO {
   }>;
 }
 
+export interface PlayerActiveSessionVO {
+  sessionId: LarpId;
+  roomId: LarpId;
+  scriptId: LarpId;
+  sessionStatus?: string;
+  currentStageId?: string;
+  currentStageName?: string;
+  lastActiveAt?: string;
+}
+
 export interface SessionContextVO {
   sessionId: string;
   roomId: string;
   scriptId: string;
+  sessionVersion: number;
   sessionStatus: string;
   currentStageId: string;
-  roleName: string;
+  currentStageName: string;
+  stageGuidance?: {
+    objective?: string;
+    nextStepHint?: string;
+    suggestedActions?: string[];
+    suggestedTargets?: string[];
+    suggestedClues?: string[];
+  };
+  selfRole: {
+    roleId: string;
+    roleName: string;
+    roleType?: string;
+    camp?: string;
+    publicSetting?: string;
+    privateSetting?: string;
+    speakingStyle?: string;
+    goals?: string[];
+    taboos?: string[];
+  };
   visibleClues: Array<{
     clueId: string;
     title: string;
     status: string;
   }>;
+  allowedActions: string[];
   recentEvents: Array<{
     eventId: string;
     summary: string;
@@ -122,32 +177,98 @@ export interface SessionContextVO {
 }
 
 export interface SessionActionDTO {
-  actionType: 'DIALOGUE' | 'DECISION' | 'INVESTIGATE' | 'USE_CLUE';
-  text?: string;
-  targetId?: string;
-  clueId?: string;
+  actorId?: LarpId;
+  actionType: 'SPEAK' | 'INSPECT' | 'USE_CLUE';
+  content?: string;
+  targetRoleId?: LarpId;
+  targetClueId?: LarpId;
+  expectedStageId?: string;
+  clientActionId?: string;
+  clientRequestId?: string;
+}
+
+export interface SessionActionResult {
+  actionId: string;
+  accepted: boolean;
+  requestId?: string;
+  sessionVersion: number;
+  responseMode: string;
+  replyText: string;
+  nextNodeCode?: string;
+  riskLevel?: string;
+  riskNotice?: string;
+  settlementReady: boolean;
+  npcReplies: Array<{
+    npcRoleId: LarpId;
+    roleName: string;
+    replyText: string;
+  }>;
+  sceneAction?: {
+    actionType?: string;
+    actionLabel?: string;
+  };
+  stageTransition?: {
+    fromStageId: string;
+    toStageId: string;
+    toStageName: string;
+  };
+  clueUpdates: Array<{
+    clueId: string;
+    title: string;
+    status: string;
+  }>;
+  memoryWrites: Array<{
+    memoryType: string;
+    summary: string;
+  }>;
 }
 
 export interface SessionTimelineItem {
-  eventId: string;
+  id: string;
   eventType: string;
-  summary: string;
-  occurredAt: string;
+  speakerType: string;
+  speakerUserId?: LarpId;
+  speakerRoleId?: LarpId;
+  speakerDisplayName?: string;
+  speakerRoleName?: string;
+  speakerAvatar?: string;
+  eventSummary: string;
+  createTime: string;
 }
 
 export interface SessionSettlementVO {
   sessionId: string;
-  endingTitle: string;
-  endingSummary: string;
-  campResult: string;
-  roleResult: string;
-  reviewHighlights: string[];
+  roomId: string;
+  endingType: string;
+  resultSummary: string;
+  settledAt: string;
+  campResult?: Array<{
+    campName: string;
+    result: string;
+    summary: string;
+  }>;
+  roleOutcome?: Array<{
+    roleId: string;
+    roleName: string;
+    camp: string;
+    result: string;
+    summary: string;
+  }>;
+  playerFeedback?: {
+    title: string;
+    description?: string;
+    dimensions: Array<{
+      code: string;
+      label: string;
+      hint?: string;
+    }>;
+  };
 }
 
 export interface CreatorScriptPageQuery {
   keyword?: string;
   status?: string;
-  pageNo?: number;
+  pageNum?: number;
   pageSize?: number;
 }
 
@@ -184,6 +305,9 @@ export interface CreatorScriptDetail {
   worldType: string;
   status: string;
   summary?: string;
+  playerCountMin?: number;
+  playerCountMax?: number;
+  expectedDurationMinutes?: number;
   currentEditableVersionId?: string;
   versions: Array<{
     versionId: string;
@@ -203,8 +327,39 @@ export interface CreatorVersionWorkspaceVO {
   completionRate: number;
   roleCount: number;
   plotNodeCount: number;
+  plotBranchCount: number;
   clueCount: number;
   releaseStatus: string;
+  lastSavedAt: string;
+  plotNodes: Array<{
+    nodeId: string;
+    nodeType: string;
+    stageOrder: number;
+    summary: string;
+  }>;
+  plotBranches: Array<{
+    branchId: string;
+    fromNodeId: string;
+    toNodeId: string;
+    triggerRule: string;
+  }>;
+  roleDefinitions: Array<{
+    roleId: string;
+    roleName: string;
+    roleType: 'PLAYER' | 'AI_NPC';
+    publicSetting: string;
+    privateSetting: string;
+    speakingStyle: string;
+    goals: string[];
+    taboos: string[];
+  }>;
+  clueDefinitions: Array<{
+    clueId: string;
+    title: string;
+    revealStageId: string;
+    visibilityRule: string;
+    verifyRule: string;
+  }>;
 }
 
 export interface RoleDefinitionSaveDTO {
@@ -223,8 +378,18 @@ export interface RoleDefinitionSaveDTO {
 
 export interface PlotGraphSaveDTO {
   versionId: string;
-  nodes: Array<Record<string, string>>;
-  edges: Array<Record<string, string>>;
+  nodes: Array<{
+    nodeId: string;
+    nodeType: string;
+    stageOrder: number;
+    summary: string;
+  }>;
+  branches: Array<{
+    branchId: string;
+    fromNodeId: string;
+    toNodeId: string;
+    triggerRule: string;
+  }>;
 }
 
 export interface ClueDefinitionSaveDTO {
@@ -242,6 +407,8 @@ export interface CreatorAiAssistTaskDTO {
   scriptId: string;
   scriptVersionId: string;
   assistType: string;
+  scene?: string;
+  contextPayload?: Record<string, unknown>;
   worldType: string;
   sourceText?: string;
   instruction: string;
@@ -249,10 +416,15 @@ export interface CreatorAiAssistTaskDTO {
 }
 
 export interface CreatorAiAssistResult {
-  requestId: string;
+  taskId?: LarpId;
+  requestId?: string;
+  assistType?: string;
   suggestions: string[];
-  riskFlag: string;
-  confidenceLevel: string;
+  riskNotes?: string[];
+  operationMode?: string;
+  structuredPayload?: Record<string, unknown>;
+  riskFlag?: string;
+  confidenceLevel?: string;
 }
 
 export interface ScriptReleaseDTO {
