@@ -2,8 +2,6 @@ package com.glowxq.triflow.business.larp.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.glowxq.common.core.common.enums.ErrorCodeEnum;
-import com.glowxq.common.core.common.exception.common.ClientException;
 import com.glowxq.triflow.business.larp.pojo.dto.ConsistencyCheckRequestDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.CreatorAiAssistRequestDTO;
 import com.glowxq.triflow.business.larp.pojo.dto.MemoryUpsertRequestDTO;
@@ -40,8 +38,8 @@ public class LarpInternalAiServiceImpl implements LarpInternalAiService {
     @Value("${triflow.ai.larp.internal-service-token:dev-internal-token}")
     private String internalServiceToken = "dev-internal-token";
 
-    @Value("${triflow.ai.larp.timeout-millis:60000}")
-    private long timeoutMillis = 60000L;
+    @Value("${triflow.ai.larp.timeout-millis:120000}")
+    private long timeoutMillis = 120000L;
 
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10L))
@@ -53,10 +51,7 @@ public class LarpInternalAiServiceImpl implements LarpInternalAiService {
         if (remoteResult != null && remoteResult.getSuggestions() != null && !remoteResult.getSuggestions().isEmpty()) {
             return remoteResult;
         }
-        throw new ClientException(
-                ErrorCodeEnum.AI_PROVIDER_UNAVAILABLE,
-                "AI 创作服务暂不可用，请先启动本地 ai-service 并确认 Ollama 模型已加载。"
-        );
+        return fallbackCreatorAssist(dto);
     }
 
     @Override

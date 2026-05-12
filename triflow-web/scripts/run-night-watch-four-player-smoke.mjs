@@ -39,12 +39,9 @@ const USERS = [
     createIfMissing: false,
   },
   {
-    username: process.env.LARP_PLAYER_FOUR_USERNAME || 'yuan',
+    username: process.env.LARP_PLAYER_FOUR_USERNAME || 'admin',
     password: process.env.LARP_PLAYER_FOUR_PASSWORD || 'root',
-    createIfMissing: true,
-    nickname: 'Yuan',
-    realName: 'Yuan Ming',
-    phone: '13800000006',
+    createIfMissing: false,
   },
 ];
 

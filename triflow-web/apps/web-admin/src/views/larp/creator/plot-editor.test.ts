@@ -503,4 +503,91 @@ describe('plot-editor', () => {
       stageOrder: 2,
     });
   });
+
+  it('rewrites the selected node and inserts remaining ai candidates through the selected outgoing branch', () => {
+    const result = mergeAiCandidate(
+      [
+        {
+          nodeId: 'node-1',
+          nodeType: 'OPENING',
+          stageOrder: 1,
+          summary: '夜宴开场',
+        },
+        {
+          nodeId: 'node-2',
+          nodeType: 'INVESTIGATION',
+          stageOrder: 2,
+          summary: '账册追查',
+        },
+        {
+          nodeId: 'node-3',
+          nodeType: 'INVESTIGATION',
+          stageOrder: 3,
+          summary: '偏院密谈',
+        },
+      ],
+      [
+        {
+          branchId: 'branch-1',
+          fromNodeId: 'node-1',
+          toNodeId: 'node-2',
+          triggerRule: '主线进入账册调查',
+        },
+        {
+          branchId: 'branch-2',
+          fromNodeId: 'node-1',
+          toNodeId: 'node-3',
+          triggerRule: '支线进入偏院密谈',
+        },
+      ],
+      {
+        operationMode: 'rewrite_selected',
+        nodes: [
+          {
+            nodeType: 'OPENING',
+            summary: '夜宴开场改写为血契显影。',
+          },
+          {
+            nodeType: 'CONFRONTATION',
+            summary: '血契显影后众人当庭对质。',
+          },
+        ],
+        branches: ['重写主幕', '血契显影后进入对质。'],
+      },
+      'node-1',
+      'node-2',
+    );
+
+    expect(result.nodes.map((item) => item.nodeId)).toEqual(['node-1', 'node-4', 'node-2', 'node-3']);
+    expect(result.nodes[0]).toMatchObject({
+      nodeId: 'node-1',
+      summary: '夜宴开场改写为血契显影。',
+      stageOrder: 1,
+    });
+    expect(result.nodes[1]).toMatchObject({
+      nodeId: 'node-4',
+      nodeType: 'CONFRONTATION',
+      summary: '血契显影后众人当庭对质。',
+      stageOrder: 2,
+    });
+    expect(result.branches).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          fromNodeId: 'node-1',
+          toNodeId: 'node-4',
+          triggerRule: '血契显影后进入对质。',
+        }),
+        expect.objectContaining({
+          fromNodeId: 'node-4',
+          toNodeId: 'node-2',
+          triggerRule: '主线进入账册调查',
+        }),
+        expect.objectContaining({
+          fromNodeId: 'node-1',
+          toNodeId: 'node-3',
+          triggerRule: '支线进入偏院密谈',
+        }),
+      ]),
+    );
+  });
 });

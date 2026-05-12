@@ -3,7 +3,7 @@ import re
 from abc import ABC
 from typing import Any
 
-from openai import OpenAI
+from openai import APIConnectionError, APITimeoutError, OpenAI
 
 from app.adapters.model_adapter import GeneratedCreatorAssist, GeneratedNpcReply, ModelAdapter
 from app.core.config import Settings
@@ -137,13 +137,10 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             return self._fallback_plot_creator_assist(request, evidence)
 
         prompt = self._build_plot_creator_assist_prompt(request, evidence)
-        try:
-            content = self._chat(
-                prompt,
-                response_format=self._build_plot_response_format(),
-            )
-        except Exception:
-            content = self._chat(prompt)
+        content = self._chat_with_response_format_fallback(
+            prompt,
+            self._build_plot_response_format(),
+        )
         normalized_content = self._normalize_model_output(content)
         parsed = self._try_parse_json(normalized_content)
         assist = self._extract_plot_creator_assist(parsed)
@@ -158,13 +155,10 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             return self._fallback_script_create_assist(request, evidence)
 
         prompt = self._build_script_create_prompt(request, evidence)
-        try:
-            content = self._chat(
-                prompt,
-                response_format=self._build_script_create_response_format(),
-            )
-        except Exception:
-            content = self._chat(prompt)
+        content = self._chat_with_response_format_fallback(
+            prompt,
+            self._build_script_create_response_format(),
+        )
         normalized_content = self._normalize_model_output(content)
         parsed = self._try_parse_json(normalized_content)
         assist = self._extract_script_create_assist(parsed)
@@ -179,13 +173,10 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             return self._fallback_role_editor_assist(request, evidence)
 
         prompt = self._build_role_editor_prompt(request, evidence)
-        try:
-            content = self._chat(
-                prompt,
-                response_format=self._build_role_editor_response_format(),
-            )
-        except Exception:
-            content = self._chat(prompt)
+        content = self._chat_with_response_format_fallback(
+            prompt,
+            self._build_role_editor_response_format(),
+        )
         normalized_content = self._normalize_model_output(content)
         parsed = self._try_parse_json(normalized_content)
         assist = self._extract_role_editor_assist(parsed)
@@ -200,13 +191,10 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             return self._fallback_clue_editor_assist(request, evidence)
 
         prompt = self._build_clue_editor_prompt(request, evidence)
-        try:
-            content = self._chat(
-                prompt,
-                response_format=self._build_clue_editor_response_format(),
-            )
-        except Exception:
-            content = self._chat(prompt)
+        content = self._chat_with_response_format_fallback(
+            prompt,
+            self._build_clue_editor_response_format(),
+        )
         normalized_content = self._normalize_model_output(content)
         parsed = self._try_parse_json(normalized_content)
         assist = self._extract_clue_editor_assist(parsed)
@@ -233,11 +221,7 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
                     suggestions.append(f"分支建议：{trigger_rule}")
             elif isinstance(item, str) and item.strip():
                 suggestions.append(f"分支建议：{item.strip()}")
-        risk_notes = [
-            str(item).strip()
-            for item in parsed.get("riskNotes", [])
-            if str(item).strip()
-        ]
+        risk_notes = self._extract_risk_notes(parsed)
         operation_mode = str(parsed.get("operationMode", "")).strip() or None
         return GeneratedCreatorAssist(
             suggestions=suggestions,
@@ -273,11 +257,7 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             suggestions.append(f"最多人数建议：{structured_payload['playerCountMax']}")
         if structured_payload["expectedDurationMinutes"] is not None:
             suggestions.append(f"时长建议：{structured_payload['expectedDurationMinutes']}")
-        risk_notes = [
-            str(item).strip()
-            for item in parsed.get("riskNotes", [])
-            if str(item).strip()
-        ]
+        risk_notes = self._extract_risk_notes(parsed)
         return GeneratedCreatorAssist(
             suggestions=suggestions,
             risk_notes=risk_notes,
@@ -294,8 +274,8 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             "publicSetting": str(parsed.get("publicSetting", "")).strip(),
             "privateSetting": str(parsed.get("privateSetting", "")).strip(),
             "speakingStyle": str(parsed.get("speakingStyle", "")).strip(),
-            "goals": [str(item).strip() for item in parsed.get("goals", []) if str(item).strip()],
-            "taboos": [str(item).strip() for item in parsed.get("taboos", []) if str(item).strip()],
+            "goals": self._extract_text_list(parsed, "goals"),
+            "taboos": self._extract_text_list(parsed, "taboos"),
         }
         suggestions: list[str] = []
         if structured_payload["roleName"]:
@@ -310,11 +290,7 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             suggestions.append(f"角色目标：{chr(10).join(structured_payload['goals'])}")
         if structured_payload["taboos"]:
             suggestions.append(f"禁忌边界：{chr(10).join(structured_payload['taboos'])}")
-        risk_notes = [
-            str(item).strip()
-            for item in parsed.get("riskNotes", [])
-            if str(item).strip()
-        ]
+        risk_notes = self._extract_risk_notes(parsed)
         return GeneratedCreatorAssist(
             suggestions=suggestions,
             risk_notes=risk_notes,
@@ -340,16 +316,44 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
             suggestions.append(f"可见性规则：{structured_payload['visibilityRule']}")
         if structured_payload["verifyRule"]:
             suggestions.append(f"验证规则：{structured_payload['verifyRule']}")
-        risk_notes = [
-            str(item).strip()
-            for item in parsed.get("riskNotes", [])
-            if str(item).strip()
-        ]
+        risk_notes = self._extract_risk_notes(parsed)
         return GeneratedCreatorAssist(
             suggestions=suggestions,
             risk_notes=risk_notes,
             structured_payload=structured_payload,
         )
+
+    def _extract_risk_notes(self, parsed: Any) -> list[str]:
+        if not isinstance(parsed, dict):
+            return []
+
+        return self._extract_text_list(parsed, "riskNotes")
+
+    def _extract_text_list(self, parsed: Any, key: str) -> list[str]:
+        if not isinstance(parsed, dict):
+            return []
+
+        raw_value = parsed.get(key, [])
+        if isinstance(raw_value, str):
+            return self._split_text_list(raw_value)
+        if isinstance(raw_value, list):
+            items: list[str] = []
+            for item in raw_value:
+                if isinstance(item, str):
+                    items.extend(self._split_text_list(item))
+                else:
+                    normalized = str(item).strip()
+                    if normalized:
+                        items.append(normalized)
+            return items
+        return []
+
+    def _split_text_list(self, value: str) -> list[str]:
+        normalized = value.strip()
+        if not normalized:
+            return []
+        lines = [line.strip() for line in normalized.splitlines() if line.strip()]
+        return lines if len(lines) > 1 else [normalized]
 
     def _plot_fallback_or_default(
         self,
@@ -852,6 +856,22 @@ class OpenAICompatibleAdapter(ModelAdapter, ABC):
         message = response.choices[0].message if response.choices else None
         content = message.content if message else ""
         return content if isinstance(content, str) else ""
+
+    def _chat_with_response_format_fallback(self, prompt: str, response_format: dict[str, Any]) -> str:
+        try:
+            return self._chat(prompt, response_format=response_format)
+        except Exception as exc:
+            if not self._should_retry_without_response_format(exc):
+                raise
+            return self._chat(prompt)
+
+    def _should_retry_without_response_format(self, exc: Exception) -> bool:
+        if isinstance(exc, (APITimeoutError, APIConnectionError, TimeoutError)):
+            return False
+        text = f"{type(exc).__name__}: {exc}".lower()
+        if "timeout" in text or "timed out" in text or "connection" in text:
+            return False
+        return True
 
     def _normalize_model_output(self, content: str) -> str:
         if not content:

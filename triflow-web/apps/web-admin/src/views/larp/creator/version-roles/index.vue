@@ -78,11 +78,38 @@ const aiTargetRole = computed(() =>
   aiTargetIndex.value === null ? null : roles.value[aiTargetIndex.value] ?? null,
 );
 
-function addRole() {
+function addRole(roleType: 'AI_NPC' | 'PLAYER' = 'AI_NPC') {
   roles.value = [
     ...roles.value,
-    createEmptyRole('AI_NPC'),
+    createEmptyRole(roleType),
   ];
+  successMessage.value = '';
+  errorMessage.value = '';
+}
+
+function removeRole(index: number) {
+  if (!roles.value[index]) {
+    return;
+  }
+  const roleName = roles.value[index].roleName.trim() || `未命名角色 ${index + 1}`;
+  if (!window.confirm(`确认删除「${roleName}」吗？`)) {
+    return;
+  }
+
+  if (roles.value.length === 1) {
+    roles.value = [createEmptyRole()];
+    closeAiAssist();
+  } else {
+    roles.value = roles.value.filter((_, roleIndex) => roleIndex !== index);
+    if (aiTargetIndex.value === index) {
+      closeAiAssist();
+    } else if (aiTargetIndex.value !== null && aiTargetIndex.value > index) {
+      aiTargetIndex.value -= 1;
+    }
+  }
+
+  successMessage.value = '';
+  errorMessage.value = '';
 }
 
 function applyPersistedRoles(
@@ -111,6 +138,38 @@ function applyPersistedRoles(
     : [createEmptyRole()];
 }
 
+function normalizeAiListText(value: unknown) {
+  if (Array.isArray(value)) {
+    const rawItems = value
+      .map(item => String(item))
+      .filter(item => item.length > 0);
+    const trimmedItems = rawItems
+      .map(item => item.trim())
+      .filter(Boolean);
+    const rawText = isLikelyCharacterFragments(trimmedItems)
+      ? rawItems.join('').trim()
+      : trimmedItems.join('\n');
+    return parseAiLineList(rawText).join('\n');
+  }
+  if (typeof value === 'string') {
+    return parseAiLineList(value).join('\n');
+  }
+  return '';
+}
+
+function isLikelyCharacterFragments(items: string[]) {
+  if (items.length < 8) {
+    return false;
+  }
+  const contentItems = items.filter(item => item.replace(/\s/g, '').length > 0);
+  if (!contentItems.length) {
+    return false;
+  }
+  const shortItemCount = contentItems.filter(item => Array.from(item).length <= 2).length;
+  const meaningfulItemCount = contentItems.filter(item => /[\u4e00-\u9fffA-Za-z0-9]/.test(item)).length;
+  return shortItemCount / contentItems.length >= 0.9 && meaningfulItemCount >= 6;
+}
+
 function parseRoleCandidate(
   response: CreatorAiAssistResult,
   roleType: 'AI_NPC' | 'PLAYER',
@@ -131,12 +190,10 @@ function parseRoleCandidate(
   const speakingStyle = (typeof structuredPayload.speakingStyle === 'string' ? structuredPayload.speakingStyle.trim() : '')
     || extractAiField(suggestions, '说话风格')
     || (structuredRoleType === 'AI_NPC' ? '古雅含蓄' : '克制沉稳');
-  const goalsText = Array.isArray(structuredPayload.goals)
-    ? parseAiLineList(structuredPayload.goals.join('\n')).join('\n')
-    : parseAiLineList(extractAiField(suggestions, '角色目标')).join('\n');
-  const taboosText = Array.isArray(structuredPayload.taboos)
-    ? parseAiLineList(structuredPayload.taboos.join('\n')).join('\n')
-    : parseAiLineList(extractAiField(suggestions, '禁忌边界')).join('\n');
+  const goalsText = normalizeAiListText(structuredPayload.goals)
+    || parseAiLineList(extractAiField(suggestions, '角色目标')).join('\n');
+  const taboosText = normalizeAiListText(structuredPayload.taboos)
+    || parseAiLineList(extractAiField(suggestions, '禁忌边界')).join('\n');
 
   return {
     roleId: '',
@@ -345,16 +402,6 @@ onMounted(async () => {
     :version-id="versionId"
     description="这里承接玩家角色与 AI NPC 的设定录入，优先服务主链路演示，不扩展高级关系网与协同编辑。"
   >
-    <template #header-actions>
-      <button
-        class="larp-creator-btn-secondary rounded-full px-5 py-3 text-sm"
-        type="button"
-        @click="addRole"
-      >
-        添加角色
-      </button>
-    </template>
-
     <section class="rounded-2xl border border-[var(--el-border-color)] bg-[var(--el-fill-color-extra-light)] p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-2">
@@ -420,6 +467,23 @@ onMounted(async () => {
       :key="`${index}-${role.roleType}`"
       class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm"
     >
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]">Role {{ index + 1 }}</p>
+          <h3 class="mt-1 text-base font-semibold text-[var(--el-text-color-primary)]">
+            {{ role.roleName.trim() || `未命名角色 ${index + 1}` }}
+          </h3>
+        </div>
+        <button
+          :data-testid="`delete-role-${index}`"
+          class="rounded-full border border-[var(--el-color-danger-light-5)] px-4 py-2 text-sm font-medium text-[var(--el-color-danger)] transition hover:border-[var(--el-color-danger)] hover:bg-[var(--el-color-danger-light-9)]"
+          type="button"
+          @click="removeRole(index)"
+        >
+          删除角色
+        </button>
+      </div>
+
       <div class="grid gap-4 md:grid-cols-2">
         <label class="space-y-2">
           <span class="text-sm font-medium">角色名称</span>
@@ -582,6 +646,25 @@ onMounted(async () => {
       </div>
 
     </section>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <button
+        data-testid="add-role"
+        class="larp-creator-btn-secondary rounded-full px-6 py-3 text-sm font-medium"
+        type="button"
+        @click="addRole('PLAYER')"
+      >
+        添加玩家角色
+      </button>
+      <button
+        data-testid="add-ai-role"
+        class="larp-creator-btn-accent rounded-full px-6 py-3 text-sm font-medium"
+        type="button"
+        @click="addRole('AI_NPC')"
+      >
+        添加 AI NPC
+      </button>
+    </div>
 
     <section class="larp-creator-note rounded-2xl p-5">
       <p v-if="successMessage" class="text-sm text-[var(--el-color-success)]">{{ successMessage }}</p>

@@ -1278,18 +1278,7 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
     }
 
     private String buildMatchPoolKey(MatchTicketRuntime runtime) {
-        List<String> interestTags = runtime.interestTags == null ? List.of() : runtime.interestTags;
-        List<String> gamePreferences = runtime.gamePreferences == null ? List.of() : runtime.gamePreferences;
-        List<String> preferredRoleTags = runtime.preferredRoleTags == null ? List.of() : runtime.preferredRoleTags;
-        String teamMode = firstNonBlank(runtime.teamMode);
-        if (interestTags.isEmpty() && gamePreferences.isEmpty() && preferredRoleTags.isEmpty() && teamMode.isBlank()) {
-            return String.valueOf(runtime.scriptId);
-        }
-        return runtime.scriptId
-                + "|interest:" + String.join(",", interestTags)
-                + "|preference:" + String.join(",", gamePreferences)
-                + "|role:" + String.join(",", preferredRoleTags)
-                + "|mode:" + teamMode;
+        return String.valueOf(runtime.scriptId);
     }
 
     private String buildCandidateGroupKey(long scriptId) {

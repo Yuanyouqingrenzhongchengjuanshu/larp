@@ -55,6 +55,8 @@
 | 《灯影旧契》玩家端 Three.js 场景取证 | `python tmp\verify_lamp_contract_three_scene.py` | 通过，生成 `output/browser-lamp-contract-three-scene/*` 截图与 summary；命中 `Three.js 轻场景`、`WebGL`、动态 NPC、线索点位，`canvasHasNonEmptyPixels=true` | 可以证明玩家会话页已有基础 3D 轻场景承载；不能写成完整高拟真 3D 沉浸空间 |
 | 《灯影旧契》终局 / 结算证据脚本 | `node triflow-web/scripts/verify-lamp-contract-ending-evidence.mjs` | 通过，生成 `output/lamp-contract-ending-evidence-result.json`；`status=PASS`、`sessionId=8007`、`runtimeStage=stage-confrontation`、`endingType=真相成立`、`failedChecks=0` | 可以证明创作者剧情图包含 `node-ending/ENDING`，玩家运行态进入 `stage-confrontation` 并通过结算接口完成终局；不能写成 runtime `currentStageId=node-ending` |
 | 《灯影旧契》三人动作链路耗时采样 | `node triflow-web/scripts/measure-lamp-contract-action-latency.mjs` | 通过，生成 `output/lamp-contract-action-latency-result.json`；新局 `sessionId=8008`，`3/3` 动作 accepted，动作提交 p50 `3138.29ms`、p95 `5789.39ms` | 可以作为本机 Windows 原生演示环境下的三人同局动作链路样本；不能外推为生产级性能或 `<= 2 秒` 达标 |
+| 《夜巡血簿》四人匹配 smoke | `node triflow-web/scripts/run-night-watch-four-player-smoke.mjs` | 通过，生成 `output/night-watch-four-player-smoke-result.json`；`jack/mask/chen/admin` 进入 `roomId=7012/sessionId=8012`，`playerCount=4`、`uniqueRoleCount=4`、匹配耗时 `4605.64ms`、`matchedWithinThreeMinutes=true` | 可以证明单次 4 人样例局可在本机原生环境中成局；不能外推为完整 `4-8 人`区间或稳定平均匹配时长达标 |
+| LARP AI 回复预算采样 | `node triflow-web/scripts/measure-larp-ai-response-budget.mjs` | 通过，生成 `output/larp-ai-response-budget-result.json`；`npc/respond` 三个样本 p50 `2811.13ms`、p95 `10200.14ms`、`meetsTwoSecondGoal=false` | 可以证明当前 AI Service 单接口预算已有可观测数据；不能写 `<= 2 秒`目标达成，也不能等同于玩家动作全链路耗时 |
 
 说明：
 
@@ -67,6 +69,8 @@
 - 《灯影旧契》终局证据脚本已执行，输出 `output/lamp-contract-ending-evidence-result.json`；该证据将“创作者剧情图终局节点”和“玩家运行态结算接口”分开记录，避免把 `node-ending` 误写成玩家 runtime 阶段。
 - 《灯影旧契》三人动作链路耗时采样已执行，输出 `output/lamp-contract-action-latency-result.json`；该结果仅表示本机演示链路可采样，且动作提交 p95 超过 `2s`，不能作为响应目标达成证据。
 - 《灯影旧契》Three.js 场景浏览器验证已执行，输出 `output/browser-lamp-contract-three-scene/three-scene-browser-verification-summary.json`；该结果只能证明基础轻场景、NPC/线索点位和 WebGL canvas 可见，不能替代完整 3D 场景系统。
+- 《夜巡血簿》四人匹配 smoke 已执行，输出 `output/night-watch-four-player-smoke-result.json`；该结果证明单次 4 人样例局成局、角色唯一和 3 分钟内匹配，但不能替代 6/8 人样本或多轮平均统计。
+- LARP AI 回复预算脚本已执行，输出 `output/larp-ai-response-budget-result.json`；该结果将目标定义标记为“待确认：首字时间 / 完整回复 / 动作提交全链路”，当前 `meetsTwoSecondGoal=false`。
 
 ### 3.2 Web 主链路覆盖点
 
@@ -112,6 +116,7 @@
 
 - 创作者主链路的剧本创建、版本工作台、草稿保存
 - 玩家主链路的大厅选本、匹配成功/失败、开场上下文、局内动作、记忆写入和时间线推进
+- 四人《夜巡血簿》样例局的匹配成局、同房间同会话、四个玩家角色唯一分配和持久化剧本开场数据读取
 - 管理端主链路的审核队列、审核决策、风险事件和会话详情
 
 ### 3.5 Windows 原生运行观察
@@ -155,6 +160,7 @@
 - 覆盖点：`jack/mask/chen` 浏览器登录、清除旧入口、打开剧本详情、发起匹配、进入同一 `sessionId=8007`、提交 `调查`/`说话`/`使用线索` 三类动作、读取结算页。
 - 终局 / 结算补充证据：`node triflow-web/scripts/verify-lamp-contract-ending-evidence.mjs`，输出 `output/lamp-contract-ending-evidence-result.json`；结论为 `PASS`，运行态阶段为 `stage-confrontation`，结算为 `真相成立`，创作者剧情图中存在 `node-ending/ENDING`。
 - 三人动作链路耗时采样：`node triflow-web/scripts/measure-lamp-contract-action-latency.mjs`，输出 `output/lamp-contract-action-latency-result.json`；新局 `sessionId=8008`，匹配耗时 `4653.66ms`，完整采样流耗时 `17183.88ms`，三次动作提交均 accepted。
+- 四人匹配 smoke：`node triflow-web/scripts/run-night-watch-four-player-smoke.mjs`，输出 `output/night-watch-four-player-smoke-result.json`；`jack/mask/chen/admin` 进入同一 `roomId=7012/sessionId=8012`，角色分别为 `裴砚书/沈观澜/谢清词/陆沉舟`，匹配耗时 `4605.64ms`。
 - TTS 验证脚本：`python tmp\verify_lamp_contract_tts_browser.py`。
 - TTS 输出证据：`output/browser-lamp-contract-tts/tts-browser-verification-summary.json`、`jack-tts-enabled.png`。
 - TTS 覆盖点：`朗读全部`、本人提交动作后的 NPC 回复朗读、其他玩家新消息到达后的自动播报，`speakCallCount=3`，`consoleErrors=[]`。
@@ -183,6 +189,8 @@
 - 自动化测试可以证明主链路结构和接口契约可运行
 - 本机演示延迟采样结果可证明当前 Windows 原生运行环境下 `8001/7100/7200` 三个演示入口可访问，采样成功率为 `100%`
 - 《灯影旧契》三人动作链路已完成本机耗时采样，证明本机演示链路可观测，但样本规模和环境不足以支撑生产级性能结论
+- AI Service `npc/respond` 已完成三样本预算采样，p95 超过 `2s`，不能作为响应目标达成证据
+- 《夜巡血簿》四人匹配已完成单次本机 smoke，证明 4 人样例局可成局并可观测匹配耗时；样本规模不足以支撑完整 `4-8 人`区间或稳定平均值结论
 - 尚无足够证据证明真实部署下达到 `<= 2 秒` 响应目标
 - 尚无足够证据证明多人互动并发能力达到预期
 - 尚无足够证据证明真实 Milvus 服务联调和检索链路性能验证已完成
@@ -192,11 +200,13 @@
 | 端点 | 样本数 | 成功率 | p50 | p95 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ai_consistency_check` | `3` | `1.0` | `17.95ms` | `492.68ms` | FastAPI 一致性校验接口，不调用外部模型 |
+| `ai_npc_respond_budget` | `3` | `1.0` | `2811.13ms` | `10200.14ms` | FastAPI `npc/respond` 完整回复 HTTP 往返；目标定义仍需拆分首字/完整回复/全链路 |
 | `server_doc` | `3` | `1.0` | `21.6ms` | `53.97ms` | Spring Boot 文档页 |
 | `web_home` | `3` | `1.0` | `63.11ms` | `180.16ms` | Vite Web 首页 |
 | `lamp_contract_action_submit` | `3` | `1.0` | `3138.29ms` | `5789.39ms` | 三名玩家依次提交 `调查` / `说话` / `使用线索`，包含 NPC 回复生成和阶段推进 |
+| `night_watch_four_player_match` | `1` | `1.0` | `4605.64ms` | `4605.64ms` | 四名账号进入《夜巡血簿》同一房间和会话，角色唯一；仅为单次样本 |
 
-输出证据：`output/local-demo-latency-result.json`、`output/lamp-contract-action-latency-result.json`。
+输出证据：`output/local-demo-latency-result.json`、`output/larp-ai-response-budget-result.json`、`output/lamp-contract-action-latency-result.json`、`output/night-watch-four-player-smoke-result.json`。
 
 ### 4.3 当前性能验证缺口
 

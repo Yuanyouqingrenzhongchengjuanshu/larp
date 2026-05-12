@@ -240,7 +240,7 @@ export function mergeAiCandidate(
   }
 
   if (mode === 'rewrite_selected') {
-    return rewriteSelectedNode(nodes, branches, candidate, activeNodeId);
+    return rewriteSelectedNode(nodes, branches, candidate, activeNodeId, insertAfterTargetNodeId);
   }
 
   if (mode === 'insert_after') {
@@ -340,6 +340,7 @@ function rewriteSelectedNode(
   branches: PlotBranchDraft[],
   candidate: PlotAiCandidateDraft,
   activeNodeId: string,
+  insertAfterTargetNodeId?: string,
 ): PlotGraphDraft {
   const normalizedNodes = normalizeNodes(nodes.map((item) => ({ ...item })));
   const targetIndex = normalizedNodes.findIndex((item) => item.nodeId === activeNodeId);

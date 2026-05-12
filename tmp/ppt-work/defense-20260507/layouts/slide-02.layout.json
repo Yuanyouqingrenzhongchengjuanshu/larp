@@ -1,0 +1,1589 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/3a4v7c",
+    "id": "3a4v7c",
+    "slide": 2,
+    "layoutId": "11978420-fa17-47df-9f59-5ea1a2c891b7",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "e9b8b70a-9637-4408-93a3-cc83e8b711b6",
+    "masterLayoutName": "Master",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Aptos",
+      "Microsoft YaHei UI"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "11978420-fa17-47df-9f59-5ea1a2c891b7",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "e9b8b70a-9637-4408-93a3-cc83e8b711b6",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "e9b8b70a-9637-4408-93a3-cc83e8b711b6",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m58z25kb",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "geometry": "rect",
+      "fillColor": "#F7F4EE",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/twra5gbq",
+      "id": "2",
+      "bbox": [
+        0,
+        0,
+        1280,
+        54
+      ],
+      "geometry": "rect",
+      "fillColor": "#101820",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4byhgn29",
+      "id": "3",
+      "bbox": [
+        34,
+        16,
+        360,
+        18
+      ],
+      "geometry": "rect",
+      "text": "01 / PROJECT CLAIM",
+      "textPreview": "01 / PROJECT CLAIM",
+      "resolvedFontSize": 11,
+      "resolvedTextStyle": {
+        "fontSize": 11,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "01 / PROJECT CLAIM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "01 / PROJECT CLAIM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "01 / PROJECT CLAIM",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#EFE2C4",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b2hwfyxo",
+      "id": "4",
+      "bbox": [
+        1060,
+        16,
+        180,
+        18
+      ],
+      "geometry": "rect",
+      "text": "沉浸式国风剧本杀平台",
+      "textPreview": "沉浸式国风剧本杀平台",
+      "resolvedFontSize": 11,
+      "resolvedTextStyle": {
+        "fontSize": 11,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "沉浸式国风剧本杀平台"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "沉浸式国风剧本杀平台",
+          "runs": [
+            {
+              "index": 1,
+              "text": "沉浸式国风剧本杀平台",
+              "fontSize": 11,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#CBD5DF"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhk3q5o7",
+      "id": "5",
+      "bbox": [
+        58,
+        82,
+        1030,
+        74
+      ],
+      "geometry": "rect",
+      "text": "项目目标：把线下剧本杀的关键环节搬到可验证的 Web 闭环",
+      "textPreview": "项目目标：把线下剧本杀的关键环节搬到可验证的 Web 闭环",
+      "resolvedFontSize": 30,
+      "resolvedTextStyle": {
+        "fontSize": 30,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "项目目标：把线下剧本杀的关键环节搬到可验证的 Web 闭环"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "项目目标：把线下剧本杀的关键环节搬到可验证的 Web 闭环",
+          "runs": [
+            {
+              "index": 1,
+              "text": "项目目标：把线下剧本杀的关键环节搬到可验证的 Web 闭环",
+              "fontSize": 30,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#17202A",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t83itgfm",
+      "id": "6",
+      "bbox": [
+        60,
+        160,
+        930,
+        28
+      ],
+      "geometry": "rect",
+      "text": "重点不是做营销页，而是做能创作、能组局、能互动、能收束的系统骨架。",
+      "textPreview": "重点不是做营销页，而是做能创作、能组局、能互动、能收束的系统骨架。",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "重点不是做营销页，而是做能创作、能组局、能互动、能收束的系统骨架。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "重点不是做营销页，而是做能创作、能组局、能互动、能收束的系统骨架。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "重点不是做营销页，而是做能创作、能组局、能互动、能收束的系统骨架。",
+              "fontSize": 14,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4nap4r65",
+      "id": "7",
+      "bbox": [
+        64,
+        198,
+        330,
+        146
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bat47y1k",
+      "id": "8",
+      "bbox": [
+        86,
+        222,
+        120,
+        26
+      ],
+      "geometry": "rect",
+      "text": "创作难",
+      "textPreview": "创作难",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "创作难"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "创作难",
+          "runs": [
+            {
+              "index": 1,
+              "text": "创作难",
+              "fontSize": 24,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#B8893E",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mp0bi9s3",
+      "id": "9",
+      "bbox": [
+        86,
+        266,
+        276,
+        56
+      ],
+      "geometry": "rect",
+      "text": "角色、线索、剧情分支需要结构化沉淀，单靠长文本很难维护。",
+      "textPreview": "角色、线索、剧情分支需要结构化沉淀，单靠长文本很难维护。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "角色、线索、剧情分支需要结构化沉淀，"
+          },
+          {
+            "index": 2,
+            "text": "单靠长文本很难维护。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "角色、线索、剧情分支需要结构化沉淀，单靠长文本很难维护。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "角色、线索、剧情分支需要结构化沉淀，单靠长文本很难维护。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#17202A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4byhgn29",
+      "id": "10",
+      "bbox": [
+        448,
+        198,
+        330,
+        146
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/twra5gbq",
+      "id": "11",
+      "bbox": [
+        470,
+        222,
+        120,
+        26
+      ],
+      "geometry": "rect",
+      "text": "组局难",
+      "textPreview": "组局难",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "组局难"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "组局难",
+          "runs": [
+            {
+              "index": 1,
+              "text": "组局难",
+              "fontSize": 24,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#2D8C84",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m58z25kb",
+      "id": "12",
+      "bbox": [
+        470,
+        266,
+        276,
+        56
+      ],
+      "geometry": "rect",
+      "text": "多人线上开局需要匹配票据、共享房间、角色唯一分配和状态同步。",
+      "textPreview": "多人线上开局需要匹配票据、共享房间、角色唯一分配和状态同步。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "多人线上开局需要匹配票据、共享房间、"
+          },
+          {
+            "index": 2,
+            "text": "角色唯一分配和状态同步。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "多人线上开局需要匹配票据、共享房间、角色唯一分配和状态同步。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "多人线上开局需要匹配票据、共享房间、角色唯一分配和状态同步。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#17202A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bq1oryts",
+      "id": "13",
+      "bbox": [
+        832,
+        198,
+        330,
+        146
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4nap4r65",
+      "id": "14",
+      "bbox": [
+        854,
+        222,
+        120,
+        26
+      ],
+      "geometry": "rect",
+      "text": "AI 不稳",
+      "textPreview": "AI 不稳",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "AI 不稳"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "AI 不稳",
+          "runs": [
+            {
+              "index": 1,
+              "text": "AI 不稳",
+              "fontSize": 24,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#A55243",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t83itgfm",
+      "id": "15",
+      "bbox": [
+        854,
+        266,
+        276,
+        56
+      ],
+      "geometry": "rect",
+      "text": "NPC 直接裸接大模型容易幻觉、剧透或破坏当前剧情阶段。",
+      "textPreview": "NPC 直接裸接大模型容易幻觉、剧透或破坏当前剧情阶段。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "NPC"
+          },
+          {
+            "index": 2,
+            "text": "直接裸接大模型容易幻觉、剧透或破坏当"
+          },
+          {
+            "index": 3,
+            "text": "前剧情阶段。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "NPC 直接裸接大模型容易幻觉、剧透或破坏当前剧情阶段。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "NPC 直接裸接大模型容易幻觉、剧透或破坏当前剧情阶段。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#17202A"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhk3q5o7",
+      "id": "16",
+      "bbox": [
+        64,
+        390,
+        1110,
+        164
+      ],
+      "geometry": "rect",
+      "fillColor": "#101820",
+      "lineColor": "#101820",
+      "lineWidth": 1
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b2hwfyxo",
+      "id": "17",
+      "bbox": [
+        92,
+        416,
+        180,
+        28
+      ],
+      "geometry": "rect",
+      "text": "答辩主张",
+      "textPreview": "答辩主张",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "fontSize": 20,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "答辩主张"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "答辩主张",
+          "runs": [
+            {
+              "index": 1,
+              "text": "答辩主张",
+              "fontSize": 20,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#EFE2C4",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4vmtwra5",
+      "id": "18",
+      "bbox": [
+        94,
+        470,
+        7,
+        7
+      ],
+      "geometry": "rect",
+      "fillColor": "#B8893E",
+      "lineColor": "#B8893E",
+      "lineWidth": 0
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tgfmlkjm",
+      "id": "19",
+      "bbox": [
+        112,
+        462,
+        992,
+        31
+      ],
+      "geometry": "rect",
+      "text": "系统以“创作者工作台 -> 玩家匹配与会话 -> 管理治理”作为主链路。",
+      "textPreview": "系统以“创作者工作台 -> 玩家匹配与会话 -> 管理治理”作为主链路。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "系统以“创作者工作台 -> 玩家匹配与会话 -> 管理治理”作为主链路。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "系统以“创作者工作台 -> 玩家匹配与会话 -> 管理治理”作为主链路。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "系统以“创作者工作台 -> 玩家匹配与会话 -> 管理治理”作为主链路。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#FFFFFF"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xc3ylc7u",
+      "id": "20",
+      "bbox": [
+        94,
+        501,
+        7,
+        7
+      ],
+      "geometry": "rect",
+      "fillColor": "#2D8C84",
+      "lineColor": "#2D8C84",
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4r65wjud",
+      "id": "21",
+      "bbox": [
+        112,
+        493,
+        992,
+        31
+      ],
+      "geometry": "rect",
+      "text": "AI 服务不直接决定游戏结果，而是在创作辅助、NPC 回复、记忆与一致性校验中受约束地工作。",
+      "textPreview": "AI 服务不直接决定游戏结果，而是在创作辅助、NPC 回复、记忆与一致性校验中受约束地工作。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "AI 服务不直接决定游戏结果，而是在创作辅助、NPC 回复、记忆与一致性校验中受约束地工作。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "AI 服务不直接决定游戏结果，而是在创作辅助、NPC 回复、记忆与一致性校验中受约束地工作。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "AI 服务不直接决定游戏结果，而是在创作辅助、NPC 回复、记忆与一致性校验中受约束地工作。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#FFFFFF"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f6dcbulw",
+      "id": "22",
+      "bbox": [
+        94,
+        532,
+        7,
+        7
+      ],
+      "geometry": "rect",
+      "fillColor": "#A55243",
+      "lineColor": "#A55243",
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mlkjm1cf",
+      "id": "23",
+      "bbox": [
+        112,
+        524,
+        992,
+        31
+      ],
+      "geometry": "rect",
+      "text": "匹配机制当前按剧本 scriptId 聚合；兴趣标签与游戏偏好分池已经按反馈回退。",
+      "textPreview": "匹配机制当前按剧本 scriptId 聚合；兴趣标签与游戏偏好分池已经按反馈回退。",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "匹配机制当前按剧本 scriptId 聚合；兴趣标签与游戏偏好分池已经按反馈回退。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "匹配机制当前按剧本 scriptId 聚合；兴趣标签与游戏偏好分池已经按反馈回退。",
+          "runs": [
+            {
+              "index": 1,
+              "text": "匹配机制当前按剧本 scriptId 聚合；兴趣标签与游戏偏好分池已经按反馈回退。",
+              "fontSize": 15,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#FFFFFF"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xkf6dcbu",
+      "id": "24",
+      "bbox": [
+        64,
+        582,
+        330,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFDF8",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4zidonyd",
+      "id": "25",
+      "bbox": [
+        64,
+        582,
+        7,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#B8893E",
+      "lineColor": "#B8893E",
+      "lineWidth": 0
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fepkzupw",
+      "id": "26",
+      "bbox": [
+        86,
+        600,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "论文定位",
+      "textPreview": "论文定位",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "论文定位"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "论文定位",
+          "runs": [
+            {
+              "index": 1,
+              "text": "论文定位",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mtwra5gb",
+      "id": "27",
+      "bbox": [
+        86,
+        624,
+        286,
+        32
+      ],
+      "geometry": "rect",
+      "text": "MVP-ready",
+      "textPreview": "MVP-ready",
+      "resolvedFontSize": 28,
+      "resolvedTextStyle": {
+        "fontSize": 28,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MVP-ready"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MVP-ready",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MVP-ready",
+              "fontSize": 28,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#B8893E",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xobm58z2",
+      "id": "28",
+      "bbox": [
+        86,
+        662,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "可演示、可验证、可继续扩展",
+      "textPreview": "可演示、可验证、可继续扩展",
+      "resolvedFontSize": 10,
+      "resolvedTextStyle": {
+        "fontSize": 10,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "可演示、可验证、可继续扩展"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "可演示、可验证、可继续扩展",
+          "runs": [
+            {
+              "index": 1,
+              "text": "可演示、可验证、可继续扩展",
+              "fontSize": 10,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/83itgfml",
+      "id": "29",
+      "bbox": [
+        360,
+        598,
+        18,
+        18
+      ],
+      "geometry": "rect",
+      "fillColor": "#EFE2C4",
+      "lineColor": "#EFE2C4",
+      "lineWidth": 0
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i5sneloj",
+      "id": "30",
+      "bbox": [
+        454,
+        582,
+        330,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFDF8",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7qpg3ex0",
+      "id": "31",
+      "bbox": [
+        454,
+        582,
+        7,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#2D8C84",
+      "lineColor": "#2D8C84",
+      "lineWidth": 0
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0bi9s36h",
+      "id": "32",
+      "bbox": [
+        476,
+        600,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "风险口径",
+      "textPreview": "风险口径",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "风险口径"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "风险口径",
+          "runs": [
+            {
+              "index": 1,
+              "text": "风险口径",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pwb2hwfy",
+      "id": "33",
+      "bbox": [
+        476,
+        624,
+        286,
+        32
+      ],
+      "geometry": "rect",
+      "text": "边界清楚",
+      "textPreview": "边界清楚",
+      "resolvedFontSize": 28,
+      "resolvedTextStyle": {
+        "fontSize": 28,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "边界清楚"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "边界清楚",
+          "runs": [
+            {
+              "index": 1,
+              "text": "边界清楚",
+              "fontSize": 28,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#2D8C84",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ed8v6psf",
+      "id": "34",
+      "bbox": [
+        476,
+        662,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "不宣称生产级性能已达标",
+      "textPreview": "不宣称生产级性能已达标",
+      "resolvedFontSize": 10,
+      "resolvedTextStyle": {
+        "fontSize": 10,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "不宣称生产级性能已达标"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "不宣称生产级性能已达标",
+          "runs": [
+            {
+              "index": 1,
+              "text": "不宣称生产级性能已达标",
+              "fontSize": 10,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7y1kre1w",
+      "id": "35",
+      "bbox": [
+        750,
+        598,
+        18,
+        18
+      ],
+      "geometry": "rect",
+      "fillColor": "#DDEDEA",
+      "lineColor": "#DDEDEA",
+      "lineWidth": 0
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wjudg7ad",
+      "id": "36",
+      "bbox": [
+        844,
+        582,
+        330,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#FFFDF8",
+      "lineColor": "#D8CDBB",
+      "lineWidth": 1
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4r65wju",
+      "id": "37",
+      "bbox": [
+        844,
+        582,
+        7,
+        112
+      ],
+      "geometry": "rect",
+      "fillColor": "#A55243",
+      "lineColor": "#A55243",
+      "lineWidth": 0
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ih4byhgn",
+      "id": "38",
+      "bbox": [
+        866,
+        600,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "演示策略",
+      "textPreview": "演示策略",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "演示策略"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "演示策略",
+          "runs": [
+            {
+              "index": 1,
+              "text": "演示策略",
+              "fontSize": 12,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/72x4nap4",
+      "id": "39",
+      "bbox": [
+        866,
+        624,
+        286,
+        32
+      ],
+      "geometry": "rect",
+      "text": "先稳后全",
+      "textPreview": "先稳后全",
+      "resolvedFontSize": 28,
+      "resolvedTextStyle": {
+        "fontSize": 28,
+        "typeface": "Microsoft YaHei UI",
+        "bold": true,
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "先稳后全"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "先稳后全",
+          "runs": [
+            {
+              "index": 1,
+              "text": "先稳后全",
+              "fontSize": 28,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#A55243",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 40,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/val87ed8",
+      "id": "40",
+      "bbox": [
+        866,
+        662,
+        286,
+        18
+      ],
+      "geometry": "rect",
+      "text": "优先使用已验证样例与截图",
+      "textPreview": "优先使用已验证样例与截图",
+      "resolvedFontSize": 10,
+      "resolvedTextStyle": {
+        "fontSize": 10,
+        "typeface": "Microsoft YaHei UI",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "优先使用已验证样例与截图"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "优先使用已验证样例与截图",
+          "runs": [
+            {
+              "index": 1,
+              "text": "优先使用已验证样例与截图",
+              "fontSize": 10,
+              "typeface": "Microsoft YaHei UI",
+              "color": "#5A6470"
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    },
+    {
+      "order": 41,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6psfil0r",
+      "id": "41",
+      "bbox": [
+        1140,
+        598,
+        18,
+        18
+      ],
+      "geometry": "rect",
+      "fillColor": "#F3DEDA",
+      "lineColor": "#F3DEDA",
+      "lineWidth": 0
+    },
+    {
+      "order": 42,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dcbulwva",
+      "id": "42",
+      "bbox": [
+        1194,
+        666,
+        42,
+        18
+      ],
+      "geometry": "rect",
+      "text": "02",
+      "textPreview": "02",
+      "resolvedFontSize": 11,
+      "resolvedTextStyle": {
+        "fontSize": 11,
+        "typeface": "Aptos",
+        "bold": true,
+        "alignment": "right"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "02"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "02",
+          "runs": [
+            {
+              "index": 1,
+              "text": "02",
+              "fontSize": 11,
+              "typeface": "Aptos",
+              "color": "#5A6470",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "fillColor": "rgba(0, 0, 0, 0)",
+      "lineColor": "rgba(0, 0, 0, 0)",
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

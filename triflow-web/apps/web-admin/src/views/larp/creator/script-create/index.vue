@@ -181,8 +181,6 @@ async function handleGenerateAiCandidate() {
     }
 
     const response = await createAiAssistTask({
-      scriptId: 'draft-script',
-      scriptVersionId: 'draft-script-create',
       assistType: 'REWRITE_SETTING',
       scene: 'SCRIPT_CREATE',
       contextPayload: {

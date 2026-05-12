@@ -128,6 +128,44 @@ class ModelConfigAndAdapterTest(unittest.TestCase):
         self.assertTrue(assist.suggestions)
         self.assertTrue(npc_reply.reply_text)
 
+    def test_adapter_should_not_retry_schema_request_after_timeout(self) -> None:
+        settings = Settings(
+            service_name="Triflow AI Service",
+            api_prefix="/internal/ai",
+            internal_service_token="dev-internal-token",
+            default_model_provider="qwen",
+            memory_recent_limit=5,
+            openai_base_url="https://example.com/v1",
+            openai_api_key="test-key",
+            qwen_model="qwen-turbo",
+            llama_model="llama-3.1-8b-instruct",
+            openai_timeout_seconds=30.0,
+            openai_temperature=0.2,
+        )
+        adapter = QwenAdapter(settings=settings)
+        call_count = {"value": 0}
+
+        def timeout_chat(*args, **kwargs):
+            call_count["value"] += 1
+            raise TimeoutError("request timed out")
+
+        adapter._chat = timeout_chat
+
+        assist = adapter.generate_creator_assist(
+            CreatorAssistRequest(
+                assistType="REWRITE_SETTING",
+                scene="SCRIPT_CREATE",
+                worldType="架空古风",
+                sourceText="宫廷疑案",
+                instruction="请生成一版主档",
+                constraints=[],
+            ),
+            evidence=[],
+        )
+
+        self.assertEqual(1, call_count["value"])
+        self.assertTrue(assist.suggestions)
+
     def test_npc_adapter_should_use_tool_fallback_when_model_returns_plain_text(self) -> None:
         settings = Settings(
             service_name="Triflow AI Service",
@@ -309,6 +347,53 @@ class ModelConfigAndAdapterTest(unittest.TestCase):
         self.assertIsInstance(captured_response_format["value"], dict)
         self.assertEqual("json_schema", captured_response_format["value"]["type"])
 
+    def test_adapter_should_keep_string_risk_notes_as_single_note(self) -> None:
+        settings = Settings(
+            service_name="Triflow AI Service",
+            api_prefix="/internal/ai",
+            internal_service_token="dev-internal-token",
+            default_model_provider="qwen",
+            memory_recent_limit=5,
+            openai_base_url="https://example.com/v1",
+            openai_api_key="test-key",
+            qwen_model="qwen-turbo",
+            llama_model="llama-3.1-8b-instruct",
+            openai_timeout_seconds=30.0,
+            openai_temperature=0.2,
+        )
+        adapter = QwenAdapter(settings=settings)
+
+        def fake_chat(*args, **kwargs):
+            return """
+        {
+          "title": "宫阙权谋录",
+          "theme": "宫廷权谋",
+          "worldType": "架空古风",
+          "summary": "围绕皇权更迭与世家博弈展开。",
+          "playerCountMin": null,
+          "playerCountMax": null,
+          "expectedDurationMinutes": null,
+          "riskNotes": "权谋题材需注意剧情尺度与伦理边界。"
+        }
+        """
+        adapter._chat = fake_chat
+
+        assist = adapter.generate_creator_assist(
+            CreatorAssistRequest(
+                assistType="REWRITE_SETTING",
+                scene="SCRIPT_CREATE",
+                contextPayload={},
+                worldType="架空古风",
+                sourceText="宫廷疑案",
+                instruction="请生成主档候选",
+                constraints=[],
+            ),
+            evidence=[],
+        )
+
+        self.assertIn("权谋题材需注意剧情尺度与伦理边界。", assist.risk_notes)
+        self.assertNotIn("权", assist.risk_notes)
+
     def test_adapter_should_parse_role_editor_scene_json_schema_into_structured_payload(self) -> None:
         settings = Settings(
             service_name="Triflow AI Service",
@@ -364,6 +449,60 @@ class ModelConfigAndAdapterTest(unittest.TestCase):
         self.assertEqual(["建议补充与核心案件的直接关系。"], assist.risk_notes)
         self.assertIsInstance(captured_response_format["value"], dict)
         self.assertEqual("json_schema", captured_response_format["value"]["type"])
+
+    def test_adapter_should_keep_string_role_goal_and_taboo_fields_as_lines(self) -> None:
+        settings = Settings(
+            service_name="Triflow AI Service",
+            api_prefix="/internal/ai",
+            internal_service_token="dev-internal-token",
+            default_model_provider="qwen",
+            memory_recent_limit=5,
+            openai_base_url="https://example.com/v1",
+            openai_api_key="test-key",
+            qwen_model="qwen-turbo",
+            llama_model="llama-3.1-8b-instruct",
+            openai_timeout_seconds=30.0,
+            openai_temperature=0.2,
+        )
+        adapter = QwenAdapter(settings=settings)
+
+        def fake_chat(*args, **kwargs):
+            return """
+        {
+          "roleName": "沈砚之",
+          "roleType": "PLAYER",
+          "publicSetting": "沈家远房侄孙，文弱书生。",
+          "privateSetting": "真实身份与旧案有关。",
+          "speakingStyle": "克制沉稳",
+          "goals": "1. 暗中调查父亲当年真相。\\n2. 保护母亲与妹妹。",
+          "taboos": "不可提前公开真实身份。",
+          "riskNotes": []
+        }
+        """
+
+        adapter._chat = fake_chat
+
+        assist = adapter.generate_creator_assist(
+            CreatorAssistRequest(
+                scriptId="script_1",
+                scriptVersionId="version_1",
+                assistType="REWRITE_SETTING",
+                scene="ROLE_EDITOR",
+                contextPayload={},
+                worldType="架空古风",
+                sourceText="沈家远房侄孙，文弱书生。",
+                instruction="请生成角色候选",
+                constraints=[],
+            ),
+            evidence=[],
+        )
+
+        self.assertEqual(
+            ["1. 暗中调查父亲当年真相。", "2. 保护母亲与妹妹。"],
+            assist.structured_payload["goals"],
+        )
+        self.assertEqual(["不可提前公开真实身份。"], assist.structured_payload["taboos"])
+        self.assertNotIn("暗", assist.structured_payload["goals"])
 
     def test_adapter_should_parse_clue_editor_scene_json_schema_into_structured_payload(self) -> None:
         settings = Settings(

@@ -1,0 +1,17 @@
+{
+  "assistType": "REWRITE_SETTING",
+  "instruction": "我想把这个剧本改得更偏宫廷权谋。",
+  "scriptId": "",
+  "scriptVersionId": "",
+  "constraints": [],
+  "sourceText": "宫廷疑案",
+  "worldType": "架空古风",
+  "contextPayload": {
+    "currentDraft": {
+      "worldType": "架空古风",
+      "title": "",
+      "theme": "宫廷疑案"
+    }
+  },
+  "scene": "SCRIPT_CREATE"
+}

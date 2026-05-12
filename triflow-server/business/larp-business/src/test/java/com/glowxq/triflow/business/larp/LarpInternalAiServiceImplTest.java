@@ -204,6 +204,26 @@ class LarpInternalAiServiceImplTest {
         assertEquals("PLAYER_ASKED_OTHER_NPCS", result.getSceneAction().getActionLabel());
     }
 
+    @Test
+    void shouldFallbackForCreatorAssistWhenAiServiceUnavailable() throws Exception {
+        LarpInternalAiServiceImpl service = new LarpInternalAiServiceImpl();
+        setField(service, "aiServiceBaseUrl", "http://127.0.0.1:1");
+        setField(service, "internalServiceToken", "test-internal-token");
+        setField(service, "timeoutMillis", 200L);
+
+        CreatorAiAssistRequestDTO dto = new CreatorAiAssistRequestDTO();
+        dto.setAssistType("REWRITE_SETTING");
+        dto.setWorldType("架空古风");
+        dto.setSourceText("宫廷疑案");
+        dto.setInstruction("请生成三幕式国风剧情草稿");
+
+        AiAssistTaskVO result = service.creatorAssist(dto);
+
+        assertNotNull(result);
+        assertFalse(result.getSuggestions().isEmpty());
+        assertEquals("SUCCESS", result.getStatus());
+    }
+
     private void setField(Object target, String fieldName, Object value) throws Exception {
         Field field = LarpInternalAiServiceImpl.class.getDeclaredField(fieldName);
         field.setAccessible(true);

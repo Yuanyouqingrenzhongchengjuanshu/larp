@@ -179,7 +179,9 @@ flowchart LR
   BrowserTTS[TTS API 浏览器验证] --> Evidence
   BrowserThree[Three.js 场景浏览器验证] --> Evidence
   Ending[终局 / 结算证据] --> Evidence
-  Latency[本地延迟与三人动作采样] --> Evidence
+  Latency[本地入口与三人动作采样] --> Evidence
+  AiBudget[AI 回复预算采样] --> Evidence
+  FourPlayer[四人匹配样例] --> Evidence
   RAG[本地 RAG 演示] --> Evidence
 
   Evidence --> Thesis[论文第六章测试结果]

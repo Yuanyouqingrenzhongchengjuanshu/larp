@@ -19,14 +19,14 @@
 | 国风文化与剧本杀用户需求分析 | `docs/larp/requirements_from_proposal.md`、`docs/larp/project_overview.md` | 基本完成 | 合并进论文需求分析章节 | 已完成核心用户与场景需求梳理 |
 | 剧本创作工具、在线匹配系统、虚拟场景引擎三大模块 | `docs/larp/architecture.md`、`triflow-web/apps/web-admin/src/views/larp`、`triflow-server/business/larp-business` | 基本完成 | 继续用验证证据支撑模块边界 | 已实现三类模块的 MVP 骨架 |
 | 系统架构图、流程图、接口定义 | `docs/larp/thesis_diagrams.md`、`docs/larp/api_contract.md` | 基本完成 | 将 Mermaid 图渲染或整理进论文正文 | 已形成系统设计与接口文档 |
-| 分镜脚本生成与 PDF/PNG 导出 | `output/storyboard/lamp-contract-storyboard.json`、`.png`、`.pdf` | 基本完成 | 重跑分镜测试确认输出仍存在 | 已实现规则/原型式分镜脚本与导出材料 |
+| 分镜脚本生成与 PDF/PNG 导出 | `python -m unittest tests.test_storyboard_asset_generator` 已通过；`output/storyboard/lamp-contract-storyboard.json`、`.png`、`.pdf` 均存在 | 基本完成 | 论文中保持“规则/原型式分镜”口径 | 已实现规则/原型式分镜脚本与 PDF/PNG 导出材料，不写完整多模态资产生成系统 |
 | GPT 类国风角色对话模型 | Qwen/Llama/OpenAI 兼容适配、角色设定、NPC 回复测试 | 部分完成 | 保持“模型适配 + Prompt/角色约束”口径 | 已实现模型适配和角色约束式对话，不写真实训练/微调完成 |
 | 自定义角色性格、语言风格 | 创作者角色页、AI NPC 归一化、浏览器截图 | 已验证 | 答辩时展示角色页和 NPC 回复 | 已支持角色公开设定、私密设定、语言风格和禁忌 |
 | 角色与玩家实时 AI 互动 | `output/browser-lamp-contract-player-actions/player-browser-actions-summary.json`、`output/lamp-contract-player-smoke-result.json` | 已验证 | 继续补自由输入样本 | 已验证局内动作可触发 AI NPC 回复与时间线写入 |
-| AI 对话响应延迟 `<= 2 秒` | `output/lamp-contract-action-latency-result.json` 中 p50 `3138.29ms`、p95 `5789.39ms` | 未验证 | 补 AI 响应预算脚本，明确首字/完整回复/全链路口径 | 当前为本机采样，尚未达成或证明 `<= 2 秒`目标 |
-| 兴趣标签与偏好匹配 | 匹配票据字段、等待放宽、成局测试 | 部分完成 | 增强匹配质量评分证据 | 已实现偏好字段和基础匹配流程，智能评分仍可扩展 |
-| `4-8 人组队匹配` | 三人《灯影旧契》已验证；四人《夜巡血簿》证据待补 | 部分完成 | 跑 4 人样例局 smoke；后续补 6/8 人样本 | 已有多人匹配 MVP，完整 4-8 人区间仍待更多样本验证 |
-| 平均匹配时长 `<= 3 分钟` | 当前缺少 4 人及以上样本平均值 | 未验证 | 记录 4 人样例匹配耗时并计算平均值 | 当前尚无足够样本证明平均匹配时长达标 |
+| AI 对话响应延迟 `<= 2 秒` | `output/lamp-contract-action-latency-result.json` 中动作 p50 `3138.29ms`、p95 `5789.39ms`；`output/larp-ai-response-budget-result.json` 中 AI Service `npc/respond` p50 `2811.13ms`、p95 `10200.14ms`，`meetsTwoSecondGoal=false` | 未验证 | 继续拆分首字时间、完整回复和动作提交全链路，并做流式/缓存/轻量模型优化 | 当前本机样本未达成 `<= 2 秒`目标，只能写采样结果和优化方向 |
+| 兴趣标签与偏好匹配 | 2026-04-19 已按反馈回退：匹配分池只按剧本 `scriptId`，不再用兴趣标签/游戏偏好拆分队列 | 未实现 | 若后续恢复智能匹配，需要重新设计质量评分和等待放宽证据 | 当前只保留基础剧本队列匹配，不写“标签偏好匹配已完成” |
+| `4-8 人组队匹配` | 三人《灯影旧契》已验证；四人《夜巡血簿》已通过 `node triflow-web/scripts/run-night-watch-four-player-smoke.mjs`，输出 `output/night-watch-four-player-smoke-result.json` | 部分完成 | 后续补 6/8 人样本或更多重复样本 | 已验证 4 人样例局，完整 4-8 人区间仍待更多样本验证 |
+| 平均匹配时长 `<= 3 分钟` | 四人《夜巡血簿》单次 smoke 匹配耗时 `4605.64ms`，`matchedWithinThreeMinutes=true` | 部分完成 | 补多轮 4/6/8 人样本后再计算稳定平均值 | 当前只有单次 4 人样本可写，不足以证明完整区间平均匹配时长稳定达标 |
 | 多结局剧情分支、主线不少于 3 条分支 | 《灯影旧契》《夜巡血簿》剧情图与分支测试 | 基本完成 | 补运行态分支消费证据 | 已具备多分支剧情图与终局分支样例 |
 | 可运行原型与测试报告 | `docs/larp/test_and_delivery.md`、前后端/AI 测试 | 基本完成 | 更新本轮新增验证结果 | 已形成本地可演示 MVP 与测试交付说明 |
 | 完整国风主题剧本 | `docs/larp/demo_script_three_player_lamp_contract.md`、`docs/larp/demo_script_night_watch_package.md` | 基本完成 | 为 4 人剧本补 smoke 输出 | 已准备三人和四人样例剧本材料 |
@@ -38,14 +38,12 @@
 
 ## 3. 当前优先级
 
-1. 补 `夜巡血簿` 4 人样例局匹配证据，记录 `output/night-watch-four-player-smoke-result.json`。
-2. 补 AI 响应预算脚本，明确 `<= 2 秒`目标的测量口径和当前是否达标。
-3. 重跑分镜导出测试，确认 PDF/PNG 证据仍可用。
-4. 更新 `docs/larp/test_and_delivery.md`、`docs/larp/taskbook_completion_checklist.md` 和 `docs/larp/final_completion_dashboard.md`，只写已验证事实。
+1. 继续拆分 AI 响应预算口径，分别记录首字时间、完整回复时间和动作提交全链路时间。
+2. 若需要支撑完整 `4-8 人`区间，继续补 6/8 人样本或多轮 4 人样本。
+3. 更新论文材料时只写已验证事实，不把单次 4 人样本外推为全区间达标。
 
 ## 4. 冻结表述
 
 推荐使用：
 
 > 本系统已完成沉浸式国风剧本杀平台 MVP 原型，实现剧本结构化创作、AI 可玩性评估、角色语言风格配置、玩家匹配、AI NPC 互动、剧情分支推进、Three.js 基础轻场景和结算反馈等核心功能，并通过自动化测试、浏览器取证和本地演示脚本验证核心链路可运行。对于 `4-8 人完整区间匹配`、`<= 2 秒响应`、生产级 Milvus、Kubernetes、高拟真 3D 空间和真实用户评估，当前仍作为待验证或后续优化内容。
-

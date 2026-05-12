@@ -1,0 +1,108 @@
+{
+  "output": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\output\\defense-materials\\沉浸式国风剧本杀平台-答辩PPT-含讲稿.pptx",
+  "outputBytes": 2018394,
+  "slideCount": 9,
+  "slideSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "previewDir": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews",
+  "previewPaths": [
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-01.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-02.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-03.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-04.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-05.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-06.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-07.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-08.png",
+    "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\previews\\slide-09.png"
+  ],
+  "layoutDir": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts",
+  "layoutResults": [
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-01.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-02.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-03.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-04.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-05.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-06.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-07.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-08.layout.json"
+    },
+    {
+      "layoutPath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\layouts\\slide-09.layout.json"
+    }
+  ],
+  "contactSheet": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\output\\defense-materials\\答辩PPT-预览总览.png",
+  "slides": [
+    {
+      "index": 1,
+      "requestedSlideNumber": 1,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-01.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 2,
+      "requestedSlideNumber": 2,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-02.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 3,
+      "requestedSlideNumber": 3,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-03.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 4,
+      "requestedSlideNumber": 4,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-04.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 5,
+      "requestedSlideNumber": 5,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-05.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 6,
+      "requestedSlideNumber": 6,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-06.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 7,
+      "requestedSlideNumber": 7,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-07.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 8,
+      "requestedSlideNumber": 8,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-08.mjs",
+      "exportName": "default"
+    },
+    {
+      "index": 9,
+      "requestedSlideNumber": 9,
+      "modulePath": "E:\\Users\\86186\\Desktop\\grauduation_code\\triflow-main\\tmp\\ppt-work\\defense-20260507\\slides\\slide-09.mjs",
+      "exportName": "default"
+    }
+  ]
+}

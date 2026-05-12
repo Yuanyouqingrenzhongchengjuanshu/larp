@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "scriptTitle": "夜巡血簿",
+  "scriptId": 13,
+  "playerCount": 4,
+  "uniqueRoleCount": 4,
+  "matchElapsedMs": 4605.64,
+  "matchedWithinThreeMinutes": true,
+  "matchingSummary": {
+    "count": 1,
+    "averageMs": 4605.64,
+    "averageSeconds": 4.61,
+    "withinThreeMinutes": true
+  },
+  "roomId": 7012,
+  "sessionId": 8012,
+  "players": [
+    {
+      "username": "jack",
+      "userId": 3
+    },
+    {
+      "username": "mask",
+      "userId": 4
+    },
+    {
+      "username": "chen",
+      "userId": 5
+    },
+    {
+      "username": "admin",
+      "userId": 2
+    }
+  ],
+  "matchedTickets": [
+    {
+      "id": 9036,
+      "ticketId": 9036,
+      "scriptId": 13,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7012,
+      "candidateRoomId": 7012,
+      "candidateSessionId": 8012,
+      "currentCandidateId": "candidate-13-12-round-1",
+      "enqueueTime": "2026-04-19 20:57:40",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 4,
+      "currentPlayerCount": 4,
+      "confirmedPlayerCount": 4,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-19 20:57:44",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    },
+    {
+      "id": 9037,
+      "ticketId": 9037,
+      "scriptId": 13,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7012,
+      "candidateRoomId": 7012,
+      "candidateSessionId": 8012,
+      "currentCandidateId": "candidate-13-12-round-1",
+      "enqueueTime": "2026-04-19 20:57:40",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 4,
+      "currentPlayerCount": 4,
+      "confirmedPlayerCount": 4,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-19 20:57:44",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    },
+    {
+      "id": 9038,
+      "ticketId": 9038,
+      "scriptId": 13,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7012,
+      "candidateRoomId": 7012,
+      "candidateSessionId": 8012,
+      "currentCandidateId": "candidate-13-12-round-1",
+      "enqueueTime": "2026-04-19 20:57:40",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 4,
+      "currentPlayerCount": 4,
+      "confirmedPlayerCount": 4,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-19 20:57:44",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    },
+    {
+      "id": 9039,
+      "ticketId": 9039,
+      "scriptId": 13,
+      "status": 2,
+      "matchStatus": "MATCHED",
+      "waitStage": 2,
+      "roomId": 7012,
+      "candidateRoomId": 7012,
+      "candidateSessionId": 8012,
+      "currentCandidateId": "candidate-13-12-round-1",
+      "enqueueTime": "2026-04-19 20:57:40",
+      "waitSeconds": 4,
+      "estimatedWaitSeconds": 18,
+      "fallbackSuggestion": null,
+      "requiredPlayerCount": 4,
+      "currentPlayerCount": 4,
+      "confirmedPlayerCount": 4,
+      "currentPlayerConfirmed": true,
+      "lastUpdatedAt": "2026-04-19 20:57:44",
+      "cancelledAt": null,
+      "suggestions": [
+        "人数已凑齐，可直接进入同一个剧本房间",
+        "本轮将使用新的房间号和新的会话时间线"
+      ]
+    }
+  ],
+  "initialState": [
+    {
+      "username": "jack",
+      "assignedRole": "裴砚书",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "裴砚书",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        }
+      ]
+    },
+    {
+      "username": "mask",
+      "assignedRole": "沈观澜",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "沈观澜",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        }
+      ]
+    },
+    {
+      "username": "chen",
+      "assignedRole": "谢清词",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "谢清词",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        }
+      ]
+    },
+    {
+      "username": "admin",
+      "assignedRole": "陆沉舟",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "陆沉舟",
+      "currentStageId": "stage-opening",
+      "currentStageName": "开场导入",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        }
+      ]
+    }
+  ],
+  "actionResponse": {
+    "accepted": true,
+    "responseMode": "TEXT",
+    "replyText": "“若要细查，先别把线头撒得太开。从夜巡木牌往回核对开场导入，比四处追问更稳。”",
+    "stageTransition": {
+      "fromStageId": "stage-opening",
+      "toStageId": "stage-investigation",
+      "toStageName": "调查追问"
+    },
+    "clueUpdates": [
+      {
+        "clueId": "值夜册残页",
+        "title": "值夜册残页",
+        "status": "DISCOVERED"
+      },
+      {
+        "clueId": "重贴封签账册",
+        "title": "重贴封签账册",
+        "status": "DISCOVERED"
+      },
+      {
+        "clueId": "涂改出入登记",
+        "title": "涂改出入登记",
+        "status": "DISCOVERED"
+      }
+    ],
+    "settlementReady": false
+  },
+  "finalState": [
+    {
+      "username": "jack",
+      "assignedRole": "裴砚书",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "裴砚书",
+      "currentStageId": "stage-investigation",
+      "currentStageName": "调查追问",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "值夜册残页",
+          "title": "值夜册残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "重贴封签账册",
+          "title": "重贴封签账册",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "涂改出入登记",
+          "title": "涂改出入登记",
+          "status": "DISCOVERED"
+        }
+      ]
+    },
+    {
+      "username": "mask",
+      "assignedRole": "沈观澜",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "沈观澜",
+      "currentStageId": "stage-investigation",
+      "currentStageName": "调查追问",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "值夜册残页",
+          "title": "值夜册残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "重贴封签账册",
+          "title": "重贴封签账册",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "涂改出入登记",
+          "title": "涂改出入登记",
+          "status": "DISCOVERED"
+        }
+      ]
+    },
+    {
+      "username": "chen",
+      "assignedRole": "谢清词",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "谢清词",
+      "currentStageId": "stage-investigation",
+      "currentStageName": "调查追问",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "值夜册残页",
+          "title": "值夜册残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "重贴封签账册",
+          "title": "重贴封签账册",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "涂改出入登记",
+          "title": "涂改出入登记",
+          "status": "DISCOVERED"
+        }
+      ]
+    },
+    {
+      "username": "admin",
+      "assignedRole": "陆沉舟",
+      "roleNames": [
+        "裴砚书",
+        "沈观澜",
+        "谢清词",
+        "陆沉舟"
+      ],
+      "selfRole": "陆沉舟",
+      "currentStageId": "stage-investigation",
+      "currentStageName": "调查追问",
+      "npcSummaries": [
+        {
+          "npcRoleId": 841863,
+          "roleName": "更夫",
+          "shortIntro": "负责报更和夜巡交接，掌握第一手口供。"
+        },
+        {
+          "npcRoleId": 787510521,
+          "roleName": "掌灯侍女",
+          "shortIntro": "负责灯会前掌灯与内院往来，熟悉人物关系。"
+        },
+        {
+          "npcRoleId": 1101676110,
+          "roleName": "账房老仆",
+          "shortIntro": "长期守着账房门口，了解账册与钥匙去向。"
+        }
+      ],
+      "visibleClues": [
+        {
+          "clueId": "夜巡木牌",
+          "title": "夜巡木牌",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "更房口供冲突",
+          "title": "更房口供冲突",
+          "status": "VISIBLE"
+        },
+        {
+          "clueId": "值夜册残页",
+          "title": "值夜册残页",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "重贴封签账册",
+          "title": "重贴封签账册",
+          "status": "DISCOVERED"
+        },
+        {
+          "clueId": "涂改出入登记",
+          "title": "涂改出入登记",
+          "status": "DISCOVERED"
+        }
+      ]
+    }
+  ],
+  "verifiedAt": "2026-04-19T12:57:53.618Z"
+}

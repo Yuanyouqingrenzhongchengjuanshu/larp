@@ -31,6 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -279,6 +280,36 @@ class LarpCreatorServiceMainFlowTest {
         assertEquals(createResult.getInitialVersionId(), releaseResult.getVersionId());
         assertEquals("PENDING_REVIEW", releaseResult.getReleaseStatus());
         assertTrue(releaseResult.getReviewRequired());
+    }
+
+    @Test
+    void shouldAllowScriptCreateAiAssistBeforeScriptIsPersisted() {
+        LarpInternalAiService aiService = mock(LarpInternalAiService.class);
+        when(aiService.creatorAssist(any())).thenReturn(buildAiAssistTask(
+                "REWRITE_SETTING",
+                List.of("标题建议：长夜宫谋", "摘要建议：围绕礼制、权欲与旧案展开多方试探。")
+        ));
+        LarpCreatorServiceImpl service = createLoggedInService(aiService);
+
+        AiAssistTaskCreateDTO aiDTO = new AiAssistTaskCreateDTO();
+        aiDTO.setAssistType("REWRITE_SETTING");
+        aiDTO.setScene("SCRIPT_CREATE");
+        aiDTO.setWorldType("架空古风");
+        aiDTO.setInstruction("我想把这个剧本改得更偏宫廷权谋。");
+        aiDTO.setContextPayload(Map.of(
+                "currentDraft",
+                Map.of("title", "", "theme", "宫廷疑案", "worldType", "架空古风")
+        ));
+
+        AiAssistTaskVO assistTask = service.createAiAssistTask(aiDTO);
+
+        assertNotNull(assistTask);
+        verify(aiService).creatorAssist(argThat(request ->
+                request.getScriptId() == null
+                        && request.getScriptVersionId() == null
+                        && request.getVersionId() == null
+                        && "SCRIPT_CREATE".equals(request.getScene())
+        ));
     }
 
     @Test

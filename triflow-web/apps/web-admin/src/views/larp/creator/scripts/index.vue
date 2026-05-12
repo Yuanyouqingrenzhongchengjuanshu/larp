@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { CreatorScriptCard } from '#/api/larp/types';
+import type { CreatorScriptCard } from "#/api/larp/types";
 
-import { computed, onMounted, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, onMounted, reactive, ref } from "vue";
+import { useRouter } from "vue-router";
 
-import { getCreatorScriptPage } from '#/api/larp/creator';
-import { useLarpStore } from '#/store/larp';
-import '../creator-theme.css';
-import { getCreatorDraftRoute } from '../creator-workflow';
+import { getCreatorScriptPage } from "#/api/larp/creator";
+import { useLarpStore } from "#/store/larp";
+import "../creator-theme.css";
+import { getCreatorDraftRoute } from "../creator-workflow";
 
 const PAGE_SIZE = 10;
 
@@ -15,27 +15,32 @@ const router = useRouter();
 const larpStore = useLarpStore();
 
 const filters = reactive({
-  keyword: larpStore.creatorScriptFilters.keyword ?? '',
+  keyword: larpStore.creatorScriptFilters.keyword ?? "",
 });
 
 const scripts = ref<CreatorScriptCard[]>([]);
 const allScripts = ref<CreatorScriptCard[]>([]);
 const total = ref(0);
 const loading = ref(false);
-const errorMessage = ref('');
+const errorMessage = ref("");
 const visiblePageCount = ref(1);
 
-const draftCount = computed(() =>
-  allScripts.value.filter((item) => item.status === 'DRAFT').length,
+const draftCount = computed(
+  () => allScripts.value.filter((item) => item.status === "DRAFT").length
 );
 const latestDraft = computed(() => {
   const drafts = allScripts.value
-    .filter((item) => item.status === 'DRAFT' && item.latestVersionId)
-    .sort((left, right) => parseUpdatedAt(right.updatedAt) - parseUpdatedAt(left.updatedAt));
+    .filter((item) => item.status === "DRAFT" && item.latestVersionId)
+    .sort(
+      (left, right) =>
+        parseUpdatedAt(right.updatedAt) - parseUpdatedAt(left.updatedAt)
+    );
 
   return drafts[0];
 });
-const hasMoreScripts = computed(() => scripts.value.length < allScripts.value.length);
+const hasMoreScripts = computed(
+  () => scripts.value.length < allScripts.value.length
+);
 
 function parseUpdatedAt(value: string) {
   const time = new Date(value).getTime();
@@ -46,7 +51,11 @@ function updateVisibleScripts() {
   scripts.value = allScripts.value.slice(0, visiblePageCount.value * PAGE_SIZE);
 }
 
-async function loadAllScripts(keyword?: string, firstPageItems: CreatorScriptCard[] = [], expectedTotal = 0) {
+async function loadAllScripts(
+  keyword?: string,
+  firstPageItems: CreatorScriptCard[] = [],
+  expectedTotal = 0
+) {
   const mergedItems = [...firstPageItems];
   let pageNum = 2;
 
@@ -72,8 +81,8 @@ async function loadAllScripts(keyword?: string, firstPageItems: CreatorScriptCar
 
 async function loadScripts() {
   loading.value = true;
-  errorMessage.value = '';
-  larpStore.setPageStatus('creatorScripts', 'LOADING');
+  errorMessage.value = "";
+  larpStore.setPageStatus("creatorScripts", "LOADING");
   visiblePageCount.value = 1;
 
   try {
@@ -90,10 +99,14 @@ async function loadScripts() {
     total.value = response.total ?? 0;
     await loadAllScripts(keyword, firstPageItems, total.value);
     larpStore.creatorScriptFilters.keyword = keyword;
-    larpStore.setPageStatus('creatorScripts', scripts.value.length ? 'READY' : 'EMPTY');
+    larpStore.setPageStatus(
+      "creatorScripts",
+      scripts.value.length ? "READY" : "EMPTY"
+    );
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : '剧本列表加载失败，请稍后重试。';
-    larpStore.setPageStatus('creatorScripts', 'ERROR');
+    errorMessage.value =
+      error instanceof Error ? error.message : "剧本列表加载失败，请稍后重试。";
+    larpStore.setPageStatus("creatorScripts", "ERROR");
   } finally {
     loading.value = false;
   }
@@ -107,18 +120,20 @@ function handleOpenScript(scriptId: string) {
 function handleContinueDraft(script: CreatorScriptCard) {
   larpStore.updateCurrentContext({
     scriptId: String(script.scriptId),
-    versionId: script.latestVersionId ? String(script.latestVersionId) : '',
+    versionId: script.latestVersionId ? String(script.latestVersionId) : "",
   });
   void router.push(
     getCreatorDraftRoute({
       scriptId: String(script.scriptId),
-      versionId: script.latestVersionId ? String(script.latestVersionId) : undefined,
-    }),
+      versionId: script.latestVersionId
+        ? String(script.latestVersionId)
+        : undefined,
+    })
   );
 }
 
 function handleCreateScript() {
-  void router.push('/creator/scripts/new');
+  void router.push("/creator/scripts/new");
 }
 
 function handleLoadMoreScripts() {
@@ -127,20 +142,31 @@ function handleLoadMoreScripts() {
 }
 
 onMounted(async () => {
-  larpStore.markVisited('creatorScripts');
+  larpStore.markVisited("creatorScripts");
   await loadScripts();
 });
 </script>
 
 <template>
   <div class="larp-creator-shell mx-auto max-w-6xl space-y-6 p-6">
-    <section class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm">
+    <section
+      class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm"
+    >
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-2">
-          <p class="text-sm text-[var(--el-text-color-secondary)]">创作台入口</p>
-          <h1 class="text-2xl font-semibold text-[var(--el-text-color-primary)]">创作台首页</h1>
-          <p class="max-w-3xl text-sm leading-6 text-[var(--el-text-color-secondary)]">
-            这里承接创作者主链路入口：直接进入当前工作台继续草稿，或新建剧本进入 AI 草稿与可视化脚本编排流程。
+          <p class="text-sm text-[var(--el-text-color-secondary)]">
+            创作台入口
+          </p>
+          <h1
+            class="text-2xl font-semibold text-[var(--el-text-color-primary)]"
+          >
+            创作台首页
+          </h1>
+          <p
+            class="max-w-3xl text-sm leading-6 text-[var(--el-text-color-secondary)]"
+          >
+            这里承接创作者主链路入口：直接进入当前工作台继续草稿，或新建剧本进入
+            AI 草稿与可视化脚本编排流程。
           </p>
           <p class="text-sm leading-6 text-[var(--el-text-color-secondary)]">
             当前默认仅展示你创建的剧本；管理员账号可查看全量剧本。
@@ -168,26 +194,37 @@ onMounted(async () => {
     </section>
 
     <section class="grid gap-4 md:grid-cols-3">
-      <article class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm">
+      <article
+        class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm"
+      >
         <p class="text-sm text-[var(--el-text-color-secondary)]">我的剧本</p>
         <p class="mt-3 text-3xl font-semibold">{{ total }}</p>
       </article>
-      <article class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm">
+      <article
+        class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm"
+      >
         <p class="text-sm text-[var(--el-text-color-secondary)]">草稿数</p>
         <p class="mt-3 text-3xl font-semibold">{{ draftCount }}</p>
       </article>
-      <article class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm">
-        <p class="text-sm text-[var(--el-text-color-secondary)]">本轮范围</p>
+      <article
+        class="rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm"
+      >
+        <!-- <p class="text-sm text-[var(--el-text-color-secondary)]">本轮范围</p>
         <p class="mt-3 text-sm leading-6 text-[var(--el-text-color-secondary)]">
           优先完成设定输入、AI 草稿、可视化编辑和保存演示，不扩展多模态与协同编辑。
-        </p>
-        <p v-if="latestDraft" class="mt-3 text-sm leading-6 text-[var(--el-text-color-secondary)]">
+        </p> -->
+        <p
+          v-if="latestDraft"
+          class="mt-3 text-sm leading-6 text-[var(--el-text-color-secondary)]"
+        >
           最近草稿：{{ latestDraft.title }}，可从首页直接继续编辑。
         </p>
       </article>
     </section>
 
-    <section class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm">
+    <section
+      class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm"
+    >
       <div class="flex flex-wrap items-end gap-4">
         <label class="min-w-72 flex-1 space-y-2">
           <span class="text-sm font-medium">搜索剧本</span>
@@ -197,7 +234,7 @@ onMounted(async () => {
             placeholder="输入剧本标题或题材"
             type="text"
             @keyup.enter="loadScripts"
-          >
+          />
         </label>
         <button
           class="larp-creator-btn-secondary rounded-full px-5 py-3 text-sm"
@@ -225,9 +262,17 @@ onMounted(async () => {
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="space-y-2">
             <div class="flex flex-wrap gap-2 text-xs">
-              <span class="rounded-full bg-[var(--el-fill-color-light)] px-3 py-1">{{ script.theme }}</span>
-              <span class="rounded-full bg-[var(--el-fill-color-light)] px-3 py-1">{{ script.worldType }}</span>
-              <span class="rounded-full bg-[var(--el-color-success-light-9)] px-3 py-1 text-[var(--el-color-success)]">
+              <span
+                class="rounded-full bg-[var(--el-fill-color-light)] px-3 py-1"
+                >{{ script.theme }}</span
+              >
+              <span
+                class="rounded-full bg-[var(--el-fill-color-light)] px-3 py-1"
+                >{{ script.worldType }}</span
+              >
+              <span
+                class="rounded-full bg-[var(--el-color-success-light-9)] px-3 py-1 text-[var(--el-color-success)]"
+              >
                 {{ script.status }}
               </span>
             </div>

@@ -1349,7 +1349,7 @@ public class LarpCreatorServiceImpl implements LarpCreatorService {
         if (dto == null) {
             throw new ClientException(ErrorCodeEnum.PARAM_MISSING, "请先补全 AI 辅助请求。");
         }
-        if (scriptId == null && versionId == null) {
+        if (scriptId == null && versionId == null && !isScriptCreateAiAssist(dto)) {
             throw new ClientException(ErrorCodeEnum.PARAM_MISSING, "AI 辅助请求缺少剧本标识。");
         }
         if (firstNonBlank(dto.getWorldType()).isBlank()) {
@@ -1358,6 +1358,10 @@ public class LarpCreatorServiceImpl implements LarpCreatorService {
         if (firstNonBlank(dto.getInstruction(), dto.getPrompt()).isBlank()) {
             throw new ClientException(ErrorCodeEnum.PARAM_MISSING, "请填写 AI 指令后再生成草稿。");
         }
+    }
+
+    private boolean isScriptCreateAiAssist(AiAssistTaskCreateDTO dto) {
+        return "SCRIPT_CREATE".equalsIgnoreCase(firstNonBlank(dto.getScene()));
     }
 
     private boolean hasRuntimeScriptAccess(CreatorScriptRuntime runtime) {

@@ -126,6 +126,37 @@ def load_thread_rows(limit=80):
     finally:
         con.close()
 
+def find_rollout_by_session_id(target_session_id):
+    sessions_dir = os.path.join(home, "sessions")
+    if not target_session_id or not os.path.isdir(sessions_dir):
+        return None
+    suffix = target_session_id.lower() + ".jsonl"
+    for root, _, files in os.walk(sessions_dir):
+        for name in files:
+            lower = name.lower()
+            if lower.endswith(suffix) and lower.startswith("rollout-"):
+                return os.path.join(root, name)
+    return None
+
+def recent_rollout_candidates(limit=10):
+    sessions_dir = os.path.join(home, "sessions")
+    candidates = []
+    if not os.path.isdir(sessions_dir):
+        return candidates
+    for root, _, files in os.walk(sessions_dir):
+        for name in files:
+            if not name.lower().endswith(".jsonl") or not name.lower().startswith("rollout-"):
+                continue
+            path = os.path.join(root, name)
+            try:
+                mtime = os.path.getmtime(path)
+            except OSError:
+                continue
+            session_guess = name[-42:-6] if len(name) >= 42 else name
+            candidates.append((mtime, session_guess, path))
+    candidates.sort(reverse=True)
+    return candidates[:limit]
+
 def event_kind(obj):
     payload = obj.get("payload") or {}
     ev = payload.get("event_msg") or {}
@@ -234,7 +265,28 @@ if session_id:
         finally:
             con.close()
     if not selected:
-        raise SystemExit(f"session id not found in state_5.sqlite: {session_id}")
+        fallback_rollout = find_rollout_by_session_id(session_id)
+        if fallback_rollout:
+            selected = {
+                "id": session_id,
+                "rollout_path": fallback_rollout,
+                "cwd": None,
+                "updated_at": None,
+                "updated_at_ms": None,
+                "tokens_used": None,
+                "title": "(found by rollout filename; not present in state_5.sqlite)",
+                "_from_sqlite": False,
+            }
+        else:
+            candidates = recent_rollout_candidates()
+            lines = [f"session id not found in state_5.sqlite or rollout filenames: {session_id}"]
+            if candidates:
+                lines.append("Recent local rollout candidates:")
+                for _, sid_guess, path in candidates:
+                    lines.append(f"- {sid_guess}: {path}")
+            raise SystemExit("\n".join(lines))
+    else:
+        selected["_from_sqlite"] = True
 else:
     for row in threads:
         candidate = analyze_rollout(row["rollout_path"])
@@ -357,8 +409,9 @@ now_s = int(time.time())
 now_ms = int(time.time() * 1000)
 con = sqlite3.connect(state_db)
 try:
-    con.execute("update threads set updated_at=?, updated_at_ms=? where id=?", (now_s, now_ms, session_id))
-    con.commit()
+    if selected.get("_from_sqlite", True):
+        con.execute("update threads set updated_at=?, updated_at_ms=? where id=?", (now_s, now_ms, session_id))
+        con.commit()
 finally:
     con.close()
 
@@ -366,6 +419,7 @@ print(json.dumps({
     "session_id": session_id,
     "rollout": rollout,
     "cwd": selected.get("cwd"),
+    "state_source": "sqlite" if selected.get("_from_sqlite", True) else "rollout-filename",
     "backup": backup,
     "latest_task": latest_task,
     "needs_compact_before": analysis["needs_compact"],
@@ -376,9 +430,15 @@ print(json.dumps({
 $tempPy = Join-Path ([System.IO.Path]::GetTempPath()) ("codex-session-rescue-{0}-{1}.py" -f $PID, [System.Guid]::NewGuid().ToString("N"))
 Set-Content -LiteralPath $tempPy -Value $py -Encoding UTF8
 try {
-    $resultRaw = $payload | & $python.Source $tempPy
+    $resultRaw = $payload | & $python.Source $tempPy 2>&1
     if ($LASTEXITCODE -ne 0) {
-        throw "rescue python failed with exit code $LASTEXITCODE"
+        $detail = ($resultRaw | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine
+        if ($detail) {
+            [Console]::Error.WriteLine($detail)
+            exit $LASTEXITCODE
+        }
+        [Console]::Error.WriteLine("rescue python failed with exit code $LASTEXITCODE")
+        exit $LASTEXITCODE
     }
 } finally {
     Remove-Item -LiteralPath $tempPy -Force -ErrorAction SilentlyContinue
@@ -396,6 +456,7 @@ if (-not $result.backup -or -not $result.session_id -or -not $result.rollout) {
 Write-Step "Session: $($result.session_id)"
 Write-Step "Backup: $($result.backup)"
 Write-Step "Rollout: $($result.rollout)"
+Write-Step "State source: $($result.state_source)"
 Write-Step "CWD: $($result.cwd)"
 Write-Step "Appended records: $($result.appended_count)"
 

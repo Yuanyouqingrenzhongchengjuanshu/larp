@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "aiBaseUrl": "http://127.0.0.1:8001",
+  "latencyGoalMs": 2000,
+  "goalDefinition": "待确认：首字时间 / 完整回复 / 动作提交全链路。当前脚本只测 AI Service npc/respond 完整回复 HTTP 往返。",
+  "samples": [
+    {
+      "sampleId": "progress_hint",
+      "endpoint": "/internal/ai/npc/respond",
+      "budgetScope": "ai_service_complete_reply",
+      "ok": true,
+      "durationMs": 10200.14,
+      "replyLength": 48,
+      "sceneAction": "GUIDE_PLAYER",
+      "riskFlag": "LOW",
+      "confidenceLevel": "MEDIUM"
+    },
+    {
+      "sampleId": "clue_interrogation",
+      "endpoint": "/internal/ai/npc/respond",
+      "budgetScope": "ai_service_complete_reply",
+      "ok": true,
+      "durationMs": 2746.47,
+      "replyLength": 51,
+      "sceneAction": "REACT_TO_CLUE",
+      "riskFlag": "LOW",
+      "confidenceLevel": "MEDIUM"
+    },
+    {
+      "sampleId": "timeline_question",
+      "endpoint": "/internal/ai/npc/respond",
+      "budgetScope": "ai_service_complete_reply",
+      "ok": true,
+      "durationMs": 2811.13,
+      "replyLength": 41,
+      "sceneAction": "HOLD_SCENE",
+      "riskFlag": "LOW",
+      "confidenceLevel": "MEDIUM"
+    }
+  ],
+  "p50Ms": 2811.13,
+  "p95Ms": 10200.14,
+  "summary": {
+    "count": 3,
+    "minMs": 2746.47,
+    "maxMs": 10200.14,
+    "avgMs": 5252.58,
+    "p50Ms": 2811.13,
+    "p95Ms": 10200.14
+  },
+  "meetsTwoSecondGoal": false,
+  "notes": [
+    "该结果不等同于玩家动作提交全链路耗时。",
+    "若 p95 小于 2000ms，只能说明当前 AI Service 样本接口在本机环境内满足该预算。",
+    "论文仍需同时引用 output/lamp-contract-action-latency-result.json 的端到端动作采样边界。"
+  ],
+  "measuredAt": "2026-04-19T13:02:38.554Z"
+}

@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field
 
 
 class CreatorAssistRequest(BaseModel):
-    scriptId: str
-    scriptVersionId: str
+    scriptId: str | None = None
+    scriptVersionId: str | None = None
     assistType: str
     scene: str | None = None
     contextPayload: dict[str, Any] = Field(default_factory=dict)

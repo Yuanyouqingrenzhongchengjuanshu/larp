@@ -265,6 +265,98 @@ describe('larp creator main flow', () => {
     expect(wrapper.text()).toContain('角色设定页');
   });
 
+  it('adds roles from the bottom action and removes role drafts in place', async () => {
+    const confirmSpy = vi.spyOn(window, 'confirm');
+    const pinia = createPinia();
+    mocks.routeState.params = { versionId: 'version_2001' };
+    mocks.getCreatorVersionWorkspace.mockResolvedValue({
+      versionId: 'version_2001',
+      scriptId: 'script_1001',
+      completionRate: 25,
+      roleCount: 2,
+      plotNodeCount: 0,
+      plotBranchCount: 0,
+      clueCount: 0,
+      releaseStatus: 'DRAFT',
+      lastSavedAt: '2026-03-27T20:20:00',
+      plotNodes: [],
+      plotBranches: [],
+      roleDefinitions: [
+        {
+          roleId: 'role-1',
+          roleName: '沈昭',
+          roleType: 'PLAYER',
+          publicSetting: '表面是礼部侍郎，实则暗查旧案。',
+          privateSetting: '不能暴露家族旧事。',
+          speakingStyle: '克制沉稳',
+          goals: ['查清账册来源'],
+          taboos: ['不可公开站队'],
+        },
+        {
+          roleId: 'role-2',
+          roleName: '更夫',
+          roleType: 'AI_NPC',
+          publicSetting: '负责更房交接与第一轮口供。',
+          privateSetting: '知道夜巡木牌曾被调换。',
+          speakingStyle: '古雅含蓄',
+          goals: ['回答巡牌来源'],
+          taboos: ['不可直接说出幕后主使'],
+        },
+      ],
+      clueDefinitions: [],
+    });
+
+    const wrapper = mountPage(VersionRolesPage, pinia);
+    await flushPromises();
+
+    try {
+      expect(wrapper.html().indexOf('data-testid="add-role"')).toBeGreaterThan(
+        wrapper.html().indexOf('data-testid="role-public-setting-1"'),
+      );
+      expect(wrapper.html().indexOf('data-testid="add-ai-role"')).toBeGreaterThan(
+        wrapper.html().indexOf('data-testid="role-public-setting-1"'),
+      );
+
+      confirmSpy.mockReturnValueOnce(false);
+      await wrapper.get('[data-testid="delete-role-0"]').trigger('click');
+      await flushPromises();
+
+      expect((wrapper.get('[data-testid="role-name-0"]').element as HTMLInputElement).value).toBe('沈昭');
+      expect(wrapper.find('[data-testid="role-name-1"]').exists()).toBe(true);
+
+      confirmSpy.mockReturnValueOnce(true);
+      await wrapper.get('[data-testid="delete-role-0"]').trigger('click');
+      await flushPromises();
+
+      expect((wrapper.get('[data-testid="role-name-0"]').element as HTMLInputElement).value).toBe('更夫');
+      expect(wrapper.find('[data-testid="role-name-1"]').exists()).toBe(false);
+
+      confirmSpy.mockReturnValueOnce(true);
+      await wrapper.get('[data-testid="delete-role-0"]').trigger('click');
+      await flushPromises();
+
+      expect((wrapper.get('[data-testid="role-name-0"]').element as HTMLInputElement).value).toBe('');
+      expect(wrapper.find('[data-testid="role-name-1"]').exists()).toBe(false);
+
+      await wrapper.get('[data-testid="add-role"]').trigger('click');
+      await flushPromises();
+
+      expect(wrapper.find('[data-testid="role-name-1"]').exists()).toBe(true);
+      expect((wrapper.get('[data-testid="role-name-1"]').element as HTMLInputElement).value).toBe('');
+      let roleTypeSelects = wrapper.findAll('select');
+      expect((roleTypeSelects[1].element as HTMLSelectElement).value).toBe('PLAYER');
+
+      await wrapper.get('[data-testid="add-ai-role"]').trigger('click');
+      await flushPromises();
+
+      expect(wrapper.find('[data-testid="role-name-2"]').exists()).toBe(true);
+      roleTypeSelects = wrapper.findAll('select');
+      expect((roleTypeSelects[2].element as HTMLSelectElement).value).toBe('AI_NPC');
+    } finally {
+      confirmSpy.mockRestore();
+    }
+  });
+
   it('shows a dedicated ai npc overview on the roles page', async () => {
     const pinia = createPinia();
     mocks.routeState.params = { versionId: 'version_2001' };
@@ -411,6 +503,74 @@ describe('larp creator main flow', () => {
     expect((wrapper.get('[data-testid="role-goals-0"]').element as HTMLTextAreaElement).value).toContain('借祭典清洗异己');
     expect((wrapper.get('[data-testid="role-taboos-0"]').element as HTMLTextAreaElement).value).toContain('不可提前暴露秘卷');
     expect(wrapper.text()).toContain('AI 候选已写入当前角色草稿');
+  });
+
+  it('collapses ai role goal character arrays before displaying and adopting a candidate', async () => {
+    const pinia = createPinia();
+    mocks.routeState.params = { versionId: 'version_2001' };
+    mocks.getCreatorVersionWorkspace.mockResolvedValue({
+      versionId: 'version_2001',
+      scriptId: 'script_1001',
+      stages: [],
+      plotNodes: [],
+      branches: [],
+      roleDefinitions: [
+        {
+          roleId: '',
+          roleName: '',
+          roleType: 'PLAYER',
+          publicSetting: '',
+          privateSetting: '',
+          speakingStyle: '',
+          goals: [],
+          taboos: [],
+        },
+      ],
+      clueDefinitions: [],
+    });
+    mocks.getCreatorScriptDetail.mockResolvedValue({
+      scriptId: 'script_1001',
+      title: '锦衣夜宴',
+      theme: '宫廷疑案',
+      worldType: '架空古风',
+      status: 'DRAFT',
+      summary: '一场夜宴中，众人被迫在礼法与私欲之间抉择。',
+      currentEditableVersionId: 'version_2001',
+      versions: [],
+    });
+    mocks.createAiAssistTask.mockResolvedValue({
+      taskId: 'task_role_3002',
+      assistType: 'REWRITE_SETTING',
+      structuredPayload: {
+        roleName: '沈砚之',
+        roleType: 'PLAYER',
+        publicSetting: '沈家远房侄孙，文弱书生。',
+        privateSetting: '真实身份与旧案有关。',
+        speakingStyle: '克制沉稳',
+        goals: Array.from('1. 暗中调查父亲当年真相。'),
+        taboos: Array.from('不可提前公开真实身份。'),
+      },
+      suggestions: [],
+      riskNotes: [],
+    });
+
+    const wrapper = mountPage(VersionRolesPage, pinia);
+    await flushPromises();
+    await wrapper.get('[data-testid="role-ai-assist-0"]').trigger('click');
+    await wrapper.get('[data-testid="role-ai-instruction"]').setValue('生成沈家后人的玩家角色。');
+    await wrapper.get('[data-testid="generate-role-ai-candidate"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('1. 暗中调查父亲当年真相。');
+    expect(wrapper.text()).not.toContain('1 . 暗 中 调 查');
+
+    await wrapper.get('[data-testid="adopt-role-ai-candidate-0"]').trigger('click');
+    await flushPromises();
+
+    const goalsValue = (wrapper.get('[data-testid="role-goals-0"]').element as HTMLTextAreaElement).value;
+    const taboosValue = (wrapper.get('[data-testid="role-taboos-0"]').element as HTMLTextAreaElement).value;
+    expect(goalsValue).toBe('1. 暗中调查父亲当年真相。');
+    expect(taboosValue).toBe('不可提前公开真实身份。');
   });
 
   it('saves clue definitions from the clues page', async () => {
@@ -856,12 +1016,12 @@ describe('larp creator main flow', () => {
     await wrapper.get('[data-testid="generate-script-create-ai-candidate"]').trigger('click');
     await flushPromises();
 
-    expect(mocks.createAiAssistTask).toHaveBeenCalledWith(
-      expect.objectContaining({
-        scriptId: 'draft-script',
-        scriptVersionId: 'draft-script-create',
-      }),
-    );
+    const aiRequest = mocks.createAiAssistTask.mock.calls[0]?.[0];
+    expect(aiRequest).toEqual(expect.objectContaining({
+      scene: 'SCRIPT_CREATE',
+    }));
+    expect(aiRequest).not.toHaveProperty('scriptId');
+    expect(aiRequest).not.toHaveProperty('scriptVersionId');
     expect(wrapper.text()).toContain('长夜宫谋');
     expect((wrapper.get('[data-testid="script-title"]').element as HTMLInputElement).value).toBe('');
 

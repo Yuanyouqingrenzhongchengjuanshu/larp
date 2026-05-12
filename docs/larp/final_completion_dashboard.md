@@ -4,9 +4,9 @@
 
 ## 1. 当前结论
 
-当前项目已具备论文和答辩演示所需的 MVP 主链路：创作者建本与 AI 评估、管理员审核、玩家三人匹配、局内 AI NPC 互动、TTS API、Three.js 基础轻场景、终局结算和本地验证证据均已有材料支撑。
+当前项目已具备论文和答辩演示所需的 MVP 主链路：创作者建本与 AI 评估、管理员审核、玩家三人匹配、四人样例局匹配、局内 AI NPC 互动、TTS API、Three.js 基础轻场景、终局结算和本地验证证据均已有材料支撑。
 
-本轮前端体验收尾已补：登录后默认进入项目既有“内容全屏”偏好，普通用户首页不展示治理审核卡，暗夜模式子菜单激活态提高对比度，旧 Dashboard 数据分析页不再默认固定到顶部标签栏。
+本轮前端体验收尾已补：登录后默认进入项目既有“内容全屏”偏好，普通用户首页不展示治理审核卡，暗夜模式子菜单激活态提高对比度，旧 Dashboard 数据分析页不再默认固定到顶部标签栏；创作台角色设定页支持删除角色，添加玩家角色 / AI NPC 的入口已移动到角色列表底部；兴趣标签 / 游戏偏好分池匹配已回退，当前匹配池只按剧本 `scriptId` 聚合。
 
 必须保留的边界：
 
@@ -24,12 +24,14 @@
 | 创作者主链路 | 已验证 | `output/browser-lamp-contract-creator/creator-browser-verification-summary.json`、`release-evaluation.png` | 已实现剧本主档、角色、剧情、线索、发布评估流程 |
 | 管理审核链路 | 已有自动化测试与页面实现 | `LarpAdminServiceMainFlowTest`、`larp-admin-flow.test.ts` | 已实现审核队列、审核决策、风险事件和会话详情支撑 |
 | 玩家三人闭环 | 已验证 | `output/browser-lamp-contract-player-actions/player-browser-actions-summary.json` | 已实现选本、匹配、入局、动作提交、时间线、结算 |
+| 玩家四人样例局 | 已验证单次样本 | `output/night-watch-four-player-smoke-result.json` | 《夜巡血簿》4 人样例局已成局，角色唯一；完整 4-8 人区间仍待更多样本 |
 | AI NPC 互动 | 已验证 | `output/lamp-contract-player-smoke-result.json`、`player-browser-actions-summary.json` | 已实现基于剧本 NPC 的角色化回复和剧情推进 |
 | TTS API | 已验证 API 调用 | `output/browser-lamp-contract-tts/tts-browser-verification-summary.json` | 已实现 Web Speech API 调用；人工听音仍需录屏前确认 |
 | Three.js 基础场景 | 已验证 | `output/browser-lamp-contract-three-scene/three-scene-browser-verification-summary.json`、`session-three-scene.png` | 已实现主题兼容的基础 3D 轻场景承载，展示阶段、NPC、线索点位和局内氛围 |
 | 终局 / 结算 | 已验证 | `output/lamp-contract-ending-evidence-result.json` | 创作者图包含 `node-ending/ENDING`；玩家 runtime 通过 `stage-confrontation + settlement` 收束 |
 | 本地 RAG | 已验证最小闭环 | `output/local-rag-demo-result.json` | 已实现内存向量检索演示和可切换 Milvus adapter；真实 Milvus 联调待确认 |
 | 本地基础延迟 | 已采样 | `output/local-demo-latency-result.json` | 可写本机演示入口响应采样，不能写生产性能达标 |
+| AI 回复预算 | 已采样 | `output/larp-ai-response-budget-result.json` | `npc/respond` p95 超过 2 秒，不能写响应目标达成 |
 | 三人动作耗时 | 已采样 | `output/lamp-contract-action-latency-result.json` | 可写三人同局动作链路采样；p95 超过 2 秒，不能写低延迟目标达成 |
 | 量化模型实验 | 已有跳过记录和局部材料 | `output/local-quantized-model-result.json`、`output/local-quantized-model-*.json` | 只能写本地模型端点不可用或小规模探索，不写量化优化已完成 |
 | 多模态分镜 | 已有规则原型材料 | `output/storyboard/lamp-contract-storyboard.json`、`.png`、`.pdf` | 可写分镜生成原型材料，不写完整多模态生成系统 |
@@ -71,7 +73,7 @@
 
 推荐论文总述：
 
-> 本系统围绕沉浸式国风剧本杀平台的 MVP 目标，实现了创作者剧本结构化创作、AI 可玩性评估、管理员审核治理、玩家三人匹配、局内 AI NPC 互动、剧情推进、TTS 增强、主题兼容的 Three.js 基础轻场景和结算反馈等核心能力。系统采用 Vue 3、Spring Boot、FastAPI、MySQL、Redis 与可切换向量检索适配层构建，并通过自动化测试、浏览器取证和本地演示采样验证主链路可运行。受限于本地环境和毕业设计周期，真实 Milvus 联调、高并发压测、Kubernetes 部署、高拟真 3D 空间和图片生成模型接入仍作为后续扩展方向。
+> 本系统围绕沉浸式国风剧本杀平台的 MVP 目标，实现了创作者剧本结构化创作、AI 可玩性评估、管理员审核治理、玩家三人闭环、四人样例局匹配、局内 AI NPC 互动、剧情推进、TTS 增强、主题兼容的 Three.js 基础轻场景和结算反馈等核心能力。系统采用 Vue 3、Spring Boot、FastAPI、MySQL、Redis 与可切换向量检索适配层构建，并通过自动化测试、浏览器取证和本地演示采样验证主链路可运行。受限于本地环境和毕业设计周期，完整 `4-8 人`区间、`<= 2 秒`响应、真实 Milvus 联调、高并发压测、Kubernetes 部署、高拟真 3D 空间和图片生成模型接入仍作为后续扩展方向。
 
 ## 7. 最新刷新验证
 
@@ -82,8 +84,10 @@
 | `pnpm vitest run apps/web-admin/src/larp/__tests__/larp-player-flow.test.ts --dom` | `12/12` 通过 | 玩家前端主链路和 Three.js 场景挂载测试通过 |
 | `python tmp\verify_lamp_contract_three_scene.py` | 通过，生成 `output/browser-lamp-contract-three-scene/*` | 浏览器确认 Three.js 场景、NPC/线索文本和非空 WebGL canvas |
 | `node triflow-web/scripts/verify-lamp-contract-ending-evidence.mjs` | `status=PASS`，`runtimeStage=stage-confrontation`，`endingType=真相成立` | 终局/结算证据有效 |
-| `node --test triflow-web/scripts/larp-local-demo-utils.test.mjs` | `3/3` 通过 | 终局校验工具和耗时统计工具函数通过 |
+| `node --test triflow-web/scripts/larp-local-demo-utils.test.mjs` | `4/4` 通过 | 终局校验工具和耗时统计工具函数通过 |
 | `pnpm vitest run apps/web-admin/src/larp/__tests__/larp-entry-experience.test.ts --dom` | `7/7` 通过 | 入口体验、内容全屏偏好和取消数据分析固定标签用例通过 |
-| `pnpm vitest run apps/web-admin/src/larp/__tests__ --dom` | `7` 个测试文件、`62/62` 通过 | LARP 前端主测试集通过 |
-| `pnpm --filter @triflow/web-admin run typecheck` | 失败，包含既有系统页面、共享包和 `src/views/larp/creator/plot-editor.ts(383)` 旧变量名错误；未指向本轮登录全屏、首页权限、暗夜菜单或 Analytics 固定标签改动 | 当前被仓库既有类型债务阻断，不能写全量 typecheck 已通过 |
+| `pnpm vitest run apps/web-admin/src/larp/__tests__ --dom` | `7` 个测试文件、`63/63` 通过 | LARP 前端主测试集通过，覆盖玩家匹配偏好字段回退和角色设定页删除 / 底部添加 |
+| `mvn -pl business/larp-business -am -DskipTests=false "-Dsurefire.failIfNoSpecifiedTests=false" "-Dtest=LarpPlayerServiceMainFlowTest,LarpPlayerServicePersistenceTest,LarpInternalAiServiceImplTest" test` | `38/38` 通过 | LARP 玩家主流程、持久化和内部 AI 目标用例通过；runtime store WARN 为容错测试故意触发 |
+| `git diff --check` | 通过，仅有 Windows LF/CRLF 换行提示 | 当前补丁无空白错误 |
+| `pnpm --filter @triflow/web-admin run typecheck` | 失败，剩余错误集中在仓库既有系统页面、CMS 和共享包类型债务 | 当前被仓库既有类型债务阻断，不能写全量 typecheck 已通过 |
 | `pnpm --filter @triflow/web-admin run build` | 失败，卡在 `jiti` / `node:module` 浏览器外部化 | 当前被既有构建链路问题阻断，不能写生产构建已通过 |

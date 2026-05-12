@@ -383,6 +383,14 @@ async function submitDemoActions(players, sessionId, state) {
       username: player.username,
       actionType: action.actionType,
       durationMs: actionSample.durationMs,
+      timingBreakdown: {
+        clientActionSubmitMs: actionSample.durationMs,
+        serverActionHandlingMs: null,
+        aiNpcResponseMs: null,
+        totalActionToVisibleTimelineMs: actionSample.durationMs,
+        instrumentationStatus:
+          '当前脚本只能测量动作提交 HTTP 往返耗时；服务端处理、AI NPC 生成和前端可见时间仍需链路埋点拆分。',
+      },
       accepted: response.accepted,
       responseMode: response.responseMode,
       npcReplyCount: response.npcReplies?.length || 0,
@@ -470,6 +478,18 @@ async function main() {
       userId: player.userId,
     })),
     actionLatency,
+    timingBudgetFields: {
+      clientActionSubmitMs: actionLatency,
+      serverActionHandlingMs: null,
+      aiNpcResponseMs: null,
+      totalActionToVisibleTimelineMs: actionLatency,
+      missingInstrumentation: [
+        'serverActionHandlingMs',
+        'aiNpcResponseMs',
+        'browserRenderAfterActionMs',
+      ],
+      note: '当前结果保留全链路动作提交 HTTP 往返统计；精确拆分首字时间、完整回复和前端可见时间仍待补埋点。',
+    },
     endpointLatency,
     endpointSampleCount: endpointSamples.length,
     endpointSamples,

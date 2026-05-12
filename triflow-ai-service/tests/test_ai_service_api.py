@@ -49,6 +49,32 @@ class AiServiceApiContractTest(unittest.TestCase):
         self.assertIn("confidenceLevel", data)
         self.assertIsInstance(data["suggestions"], list)
 
+    def test_script_create_creator_assist_accepts_unpersisted_draft_without_ids(self) -> None:
+        response = self.client.post(
+            "/internal/ai/creator-assist",
+            headers=self.headers,
+            json={
+                "assistType": "REWRITE_SETTING",
+                "scene": "SCRIPT_CREATE",
+                "worldType": "架空古风",
+                "sourceText": "宫廷疑案",
+                "instruction": "我想把这个剧本改得更偏宫廷权谋。",
+                "constraints": ["当前题材：宫廷疑案"],
+                "contextPayload": {
+                    "currentDraft": {
+                        "title": "",
+                        "theme": "宫廷疑案",
+                        "worldType": "架空古风",
+                    },
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn("requestId", data)
+        self.assertIsInstance(data["suggestions"], list)
+
     def test_plot_creator_assist_returns_operation_mode_and_risk_notes(self) -> None:
         response = self.client.post(
             "/internal/ai/creator-assist",

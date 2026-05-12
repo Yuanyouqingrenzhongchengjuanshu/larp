@@ -7,7 +7,7 @@
 当前项目已经完成并验证了 MVP 主业务闭环：
 
 - 创作者可以创建剧本、维护角色、剧情节点、线索并触发 AI 可玩性评估。
-- 玩家可以选本、三人匹配、开局、局内提交动作、触发 AI NPC 回复、推进剧情并查看结算。
+- 玩家可以选本、三人匹配、四人样例局匹配、开局、局内提交动作、触发 AI NPC 回复、推进剧情并查看结算。
 - 管理端具备审核、风险事件和会话详情等支撑能力。
 - Spring Boot、FastAPI、Vue 3、Three.js、MySQL、Redis、Docker Compose 等主体工程基础已经具备。
 
@@ -33,7 +33,7 @@
 | AI 辅助降低创作门槛、人机共创 | 已有创作者 AI 辅助、发布前 AI 可玩性评估，成功态已浏览器验证 | `triflow-ai-service/app/services/creator_assist_service.py`、`output/browser-lamp-contract-creator/release-evaluation.png` | 基本达标 | 不要写“全自动生成完整剧本”；写“辅助生成、补全、评估和建议” |
 | 剧本内容自动化生成 | 当前更接近“辅助生成候选内容”，不是全链路自动剧本生成 | `docs/larp/mvp_scope.md` 已将全自动生成列为当前不做项 | 部分达标 | 若硬补：增加“一键生成剧本草稿”受控流程，至少生成主档、角色、节点、线索草稿并可人工采纳 |
 | 国风 AI 角色互动 | 玩家局内可触发剧本内 NPC 回复，动态 NPC 已验证 | `output/browser-lamp-contract-player-actions/player-browser-actions-summary.json`、`docs/larp/feedback_tracking.md` | 基本达标 | 继续补录更多自由输入样例，证明不是固定脚本回复 |
-| 智能组队匹配 | 已有匹配票据、候选成局、三人同局验证 | `tmp/verify_lamp_contract_player_browser_actions.py`、`LarpPlayerServiceImpl.java` | 部分达标 | 缺 Beta 等待耐心模型和匹配质量评分；需补一个 `MatchPatienceModel` 或等价策略，并加单测和算法说明 |
+| 智能组队匹配 | 已有匹配票据、候选成局、三人同局验证和四人《夜巡血簿》样例局验证 | `tmp/verify_lamp_contract_player_browser_actions.py`、`output/night-watch-four-player-smoke-result.json`、`LarpPlayerServicePersistenceTest`、`LarpPlayerServiceImpl.java` | 部分达标 | 已补 4 人样例证据；仍缺 Beta 等待耐心模型、匹配质量评分和 6/8 人样本 |
 | 动态剧情推演 | 已能从开场推进到调查、对质并进入结算；线索和记忆会写入；终局证据脚本已区分创作者 `node-ending/ENDING` 与玩家 `stage-confrontation + settlement` | `output/lamp-contract-player-smoke-result.json`、`output/browser-lamp-contract-player-actions/player-browser-actions-summary.json`、`output/lamp-contract-ending-evidence-result.json` | 基本达标 | 严格边界是玩家运行态不会单独进入 `node-ending`；论文中只能写“创作者剧情图存在终局节点，玩家端通过结算接口完成终局” |
 | 虚拟场景构建 | 已在玩家会话页接入 Three.js 基础轻场景，展示当前阶段、NPC 点位、线索点位和阶段氛围；卡片已改为跟随系统 `--larp-*` 主题变量，内层保留 WebGL 场景窗口 | `triflow-web/apps/web-admin/src/views/larp/player/session/components/session-immersive-scene.vue`、`output/browser-lamp-contract-three-scene/three-scene-browser-verification-summary.json`，浏览器验证 `canvasHasNonEmptyPixels=true` | 基本达标 | 论文中写“基础 3D 轻场景承载”，不要写成完整高拟真沉浸空间、可编辑 3D 场景或图片生成模型已接入 |
 | 沉浸式交互 | 局内对话、线索、角色信息、TTS API 已验证 | `output/browser-lamp-contract-tts/tts-browser-verification-summary.json` | 部分达标 | 需人工听音录屏；若按开题“多人实时语音互动”要求，需要补真正语音输入/实时音频链路，否则论文中写“文本为主、TTS 增强” |
@@ -44,11 +44,11 @@
 | 开题报告关键问题 | 当前实现 | 审计判断 | 缺口补救 |
 | --- | --- | --- | --- |
 | 文化语义流失与 AI 幻觉，要求 RAG 挂载国风文化知识图谱 | 已有记忆写入、检索服务、保守回答、一致性校验；已新增 `pymilvus` adapter、配置工厂、默认内存/真实 Milvus 切换、单元测试和本地 RAG 演示脚本；本地演示已输出 `output/local-rag-demo-result.json`，覆盖 `guofeng_knowledge`、`plot_memory`、`redis_hot_memory` | 本地演示达标 | 论文现阶段写“已实现本地可演示的 RAG 证据链路和可切换向量检索适配层”；不要写“生产级 RAG 已完成” |
-| AI 响应实时性，目标 `<= 2 秒` | 已有本机基础入口延迟采样和《灯影旧契》三人动作链路采样；动作提交 p50 `3138.29ms`、p95 `5789.39ms`，尚不能证明 `<= 2 秒` 达标 | 未达标 | 论文可写本地演示采样结果，但不能写响应目标达成；后续若要达标，需要补流式首包时间、NPC 响应优化或更小模型/缓存策略 |
+| AI 响应实时性，目标 `<= 2 秒` | 已有本机基础入口延迟采样、《灯影旧契》三人动作链路采样和 AI Service 预算采样；动作提交 p50 `3138.29ms`、p95 `5789.39ms`，`npc/respond` p50 `2811.13ms`、p95 `10200.14ms`，均不能证明 `<= 2 秒` 达标 | 未达标 | 论文可写本地演示采样结果，但不能写响应目标达成；后续若要达标，需要补流式首包时间、NPC 响应优化或更小模型/缓存策略 |
 | 模型量化和流式传输 | 有模型适配器和前端 stream API 路径定义，但未见真实 SSE/WebSocket 互动流；无量化配置或实测 | 未达标 | 实现最小 SSE：FastAPI `/npc/respond/stream` + Spring 转发 + 前端消费；量化可用 Ollama/Qwen 本地量化模型配置和测试说明支撑 |
-| 匹配精准度与效率平衡，提到 Beta 分布等待耐心值 | 当前是排队、候选、等待阶段放宽和三人成局；未见 Beta 分布公式或耐心预测模型 | 部分达标 | 增加等待耐心评分：输入等待时长、经验等级、角色偏好，输出放宽阈值；加单元测试和一页算法说明 |
+| 匹配精准度与效率平衡，提到 Beta 分布等待耐心值 | 当前按剧本队列进行排队、候选、成局；2026-04-19 已回退兴趣标签/游戏偏好分池，未见 Beta 分布公式或耐心预测模型 | 部分达标 | 若后续恢复智能匹配，需单独增加等待耐心评分：输入等待时长、经验等级、角色偏好，输出放宽阈值；加单元测试和一页算法说明 |
 | 长剧本剧情一致性，要求向量数据库存储剧情状态树和全局剧情状态机 | 当前有剧情节点、分支、线索、运行态快照、记忆写入、内存检索、本地 RAG 演示和可配置 Milvus adapter；真实 Milvus 服务和完整状态树持久化仍未打通 | 本地演示达标 | 补 `stage -> branch -> clue -> memory` 的状态机图、终局节点测试；生产级 Milvus 可作为后续扩展 |
-| 多人实时互动与高并发 | 已验证三人同局，并新增三人动作提交耗时采样；未做 3/6/9 用户并发压测 | 部分达标 | 当前只能写“三人同局本地演示可运行并可采样”；高并发仍需 3/6/9 用户脚本记录成功率和响应时间 |
+| 多人实时互动与高并发 | 已验证三人同局、三人动作提交耗时采样和单次 4 人《夜巡血簿》成局；未做 3/6/9 用户并发压测 | 部分达标 | 当前只能写“三人同局和四人样例局本地演示可运行并可采样”；高并发仍需 3/6/9 用户脚本记录成功率和响应时间 |
 
 ## 4. 技术路线对照
 
@@ -75,7 +75,7 @@
 | A/B Testing 测试 Prompt 策略 | 有单测和烟测，无 A/B 对照实验 | 未达标 | 固定 10 条输入，对比“基础 Prompt / 角色约束 Prompt”，人工或规则评分并形成表格 |
 | 测试不同量化等级对延迟和显存影响 | 无量化等级实验 | 未达标 | 如果无法做显存实验，至少用本地 Ollama 量化模型或配置说明做小规模响应时间对比；否则论文写为局限与展望 |
 | 用户评估法，问卷和访谈 | 无真实用户评估材料 | 未达标 | 准备 5-10 人小样本问卷，指标包括沉浸感、互动自然度、易用性、等待体验；形成统计表 |
-| 第六章性能测试 | 已补本机演示入口延迟采样，`8001/7100/7200` 三类入口共 `9/9` 请求成功；已补三人动作链路耗时采样，`3/3` 动作 accepted，动作 p50 `3138.29ms`、p95 `5789.39ms`；尚未覆盖并发压测 | 部分达标 | 论文可写“本地演示基础响应时间与三人同局动作链路采样”；不能写生产性能达标，若时间允许再补 3/6/9 用户并发 |
+| 第六章性能测试 | 已补本机演示入口延迟采样，`8001/7100/7200` 三类入口共 `9/9` 请求成功；已补三人动作链路耗时采样，`3/3` 动作 accepted，动作 p50 `3138.29ms`、p95 `5789.39ms`；已补 AI Service 预算采样，`npc/respond` p50 `2811.13ms`、p95 `10200.14ms`；已补单次 4 人匹配耗时 `4605.64ms`；尚未覆盖并发压测 | 部分达标 | 论文可写“本地演示基础响应时间、AI 回复预算、三人同局动作链路采样和单次 4 人匹配样本”；不能写生产性能达标，若时间允许再补 3/6/9 用户并发 |
 | 第六章算法评估 | 匹配算法和 NPC 选角可评估，但尚未形成评估表 | 未达标 | 补匹配等待时间/成功率、NPC 目标选择准确率、剧情推进成功率 |
 | 第六章用户体验评估 | 目前没有问卷结果 | 未达标 | 做问卷或至少专家评审表；论文中不要伪造用户调研 |
 
@@ -92,6 +92,8 @@
 - 本机延迟采样脚本已产出 `output/local-demo-latency-result.json`，可作为论文中“本地演示环境可访问性与基础响应时间”的证据材料。
 - 终局 / 结算证据脚本已产出 `output/lamp-contract-ending-evidence-result.json`，可作为论文中“创作者终局节点 + 玩家结算终局”的证据材料。
 - 三人动作链路耗时采样已产出 `output/lamp-contract-action-latency-result.json`，可作为论文第六章“本地三人同局动作链路采样”的证据材料。
+- AI 回复预算采样已产出 `output/larp-ai-response-budget-result.json`，可作为论文第六章“AI Service 单接口响应预算”的证据材料；当前 p95 超过 2 秒，不能写延迟目标达成。
+- 四人《夜巡血簿》匹配 smoke 已产出 `output/night-watch-four-player-smoke-result.json`，可作为论文第六章“单次 4 人样例局匹配”的证据材料；不能外推为完整 `4-8 人`区间稳定达标。
 - Three.js 浏览器验证已产出 `output/browser-lamp-contract-three-scene/three-scene-browser-verification-summary.json` 和截图，可作为论文中“基础虚拟场景承载”的证据材料。
 - 《灯影旧契》样例已经形成三人可玩闭环，并有浏览器截图和 summary 证据。
 - 现有自动化测试和浏览器验证可以支撑“系统具备 MVP 演示能力”。
@@ -117,7 +119,7 @@
 
 如果目标是尽快进入论文阶段，建议至少补齐：
 
-1. 性能测试报告：当前已有本机基础入口和三人动作链路 p50/p95；若时间允许继续补并发样本。
+1. 性能测试报告：当前已有本机基础入口、三人动作链路 p50/p95 和单次 4 人匹配样本；若时间允许继续补并发样本。
 2. 用户体验评估：小样本问卷和结果表。
 3. UML 与状态图：用图表补论文第三、四章。
 4. 终局状态验证：当前已补 `node-ending/ENDING` 创作者图证据和玩家结算证据；论文中保留 runtime 未跳到 `node-ending` 的边界。

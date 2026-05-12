@@ -32,9 +32,11 @@
 | AI 可玩性评估 | `output/browser-lamp-contract-creator/release-evaluation.png` |
 | 玩家动作后时间线 | `output/browser-lamp-contract-player-actions/jack-after-action.png` |
 | 玩家结算页 | `output/browser-lamp-contract-player-actions/jack-settlement.png` |
+| 四人匹配样例 | `output/night-watch-four-player-smoke-result.json` |
+| AI 回复预算 | `output/larp-ai-response-budget-result.json` |
 | TTS API 验证 | `output/browser-lamp-contract-tts/jack-tts-enabled.png` |
 | Three.js 轻场景 | `output/browser-lamp-contract-three-scene/session-three-scene.png` |
-| 分镜原型 | `output/storyboard/lamp-contract-storyboard.png`、`output/storyboard/lamp-contract-storyboard.pdf` |
+| 分镜原型 | `output/storyboard/lamp-contract-storyboard.png`、`output/storyboard/lamp-contract-storyboard.pdf`；当前为规则/原型式分镜，不写完整多模态资产生成系统 |
 
 ## 4. 可复跑验证命令
 
@@ -46,6 +48,9 @@
 | LARP 前端全量回归 | `pnpm vitest run apps/web-admin/src/larp/__tests__ --dom`，工作目录 `triflow-web` |
 | 终局证据 | `node triflow-web/scripts/verify-lamp-contract-ending-evidence.mjs` |
 | 工具函数测试 | `node --test triflow-web/scripts/larp-local-demo-utils.test.mjs` |
+| 四人匹配 smoke | `node triflow-web/scripts/run-night-watch-four-player-smoke.mjs` |
+| AI 回复预算采样 | `node triflow-web/scripts/measure-larp-ai-response-budget.mjs` |
+| 分镜 PDF/PNG 导出测试 | `python -m unittest tests.test_storyboard_asset_generator`，工作目录 `triflow-ai-service` |
 | 创作者浏览器取证 | `python tmp\verify_lamp_contract_creator_browser.py` |
 | 玩家浏览器动作取证 | `python tmp\verify_lamp_contract_player_browser_actions.py` |
 | TTS 浏览器取证 | `python tmp\verify_lamp_contract_tts_browser.py` |

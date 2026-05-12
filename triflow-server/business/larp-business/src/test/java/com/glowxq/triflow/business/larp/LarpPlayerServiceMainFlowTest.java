@@ -678,7 +678,7 @@ class LarpPlayerServiceMainFlowTest {
     }
 
     @Test
-    void shouldMatchFourPlayersByInterestTagsAndGamePreferenceWithinThreeMinutes() {
+    void shouldMatchPlayersByScriptQueueIgnoringInterestTagsAndGamePreference() {
         SwitchableUserPlayerService service = new SwitchableUserPlayerService();
 
         service.useUser(101L, "Jack", "jack", "https://example.com/jack.png");
@@ -700,34 +700,15 @@ class LarpPlayerServiceMainFlowTest {
         service.getMatchTicket(secondTicket.getTicketId());
 
         service.useUser(505L, "Echo", "echo", "https://example.com/echo.png");
-        MatchTicketVO incompatibleTicket = service.createMatchTicket(matchTicket(
-                1001L,
-                "tag-match-incompatible",
-                List.of("汉服爱好者", "情感型"),
-                "情感型"
-        ));
-        service.getMatchTicket(incompatibleTicket.getTicketId());
-
-        service.useUser(303L, "Nova", "nova", "https://example.com/nova.png");
         MatchTicketVO thirdTicket = service.createMatchTicket(matchTicket(
                 1001L,
                 "tag-match-u3",
-                List.of("汉服爱好者", "古典文学迷", "推理型"),
-                "推理型"
+                List.of("汉服爱好者", "情感型"),
+                "情感型"
         ));
         service.getMatchTicket(thirdTicket.getTicketId());
 
-        service.useUser(101L, "Jack", "jack", "https://example.com/jack.png");
-        MatchTicketVO stillWaiting = firstTicket;
-        for (int i = 0; i < 5; i++) {
-            stillWaiting = service.getMatchTicket(firstTicket.getTicketId());
-        }
-        assertEquals("PENDING_MATCH", stillWaiting.getMatchStatus());
-        assertEquals(4, stillWaiting.getRequiredPlayerCount());
-        assertEquals(3, stillWaiting.getCurrentPlayerCount());
-        assertNull(stillWaiting.getCandidateRoomId());
-
-        service.useUser(404L, "Chen", "chen", "https://example.com/chen.png");
+        service.useUser(303L, "Nova", "nova", "https://example.com/nova.png");
         MatchTicketVO fourthTicket = service.createMatchTicket(matchTicket(
                 1001L,
                 "tag-match-u4",
@@ -737,12 +718,17 @@ class LarpPlayerServiceMainFlowTest {
         service.getMatchTicket(fourthTicket.getTicketId());
 
         service.useUser(101L, "Jack", "jack", "https://example.com/jack.png");
+        for (int i = 0; i < 5; i++) {
+            service.getMatchTicket(firstTicket.getTicketId());
+        }
+
+        service.useUser(101L, "Jack", "jack", "https://example.com/jack.png");
         MatchTicketVO firstMatched = service.getMatchTicket(firstTicket.getTicketId());
         service.useUser(202L, "Mask", "mask", "https://example.com/mask.png");
         MatchTicketVO secondMatched = service.getMatchTicket(secondTicket.getTicketId());
-        service.useUser(303L, "Nova", "nova", "https://example.com/nova.png");
+        service.useUser(505L, "Echo", "echo", "https://example.com/echo.png");
         MatchTicketVO thirdMatched = service.getMatchTicket(thirdTicket.getTicketId());
-        service.useUser(404L, "Chen", "chen", "https://example.com/chen.png");
+        service.useUser(303L, "Nova", "nova", "https://example.com/nova.png");
         MatchTicketVO fourthMatched = service.getMatchTicket(fourthTicket.getTicketId());
 
         assertEquals("MATCHED", firstMatched.getMatchStatus());
@@ -753,12 +739,6 @@ class LarpPlayerServiceMainFlowTest {
         assertEquals(firstMatched.getCandidateRoomId(), thirdMatched.getCandidateRoomId());
         assertEquals(firstMatched.getCandidateRoomId(), fourthMatched.getCandidateRoomId());
         assertTrue(firstMatched.getEstimatedWaitSeconds() <= 180);
-
-        service.useUser(505L, "Echo", "echo", "https://example.com/echo.png");
-        MatchTicketVO incompatibleStillWaiting = service.getMatchTicket(incompatibleTicket.getTicketId());
-        assertEquals("PENDING_MATCH", incompatibleStillWaiting.getMatchStatus());
-        assertEquals(1, incompatibleStillWaiting.getCurrentPlayerCount());
-        assertNull(incompatibleStillWaiting.getCandidateRoomId());
     }
 
     @Test

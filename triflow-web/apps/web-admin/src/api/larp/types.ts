@@ -404,8 +404,8 @@ export interface ClueDefinitionSaveDTO {
 }
 
 export interface CreatorAiAssistTaskDTO {
-  scriptId: string;
-  scriptVersionId: string;
+  scriptId?: string;
+  scriptVersionId?: string;
   assistType: string;
   scene?: string;
   contextPayload?: Record<string, unknown>;

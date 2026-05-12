@@ -811,6 +811,12 @@ describe('larp player main flow', () => {
     await wrapper.get('[data-testid="start-match"]').trigger('click');
     await flushPromises();
 
+    expect(mocks.createMatchTicket).toHaveBeenCalledWith(expect.not.objectContaining({
+      gamePreferences: expect.any(Array),
+      interestTags: expect.any(Array),
+      preferredRoleTags: expect.any(Array),
+      teamMode: expect.any(String),
+    }));
     expect(wrapper.text()).toContain('匹配成功');
     expect(wrapper.text()).toContain('7009');
     await vi.advanceTimersByTimeAsync(1000);

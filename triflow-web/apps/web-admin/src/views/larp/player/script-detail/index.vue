@@ -35,13 +35,9 @@ const matchPollIntervalMs = computed(() => detail.value?.playerCountMin === 2 ? 
 
 const matchForm = reactive({
   experienceLevel: 'NEW_PLAYER',
-  interestTags: ['汉服爱好者', '古典文学迷'],
-  gamePreferences: ['推理型'],
   allowRelaxation: true,
   timeBudgetMinutes: 5,
 });
-const interestTagOptions = ['汉服爱好者', '古典文学迷', '国风美术党', '历史考据党'];
-const gamePreferenceOptions = ['推理型', '情感型', '阵营型', '轻恐型'];
 
 const scriptId = computed(() => String(route.params.scriptId ?? ''));
 const canStartMatch = computed(() => detail.value?.entryStatus === 'OPEN');
@@ -100,15 +96,6 @@ function formatTimer(seconds: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-function toggleMatchTag(target: string[], value: string) {
-  const index = target.indexOf(value);
-  if (index >= 0) {
-    target.splice(index, 1);
-    return;
-  }
-  target.push(value);
-}
-
 async function startMatch() {
   if (!detail.value) return;
 
@@ -117,10 +104,6 @@ async function startMatch() {
   const payload: MatchTicketCreateDTO = {
     scriptId: detail.value.scriptId,
     experienceLevel: matchForm.experienceLevel,
-    interestTags: [...matchForm.interestTags],
-    gamePreferences: [...matchForm.gamePreferences],
-    preferredRoleTags: [...matchForm.interestTags, ...matchForm.gamePreferences],
-    teamMode: matchForm.gamePreferences[0] ?? '推理型',
     maxWaitSeconds: matchForm.timeBudgetMinutes * 60,
     allowRelaxation: matchForm.allowRelaxation,
     timeBudgetMinutes: matchForm.timeBudgetMinutes,
@@ -529,7 +512,7 @@ onUnmounted(() => {
           <p class="text-xs uppercase tracking-widest text-[var(--larp-text-secondary)]">Ready to Play</p>
           <h2 class="mt-2 text-xl font-bold text-[var(--larp-text-primary)]">开始匹配</h2>
           <p class="mt-2 text-sm text-[var(--larp-text-secondary)]">
-            选择你的游戏偏好，系统将为你自动匹配对手
+            选择经验等级和等待策略，系统将按剧本队列自动成局
           </p>
         </div>
 
@@ -552,40 +535,6 @@ onUnmounted(() => {
                 @click="matchForm.experienceLevel = level.value"
               >
                 {{ level.label }}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label class="mb-2 block text-xs text-[var(--larp-text-secondary)]">兴趣标签</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                v-for="tag in interestTagOptions"
-                :key="tag"
-                class="min-h-9 rounded-xl border px-2 py-2 text-xs font-medium transition"
-                :class="matchForm.interestTags.includes(tag)
-                  ? 'border-[var(--larp-panel-border-strong)] bg-[var(--larp-gold)] text-[#1f160a]'
-                  : 'border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] text-[var(--larp-text-secondary)] hover:border-[var(--larp-panel-border-strong)]'"
-                @click="toggleMatchTag(matchForm.interestTags, tag)"
-              >
-                {{ tag }}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label class="mb-2 block text-xs text-[var(--larp-text-secondary)]">游戏偏好</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                v-for="preference in gamePreferenceOptions"
-                :key="preference"
-                class="min-h-9 rounded-xl border px-2 py-2 text-xs font-medium transition"
-                :class="matchForm.gamePreferences.includes(preference)
-                  ? 'border-[var(--larp-panel-border-strong)] bg-[var(--larp-gold)] text-[#1f160a]'
-                  : 'border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] text-[var(--larp-text-secondary)] hover:border-[var(--larp-panel-border-strong)]'"
-                @click="toggleMatchTag(matchForm.gamePreferences, preference)"
-              >
-                {{ preference }}
               </button>
             </div>
           </div>
