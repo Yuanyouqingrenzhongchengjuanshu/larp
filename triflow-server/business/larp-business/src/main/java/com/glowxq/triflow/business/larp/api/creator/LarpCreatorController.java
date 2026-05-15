@@ -19,6 +19,7 @@ import com.glowxq.triflow.business.larp.pojo.vo.ScriptCreateResultVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptDetailVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptReleaseResultVO;
 import com.glowxq.triflow.business.larp.pojo.vo.ScriptVersionWorkspaceVO;
+import com.glowxq.triflow.business.larp.service.LarpAiModelConfigService;
 import com.glowxq.triflow.business.larp.service.LarpCreatorService;
 import com.mybatisflex.core.paginate.Page;
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,6 +36,7 @@ import org.springframework.web.bind.annotation.*;
 public class LarpCreatorController extends BaseApi {
 
     private final LarpCreatorService larpCreatorService;
+    private final LarpAiModelConfigService aiModelConfigService;
 
     @Operation(summary = "Query my scripts")
     @GetMapping("/scripts")
@@ -102,6 +104,7 @@ public class LarpCreatorController extends BaseApi {
     @Operation(summary = "Create ai assist task")
     @PostMapping("/ai-assist/tasks")
     public ApiResult<AiAssistTaskVO> createAiAssist(@Valid @RequestBody AiAssistTaskCreateDTO dto) {
+        dto.setModelConfig(aiModelConfigService.resolveRuntimeModelConfig(dto.getModelConfigId()));
         return ApiResult.success(larpCreatorService.createAiAssistTask(dto));
     }
 

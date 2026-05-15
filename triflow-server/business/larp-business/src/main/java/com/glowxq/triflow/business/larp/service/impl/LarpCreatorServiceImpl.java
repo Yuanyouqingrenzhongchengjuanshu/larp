@@ -364,6 +364,7 @@ public class LarpCreatorServiceImpl implements LarpCreatorService {
         requestDTO.setInstruction(firstNonBlank(dto.getInstruction(), dto.getPrompt(), "请输出可直接写入剧情图谱的草稿。"));
         requestDTO.setPrompt(firstNonBlank(dto.getPrompt(), dto.getInstruction()));
         requestDTO.setConstraintProfile(dto.getConstraintProfile());
+        requestDTO.setModelConfig(dto.getModelConfig());
 
         AiAssistTaskVO vo = larpInternalAiService.creatorAssist(requestDTO);
         vo = ensureAiSuggestionsCarrySourceContext(vo, requestDTO);

@@ -4,7 +4,7 @@ import type { SessionSettlementVO } from '#/api/larp/player';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import { getSessionSettlement } from '#/api/larp/player';
+import { clearActivePlayerSession, getSessionSettlement } from '#/api/larp/player';
 import { useLarpStore } from '#/store/larp';
 
 const route = useRoute();
@@ -36,11 +36,20 @@ async function loadSettlement() {
       sessionId: String(result.sessionId),
     });
     larpStore.setPageStatus('playerSettlement', 'FINISHED');
+    await clearFinishedActiveSession();
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '结算结果加载失败';
     larpStore.setPageStatus('playerSettlement', 'ERROR');
   } finally {
     loading.value = false;
+  }
+}
+
+async function clearFinishedActiveSession() {
+  try {
+    await clearActivePlayerSession();
+  } catch {
+    // Settlement remains usable even if the active-session cache is already clear.
   }
 }
 
@@ -239,13 +248,6 @@ watch(() => String(route.params.sessionId ?? ''), (nextSessionId, previousSessio
           @click="backToLobby"
         >
           返回大厅
-        </button>
-        <button
-          class="rounded-2xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-5 py-3 text-sm font-medium text-[var(--larp-text-secondary)]"
-          type="button"
-          @click="router.push(`/player/sessions/${settlement.sessionId}`)"
-        >
-          回看房间
         </button>
       </div>
     </section>

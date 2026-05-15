@@ -127,6 +127,9 @@ export const useLarpStore = defineStore('larp', () => {
   const creatorPlotAssistPreferences = reactive({
     operationMode: 'append',
   });
+  const creatorAiModelPreference = reactive({
+    modelConfigId: '',
+  });
 
   function setPageStatus(pageKey: LarpPageKey, status: LarpPageStatus) {
     pageStatusMap[pageKey] = status;
@@ -214,6 +217,12 @@ export const useLarpStore = defineStore('larp', () => {
     Object.assign(creatorPlotAssistPreferences, payload);
   }
 
+  function setCreatorAiModelPreference(
+    payload: Partial<typeof creatorAiModelPreference>,
+  ) {
+    Object.assign(creatorAiModelPreference, payload);
+  }
+
   function resetCreatorDraftFlow() {
     setCreatorScriptDraft({
       title: '',
@@ -251,6 +260,7 @@ export const useLarpStore = defineStore('larp', () => {
   return {
     adminReviewFilters,
     applyAiDraftToPlot,
+    creatorAiModelPreference,
     creatorPlotAssistPreferences,
     creatorScriptFilters,
     creatorAiDraft,
@@ -267,6 +277,7 @@ export const useLarpStore = defineStore('larp', () => {
     sampleRouteParams,
     setCreatorAiDraft,
     setCreatorIdentifiers,
+    setCreatorAiModelPreference,
     setCreatorPlotAssistPreferences,
     setCreatorPlotDraft,
     setCreatorScriptDraft,

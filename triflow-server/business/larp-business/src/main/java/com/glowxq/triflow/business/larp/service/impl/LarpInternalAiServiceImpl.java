@@ -243,6 +243,9 @@ public class LarpInternalAiServiceImpl implements LarpInternalAiService {
             if (dto.getContextPayload() != null && !dto.getContextPayload().isEmpty()) {
                 payload.put("contextPayload", dto.getContextPayload());
             }
+            if (dto.getModelConfig() != null && !dto.getModelConfig().isEmpty()) {
+                payload.put("modelConfig", dto.getModelConfig());
+            }
             Map<String, Object> result = postForMap("/internal/ai/creator-assist", payload);
             if (result == null) {
                 return null;

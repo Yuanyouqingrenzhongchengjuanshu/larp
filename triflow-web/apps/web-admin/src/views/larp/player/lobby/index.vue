@@ -22,6 +22,7 @@ const refreshing = ref(false);
 const errorMessage = ref('');
 const scripts = ref<PlayerScriptCard[]>([]);
 const total = ref(0);
+const ENDED_SESSION_STATUSES = new Set(['FINISHED', 'SETTLED', 'SETTLING']);
 
 const filters = reactive<PlayerScriptPageQuery>({
   keyword: larpStore.playerLobbyFilters.keyword,
@@ -70,10 +71,20 @@ async function loadScripts() {
 async function loadActiveSession() {
   try {
     const activeSession = await getActivePlayerSession();
+    if (isEndedActiveSession(activeSession)) {
+      applyActiveSessionContext(null);
+      await clearActivePlayerSession();
+      return;
+    }
     applyActiveSessionContext(activeSession);
   } catch {
     applyActiveSessionContext(null);
   }
+}
+
+function isEndedActiveSession(activeSession: null | PlayerActiveSessionVO) {
+  const status = activeSession?.sessionStatus?.trim().toUpperCase() ?? '';
+  return ENDED_SESSION_STATUSES.has(status) || activeSession?.currentStageId === 'stage-ending';
 }
 
 function applyActiveSessionContext(activeSession: null | PlayerActiveSessionVO) {

@@ -13,6 +13,7 @@ class CreatorAssistRequest(BaseModel):
     sourceText: str | None = None
     instruction: str
     constraints: list[str] = Field(default_factory=list)
+    modelConfig: dict[str, Any] = Field(default_factory=dict)
 
 
 class CreatorAssistResponse(BaseModel):

@@ -239,6 +239,10 @@ async function handleReset() {
   resetPreferences();
   await loadLocaleMessages(preferences.app.locale);
 }
+
+function openAiModelSettings() {
+  window.location.assign('/profile?tab=ai-model');
+}
 </script>
 
 <template>
@@ -301,6 +305,22 @@ async function handleReset() {
                 v-model:app-watermark="appWatermark"
                 v-model:app-watermark-content="appWatermarkContent"
               />
+            </Block>
+
+            <Block title="AI 模型偏好">
+              <div class="space-y-3 text-sm">
+                <p class="text-muted-foreground leading-6">
+                  管理个人自定义模型，创作工具会优先使用已保存的默认模型。
+                </p>
+                <VbenButton
+                  class="w-full"
+                  size="sm"
+                  variant="outline"
+                  @click="openAiModelSettings"
+                >
+                  打开个人中心 AI 模型
+                </VbenButton>
+              </div>
             </Block>
 
             <Block :title="$t('preferences.animation.title')">

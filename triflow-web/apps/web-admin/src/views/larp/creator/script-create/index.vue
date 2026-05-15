@@ -1,18 +1,24 @@
 <script setup lang="ts">
+import type { CreatorAiAssistResult } from '#/api/larp/types';
+
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { createAiAssistTask, createCreatorScript } from '#/api/larp/creator';
-import type { CreatorAiAssistResult } from '#/api/larp/types';
 import { useLarpStore } from '#/store/larp';
 
 import CreatorAiInlinePanel from '../components/creator-ai-inline-panel.vue';
+import CreatorAiModelSelect from '../components/creator-ai-model-select.vue';
+import { useCreatorAiModelSelection } from '../creator-ai-model-selection';
 import { extractAiField } from '../creator-ai-parser';
 import { getCreatorCreatedRoute } from '../creator-workflow';
+
 import '../creator-theme.css';
 
 const router = useRouter();
 const larpStore = useLarpStore();
+const { getSelectedAiModelConfigId, selectedAiModelConfigId } =
+  useCreatorAiModelSelection();
 
 const form = reactive({
   title: larpStore.creatorScriptDraft.title,
@@ -73,7 +79,10 @@ function readStructuredString(payload: Record<string, unknown>, key: string) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function readStructuredPositiveInteger(payload: Record<string, unknown>, key: string) {
+function readStructuredPositiveInteger(
+  payload: Record<string, unknown>,
+  key: string,
+) {
   const value = payload[key];
   if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
     return value;
@@ -90,20 +99,34 @@ function parseScriptCreateCandidate(
   const suggestions = response.suggestions ?? [];
   const structuredPayload = response.structuredPayload ?? {};
   return {
-    title: readStructuredString(structuredPayload, 'title')
-      || extractAiField(suggestions, ['标题建议', '剧本标题']),
-    theme: readStructuredString(structuredPayload, 'theme')
-      || extractAiField(suggestions, ['题材建议', '题材']),
-    worldType: readStructuredString(structuredPayload, 'worldType')
-      || extractAiField(suggestions, ['世界观建议', '世界观']),
-    summary: readStructuredString(structuredPayload, 'summary')
-      || extractAiField(suggestions, ['摘要建议', '剧本摘要']),
-    playerCountMin: readStructuredPositiveInteger(structuredPayload, 'playerCountMin')
-      ?? parsePositiveInteger(extractAiField(suggestions, ['最少人数建议', '最少人数'])),
-    playerCountMax: readStructuredPositiveInteger(structuredPayload, 'playerCountMax')
-      ?? parsePositiveInteger(extractAiField(suggestions, ['最多人数建议', '最多人数'])),
-    expectedDurationMinutes: readStructuredPositiveInteger(structuredPayload, 'expectedDurationMinutes')
-      ?? parsePositiveInteger(extractAiField(suggestions, ['时长建议', '时长'])),
+    title:
+      readStructuredString(structuredPayload, 'title') ||
+      extractAiField(suggestions, ['标题建议', '剧本标题']),
+    theme:
+      readStructuredString(structuredPayload, 'theme') ||
+      extractAiField(suggestions, ['题材建议', '题材']),
+    worldType:
+      readStructuredString(structuredPayload, 'worldType') ||
+      extractAiField(suggestions, ['世界观建议', '世界观']),
+    summary:
+      readStructuredString(structuredPayload, 'summary') ||
+      extractAiField(suggestions, ['摘要建议', '剧本摘要']),
+    playerCountMin:
+      readStructuredPositiveInteger(structuredPayload, 'playerCountMin') ??
+      parsePositiveInteger(
+        extractAiField(suggestions, ['最少人数建议', '最少人数']),
+      ),
+    playerCountMax:
+      readStructuredPositiveInteger(structuredPayload, 'playerCountMax') ??
+      parsePositiveInteger(
+        extractAiField(suggestions, ['最多人数建议', '最多人数']),
+      ),
+    expectedDurationMinutes:
+      readStructuredPositiveInteger(
+        structuredPayload,
+        'expectedDurationMinutes',
+      ) ??
+      parsePositiveInteger(extractAiField(suggestions, ['时长建议', '时长'])),
     riskNotes: response.riskNotes ?? [],
   };
 }
@@ -151,10 +174,10 @@ function validateCreateForm() {
     isValid = false;
   }
   if (
-    !Number.isFinite(playerCountMin)
-    || !Number.isFinite(playerCountMax)
-    || playerCountMin < 1
-    || playerCountMax < 1
+    !Number.isFinite(playerCountMin) ||
+    !Number.isFinite(playerCountMax) ||
+    playerCountMin < 1 ||
+    playerCountMax < 1
   ) {
     fieldErrors.playerCount = '请填写有效的玩家人数范围';
     isValid = false;
@@ -162,7 +185,10 @@ function validateCreateForm() {
     fieldErrors.playerCount = '最多人数不能小于最少人数';
     isValid = false;
   }
-  if (!Number.isFinite(expectedDurationMinutes) || expectedDurationMinutes < 30) {
+  if (
+    !Number.isFinite(expectedDurationMinutes) ||
+    expectedDurationMinutes < 30
+  ) {
     fieldErrors.expectedDurationMinutes = '请填写有效的体验时长';
     isValid = false;
   }
@@ -183,6 +209,7 @@ async function handleGenerateAiCandidate() {
     const response = await createAiAssistTask({
       assistType: 'REWRITE_SETTING',
       scene: 'SCRIPT_CREATE',
+      modelConfigId: getSelectedAiModelConfigId(),
       contextPayload: {
         currentDraft: {
           title: form.title.trim(),
@@ -195,11 +222,7 @@ async function handleGenerateAiCandidate() {
         },
       },
       worldType: form.worldType.trim() || '待确认',
-      sourceText: [
-        form.title.trim(),
-        form.theme.trim(),
-        form.summary.trim(),
-      ]
+      sourceText: [form.title.trim(), form.theme.trim(), form.summary.trim()]
         .filter(Boolean)
         .join('\n'),
       instruction: [
@@ -216,7 +239,10 @@ async function handleGenerateAiCandidate() {
 
     aiCandidates.value = [parseScriptCreateCandidate(response)];
   } catch (error) {
-    aiErrorMessage.value = error instanceof Error ? error.message : '主档 AI 候选生成失败，请稍后重试。';
+    aiErrorMessage.value =
+      error instanceof Error
+        ? error.message
+        : '主档 AI 候选生成失败，请稍后重试。';
   } finally {
     aiGenerating.value = false;
   }
@@ -234,7 +260,8 @@ function adoptAiCandidate(index: number) {
   form.summary = candidate.summary || form.summary;
   form.playerCountMin = candidate.playerCountMin ?? form.playerCountMin;
   form.playerCountMax = candidate.playerCountMax ?? form.playerCountMax;
-  form.expectedDurationMinutes = candidate.expectedDurationMinutes ?? form.expectedDurationMinutes;
+  form.expectedDurationMinutes =
+    candidate.expectedDurationMinutes ?? form.expectedDurationMinutes;
   larpStore.setCreatorScriptDraft({
     title: form.title,
     theme: form.theme,
@@ -280,7 +307,8 @@ async function handleCreate() {
 
     await router.push(getCreatorCreatedRoute(scriptId, versionId));
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : '创建失败，请稍后重试。';
+    errorMessage.value =
+      error instanceof Error ? error.message : '创建失败，请稍后重试。';
     larpStore.setPageStatus('creatorScriptCreate', 'ERROR');
   } finally {
     submitting.value = false;
@@ -290,13 +318,22 @@ async function handleCreate() {
 
 <template>
   <div class="larp-creator-shell mx-auto max-w-5xl space-y-6 p-6">
-    <section class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm">
+    <section
+      class="rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm"
+    >
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-2">
-          <p class="text-sm text-[var(--el-text-color-secondary)]">创作主链路第一步</p>
-          <h1 class="text-2xl font-semibold text-[var(--el-text-color-primary)]">剧本设定输入</h1>
+          <p class="text-sm text-[var(--el-text-color-secondary)]">
+            创作主链路第一步
+          </p>
+          <h1
+            class="text-2xl font-semibold text-[var(--el-text-color-primary)]"
+          >
+            剧本设定输入
+          </h1>
           <p class="text-sm leading-6 text-[var(--el-text-color-secondary)]">
-            先录入题材、世界观和基础设定。需要灵感时，直接在本页调用 AI 生成主档候选；创建后进入版本工作台继续角色、剧情和线索编排。
+            先录入题材、世界观和基础设定。需要灵感时，直接在本页调用 AI
+            生成主档候选；创建后进入版本工作台继续角色、剧情和线索编排。
           </p>
         </div>
         <button
@@ -308,6 +345,8 @@ async function handleCreate() {
           AI 辅助主档
         </button>
       </div>
+
+      <CreatorAiModelSelect v-model="selectedAiModelConfigId" class="mt-5" />
 
       <div data-testid="script-create-ai-header-anchor">
         <CreatorAiInlinePanel
@@ -333,9 +372,12 @@ async function handleCreate() {
           >
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-2">
-                <h3 class="text-base font-medium">{{ candidate.title || '候选剧本主档' }}</h3>
+                <h3 class="text-base font-medium">
+                  {{ candidate.title || '候选剧本主档' }}
+                </h3>
                 <p class="text-sm text-[var(--el-text-color-secondary)]">
-                  {{ candidate.theme || '待确认' }} / {{ candidate.worldType || '待确认' }}
+                  {{ candidate.theme || '待确认' }} /
+                  {{ candidate.worldType || '待确认' }}
                 </p>
               </div>
               <button
@@ -351,36 +393,55 @@ async function handleCreate() {
             <dl class="mt-4 grid gap-4 md:grid-cols-2">
               <div class="space-y-2">
                 <dt class="text-sm font-medium">题材建议</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.theme || '待确认' }}</dd>
+                <dd
+                  class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+                >
+                  {{ candidate.theme || '待确认' }}
+                </dd>
               </div>
               <div class="space-y-2">
                 <dt class="text-sm font-medium">世界观建议</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.worldType || '待确认' }}</dd>
+                <dd
+                  class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+                >
+                  {{ candidate.worldType || '待确认' }}
+                </dd>
               </div>
               <div class="space-y-2">
                 <dt class="text-sm font-medium">人数建议</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">
-                  {{ candidate.playerCountMin ?? '待确认' }} - {{ candidate.playerCountMax ?? '待确认' }}
+                <dd
+                  class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+                >
+                  {{ candidate.playerCountMin ?? '待确认' }} -
+                  {{ candidate.playerCountMax ?? '待确认' }}
                 </dd>
               </div>
               <div class="space-y-2">
                 <dt class="text-sm font-medium">时长建议</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">
+                <dd
+                  class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+                >
                   {{ candidate.expectedDurationMinutes ?? '待确认' }}
                 </dd>
               </div>
               <div class="space-y-2 md:col-span-2">
                 <dt class="text-sm font-medium">摘要建议</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.summary || '待确认' }}</dd>
+                <dd
+                  class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+                >
+                  {{ candidate.summary || '待确认' }}
+                </dd>
               </div>
             </dl>
 
             <div
-              v-if="candidate.riskNotes.length"
+              v-if="candidate.riskNotes.length > 0"
               class="mt-4 rounded-2xl bg-[var(--el-color-warning-light-9)] p-4"
             >
               <h4 class="text-sm font-medium">风险提示</h4>
-              <ul class="mt-2 space-y-2 text-sm leading-6 text-[var(--el-text-color-secondary)]">
+              <ul
+                class="mt-2 space-y-2 text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
                 <li
                   v-for="(riskNote, riskIndex) in candidate.riskNotes"
                   :key="`${riskIndex}-${riskNote}`"
@@ -394,7 +455,9 @@ async function handleCreate() {
       </div>
     </section>
 
-    <section class="grid gap-6 rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm lg:grid-cols-2">
+    <section
+      class="grid gap-6 rounded-2xl border border-[var(--el-border-color)] bg-white p-6 shadow-sm lg:grid-cols-2"
+    >
       <label class="space-y-2">
         <span class="text-sm font-medium">剧本标题</span>
         <input
@@ -403,9 +466,12 @@ async function handleCreate() {
           class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="例如：锦衣夜宴"
           type="text"
-        >
+        />
       </label>
-      <p v-if="fieldErrors.title" class="larp-creator-field-error lg:col-span-2">
+      <p
+        v-if="fieldErrors.title"
+        class="larp-creator-field-error lg:col-span-2"
+      >
         {{ fieldErrors.title }}
       </p>
 
@@ -417,9 +483,12 @@ async function handleCreate() {
           class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="例如：宫廷疑案"
           type="text"
-        >
+        />
       </label>
-      <p v-if="fieldErrors.theme" class="larp-creator-field-error lg:col-span-2">
+      <p
+        v-if="fieldErrors.theme"
+        class="larp-creator-field-error lg:col-span-2"
+      >
         {{ fieldErrors.theme }}
       </p>
 
@@ -431,9 +500,12 @@ async function handleCreate() {
           class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="例如：架空古风"
           type="text"
-        >
+        />
       </label>
-      <p v-if="fieldErrors.worldType" class="larp-creator-field-error lg:col-span-2">
+      <p
+        v-if="fieldErrors.worldType"
+        class="larp-creator-field-error lg:col-span-2"
+      >
         {{ fieldErrors.worldType }}
       </p>
 
@@ -446,7 +518,7 @@ async function handleCreate() {
             class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             min="1"
             type="number"
-          >
+          />
         </label>
         <label class="space-y-2">
           <span class="text-sm font-medium">最多人数</span>
@@ -456,7 +528,7 @@ async function handleCreate() {
             class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             min="1"
             type="number"
-          >
+          />
         </label>
         <label class="space-y-2">
           <span class="text-sm font-medium">时长(分钟)</span>
@@ -467,13 +539,19 @@ async function handleCreate() {
             min="30"
             step="10"
             type="number"
-          >
+          />
         </label>
       </div>
-      <p v-if="fieldErrors.playerCount" class="larp-creator-field-error lg:col-span-2">
+      <p
+        v-if="fieldErrors.playerCount"
+        class="larp-creator-field-error lg:col-span-2"
+      >
         {{ fieldErrors.playerCount }}
       </p>
-      <p v-if="fieldErrors.expectedDurationMinutes" class="larp-creator-field-error lg:col-span-2">
+      <p
+        v-if="fieldErrors.expectedDurationMinutes"
+        class="larp-creator-field-error lg:col-span-2"
+      >
         {{ fieldErrors.expectedDurationMinutes }}
       </p>
 
@@ -484,7 +562,7 @@ async function handleCreate() {
           v-model="form.summary"
           class="min-h-40 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="描述核心矛盾、国风氛围、角色冲突和预期体验。"
-        />
+        ></textarea>
       </label>
     </section>
 
@@ -493,7 +571,10 @@ async function handleCreate() {
       <p class="mt-2 text-sm leading-6 text-[var(--el-text-color-secondary)]">
         本页仅负责剧本设定输入与主档创建。多模态素材生成、高级协同编辑本轮不做，如需扩展统一标记为“待确认”。
       </p>
-      <p v-if="successMessage" class="mt-3 text-sm text-[var(--el-color-success)]">
+      <p
+        v-if="successMessage"
+        class="mt-3 text-sm text-[var(--el-color-success)]"
+      >
         {{ successMessage }}
       </p>
       <p v-if="errorMessage" class="mt-3 text-sm text-[var(--el-color-danger)]">

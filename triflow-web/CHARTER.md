@@ -141,6 +141,16 @@
 <MonacoEditor v-model="code" language="json" />
 ```
 
+### 9. Larp 创作 AI 模型选择器
+
+| 组件 | 用途 | Props / Emits |
+| --- | --- | --- |
+| `views/larp/creator/components/creator-ai-model-select.vue` | 在创作 AI 辅助入口选择本次使用的个人自定义模型，并可保存默认模型偏好 | `modelValue`; `update:modelValue` |
+
+```vue
+<CreatorAiModelSelect v-model="selectedAiModelConfigId" />
+```
+
 ---
 
 ## Effects 公共组件
@@ -335,7 +345,7 @@ import { generateMenus, resetStaticRoutes } from '@vben/utils';
 
 | 类别          | 数量   | 位置                             |
 | ------------- | ------ | -------------------------------- |
-| 业务组件      | 11 个  | `apps/web-admin/src/components/` |
+| 业务组件      | 12 个  | `apps/web-admin/src/components/` 与 `apps/web-admin/src/views/larp/creator/components/` |
 | 布局组件      | 30+ 个 | `packages/effects/layouts/`      |
 | 公共 UI       | 20+ 个 | `packages/effects/common-ui/`    |
 | Core Hooks    | 8 个   | `packages/@core/composables/`    |

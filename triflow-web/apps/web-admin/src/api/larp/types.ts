@@ -413,6 +413,7 @@ export interface CreatorAiAssistTaskDTO {
   sourceText?: string;
   instruction: string;
   constraints?: string[];
+  modelConfigId?: string;
 }
 
 export interface CreatorAiAssistResult {
@@ -499,4 +500,32 @@ export interface AdminSessionDetailVO {
     summary: string;
     occurredAt: string;
   }>;
+}
+
+export interface AiModelConfigVO {
+  id: string;
+  displayName: string;
+  provider: string;
+  baseUrl: string;
+  apiKeyMasked: string;
+  modelName: string;
+  temperature?: number;
+  timeoutSeconds?: number;
+  enabled: boolean;
+  isDefault: boolean;
+  createTime?: string;
+  updateTime?: string;
+}
+
+export interface AiModelConfigSaveDTO {
+  id?: string;
+  displayName: string;
+  provider: string;
+  baseUrl: string;
+  apiKey?: string;
+  modelName: string;
+  temperature?: number;
+  timeoutSeconds?: number;
+  enabled?: boolean;
+  isDefault?: boolean;
 }

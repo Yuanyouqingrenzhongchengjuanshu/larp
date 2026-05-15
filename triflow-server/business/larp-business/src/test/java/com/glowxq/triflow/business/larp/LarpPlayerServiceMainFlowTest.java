@@ -845,6 +845,45 @@ class LarpPlayerServiceMainFlowTest {
     }
 
     @Test
+    void shouldFinishSessionAndHideActiveEntryWhenSettlementReady() {
+        SwitchableUserPlayerService service = new SwitchableUserPlayerService(new RecordingInternalAiService(), LarpRuntimeStateStore.noop());
+        RoundResult round = completeTwoPlayerRoundWithSession(service, 1004L, "finished-active-session");
+
+        service.useUser(101L, "Jack", "jack", "https://example.com/jack.png");
+        OpeningContextVO openingContext = service.getOpeningContext(round.roomId());
+
+        SessionActionCreateDTO firstAction = new SessionActionCreateDTO();
+        firstAction.setActorId(openingContext.getAssignedRole().getRoleId());
+        firstAction.setActionType("SPEAK");
+        firstAction.setContent("我查看夜巡木牌上的血迹，并追问更夫昨夜看见了什么。");
+        firstAction.setTargetRoleId(3001L);
+        firstAction.setClientRequestId("finished-active-session-step-1");
+        service.submitAction(round.sessionId(), firstAction);
+
+        SessionActionCreateDTO endingAction = new SessionActionCreateDTO();
+        endingAction.setActorId(openingContext.getAssignedRole().getRoleId());
+        endingAction.setActionType("USE_CLUE");
+        endingAction.setContent("我出示值夜册残页和沾血账角，要求众人到祠堂当面对质。");
+        endingAction.setTargetRoleId(3003L);
+        endingAction.setExpectedStageId("stage-investigation");
+        endingAction.setClientRequestId("finished-active-session-step-2");
+
+        NpcResponseVO response = service.submitAction(round.sessionId(), endingAction);
+
+        assertTrue(Boolean.TRUE.equals(response.getSettlementReady()));
+        SessionContextVO finishedContext = service.getSessionContext(round.sessionId());
+        assertEquals("FINISHED", finishedContext.getSessionStatus());
+        assertNull(service.getActiveSession());
+
+        SessionActionCreateDTO blockedAction = new SessionActionCreateDTO();
+        blockedAction.setActorId(openingContext.getAssignedRole().getRoleId());
+        blockedAction.setActionType("SPEAK");
+        blockedAction.setContent("结算后不应继续推进剧情。");
+
+        assertThrows(BusinessException.class, () -> service.submitAction(round.sessionId(), blockedAction));
+    }
+
+    @Test
     void shouldExposeStructuredSettlementAfterConfrontation() {
         LarpPlayerServiceImpl service = new LarpPlayerServiceImpl();
         MatchTicketCreateDTO dto = new MatchTicketCreateDTO();

@@ -23,4 +23,6 @@ public class CreatorAiAssistRequestDTO implements Serializable {
     private String instruction;
     private String prompt;
     private List<String> constraintProfile;
+    @Schema(description = "运行时 AI 模型配置，由内部服务转发给 AI 服务")
+    private Map<String, Object> modelConfig;
 }

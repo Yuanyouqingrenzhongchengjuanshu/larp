@@ -31,7 +31,10 @@ class CreatorAssistService:
             )
             for item in retrieved
         ]
-        adapter = self.model_registry.resolve()
+        adapter = self.model_registry.resolve(
+            request.modelConfig.get("provider"),
+            request.modelConfig,
+        )
         execution = self.tool_orchestrator.assist(request, evidence_refs, adapter)
         return CreatorAssistResponse(
             requestId=f"ai_req_{uuid4().hex}",

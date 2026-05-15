@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue';
 import { Profile } from '@vben/common-ui';
 import { useUserStore } from '@vben/stores';
 
+import ProfileAiModelSetting from './ai-model-setting.vue';
 import ProfileBase from './base-setting.vue';
 import ProfileNotificationSetting from './notification-setting.vue';
 import ProfilePasswordSetting from './password-setting.vue';
@@ -22,6 +23,10 @@ onMounted(() => {
   // 如果有 code 参数且 state 以 bind_ 开头，说明是绑定回调
   if (code && state?.startsWith('bind_')) {
     tabsValue.value = 'security';
+    return;
+  }
+  if (urlParams.get('tab') === 'ai-model') {
+    tabsValue.value = 'ai-model';
   }
 });
 
@@ -42,6 +47,10 @@ const tabs = ref([
     label: '新消息提醒',
     value: 'notice',
   },
+  {
+    label: 'AI 模型',
+    value: 'ai-model',
+  },
 ]);
 </script>
 <template>
@@ -56,6 +65,7 @@ const tabs = ref([
       <ProfileSecuritySetting v-if="tabsValue === 'security'" />
       <ProfilePasswordSetting v-if="tabsValue === 'password'" />
       <ProfileNotificationSetting v-if="tabsValue === 'notice'" />
+      <ProfileAiModelSetting v-if="tabsValue === 'ai-model'" />
     </template>
   </Profile>
 </template>

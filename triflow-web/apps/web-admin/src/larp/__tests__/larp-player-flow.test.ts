@@ -279,6 +279,25 @@ describe('larp player main flow', () => {
     expect(mocks.push).toHaveBeenCalledWith('/player/sessions/8002');
   });
 
+  it('hides continue-game card when the active session has already finished', async () => {
+    mocks.getActivePlayerSession.mockResolvedValue({
+      sessionId: 8003,
+      roomId: 7003,
+      scriptId: 1001,
+      sessionStatus: 'FINISHED',
+      currentStageId: 'stage-confrontation',
+      currentStageName: '祠堂对质',
+      lastActiveAt: '2026-04-17T14:35:00',
+    });
+
+    const wrapper = mountPage(LobbyPage);
+    await flushPromises();
+
+    expect(wrapper.text()).not.toContain('继续游戏');
+    expect(wrapper.text()).not.toContain('Room #7003');
+    expect(mocks.clearActivePlayerSession).toHaveBeenCalledTimes(1);
+  });
+
   it('renders distinct player display names and role tags from timeline metadata', async () => {
     mocks.routeState.params = { sessionId: '8001' };
     mocks.getSessionContext.mockResolvedValue({
@@ -457,6 +476,112 @@ describe('larp player main flow', () => {
     expect(wrapper.text()).toContain('事实导向');
     expect(wrapper.text()).toContain('调查记录');
     expect(wrapper.text()).toContain('风险等级：中');
+  });
+
+  it('shows an end dialog with the latest history record and waits for settlement confirmation when the script is finished', async () => {
+    vi.useFakeTimers();
+    mocks.routeState.params = { sessionId: '8007' };
+    mocks.getSessionContext
+      .mockResolvedValueOnce({
+        sessionId: '8007',
+        roomId: '7009',
+        scriptId: '14',
+        sessionVersion: 6,
+        sessionStatus: 'PLAYING',
+        currentStageId: 'stage-investigation',
+        currentStageName: '账册追问',
+        selfRole: { roleId: '2001', roleName: '沈砚' },
+        visibleClues: [
+          { clueId: 'clue-old-contract-fragment', title: '旧契残页', status: 'DISCOVERED' },
+          { clueId: 'clue-third-watch-testimony', title: '三更口供', status: 'DISCOVERED' },
+        ],
+        allowedActions: ['SPEAK', 'INSPECT', 'USE_CLUE'],
+        recentEvents: [],
+      })
+      .mockResolvedValueOnce({
+        sessionId: '8007',
+        roomId: '7009',
+        scriptId: '14',
+        sessionVersion: 7,
+        sessionStatus: 'FINISHED',
+        currentStageId: 'stage-confrontation',
+        currentStageName: '祠灯对质',
+        selfRole: { roleId: '2001', roleName: '沈砚' },
+        visibleClues: [
+          { clueId: 'clue-old-contract-fragment', title: '旧契残页', status: 'DISCOVERED' },
+          { clueId: 'clue-third-watch-testimony', title: '三更口供', status: 'DISCOVERED' },
+        ],
+        allowedActions: ['SPEAK', 'INSPECT', 'USE_CLUE'],
+        recentEvents: [
+          {
+            eventId: 'evt-ending',
+            summary: '玩家公开旧契残页并进入祠灯对质。',
+            occurredAt: '2026-04-17T14:40:00',
+          },
+        ],
+      });
+    mocks.getSessionTimeline
+      .mockResolvedValueOnce([
+        {
+          id: '5201',
+          eventType: 'PLAYER_ACTION',
+          speakerType: 'PLAYER',
+          speakerRoleId: '2002',
+          speakerDisplayName: 'Mask',
+          speakerRoleName: '陆青瓷',
+          eventSummary: '我还不能承认婚契残页在我手里。',
+          createTime: '2026-04-17T14:35:00',
+        },
+      ])
+      .mockResolvedValueOnce([
+        {
+          id: '5202',
+          eventType: 'PLAYER_ACTION',
+          speakerType: 'PLAYER',
+          speakerRoleId: '2001',
+          speakerDisplayName: 'Jack',
+          speakerRoleName: '沈砚',
+          eventSummary: '我公开旧契残页和三更口供，要求祠灯对质并指认陆青瓷藏契。',
+          createTime: '2026-04-17T14:40:00',
+        },
+      ]);
+    mocks.submitSessionAction.mockResolvedValue({
+      actionId: '6007',
+      accepted: true,
+      sessionVersion: 7,
+      responseMode: 'TEXT',
+      replyText: '旧契残页、三更口供与账册撕痕互相印证，藏契灭证链条成立。',
+      settlementReady: true,
+      npcReplies: [],
+      clueUpdates: [],
+      memoryWrites: [],
+      stageTransition: {
+        fromStageId: 'stage-investigation',
+        toStageId: 'stage-confrontation',
+        toStageName: '祠灯对质',
+      },
+    });
+
+    const wrapper = mountPage(SessionPage);
+    await flushPromises();
+
+    await wrapper.get('[data-testid="session-action-content"]').setValue('我公开旧契残页和三更口供，要求祠灯对质并指认陆青瓷藏契。');
+    await wrapper.get('[data-testid="submit-session-action"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.get('[data-testid="session-ended-dialog"]').text()).toContain('剧本已结束');
+    expect(wrapper.get('[data-testid="session-ended-dialog"]').text()).toContain('Jack：我公开旧契残页和三更口供');
+    expect(wrapper.get('[data-testid="session-ended-inline"]').text()).toContain('互动输入已关闭');
+    expect(wrapper.get('[data-testid="session-ended-inline"]').text()).toContain('点击“进入结算”');
+
+    await vi.advanceTimersByTimeAsync(3000);
+    await flushPromises();
+
+    expect(mocks.push).not.toHaveBeenCalled();
+
+    await wrapper.get('[data-testid="session-ended-settlement"]').trigger('click');
+
+    expect(mocks.push).toHaveBeenCalledWith('/player/sessions/8007/settlement');
   });
 
   it('refreshes the session automatically when the backend reports a stale stage on submit', async () => {
@@ -703,7 +828,7 @@ describe('larp player main flow', () => {
     expect(wrapper.text()).toContain('最新窗口里的当前消息。');
   });
 
-  it('renders settlement detail and keeps the return actions available', async () => {
+  it('renders settlement detail and clears the active room entry', async () => {
     mocks.routeState.params = { sessionId: '8001' };
     mocks.getSessionSettlement.mockResolvedValue({
       sessionId: '8001',
@@ -759,6 +884,8 @@ describe('larp player main flow', () => {
     expect(wrapper.text()).toContain('谢清词');
     expect(wrapper.text()).toContain('单局反馈');
     expect(wrapper.text()).toContain('沉浸感');
+    expect(wrapper.text()).not.toContain('回看房间');
+    expect(mocks.clearActivePlayerSession).toHaveBeenCalledTimes(1);
 
     await wrapper.get('[data-testid="feedback-score-immersion-5"]').trigger('click');
     await wrapper.get('[data-testid="feedback-score-clue_clarity-4"]').trigger('click');

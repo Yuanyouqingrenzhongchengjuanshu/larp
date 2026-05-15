@@ -102,6 +102,64 @@ class LarpInternalAiServiceImplTest {
     }
 
     @Test
+    void shouldForwardSelectedModelConfigToAiService() throws Exception {
+        AtomicReference<String> capturedBody = new AtomicReference<>("");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/internal/ai/creator-assist", exchange -> {
+            capturedBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            byte[] body = """
+                    {
+                      "suggestions": ["节点建议：使用用户自定义模型生成。"],
+                      "riskNotes": [],
+                      "operationMode": "append",
+                      "riskFlag": "LOW",
+                      "confidenceLevel": "HIGH"
+                    }
+                    """.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, body.length);
+            try (OutputStream outputStream = exchange.getResponseBody()) {
+                outputStream.write(body);
+            }
+        });
+        server.start();
+
+        try {
+            LarpInternalAiServiceImpl service = new LarpInternalAiServiceImpl();
+            setField(service, "aiServiceBaseUrl", "http://127.0.0.1:" + server.getAddress().getPort());
+            setField(service, "internalServiceToken", "test-internal-token");
+            setField(service, "timeoutMillis", 5000L);
+
+            CreatorAiAssistRequestDTO dto = new CreatorAiAssistRequestDTO();
+            dto.setAssistType("REWRITE_SETTING");
+            dto.setScene("PLOT_EDITOR");
+            dto.setWorldType("架空古风");
+            dto.setInstruction("请使用用户选择的模型生成剧情候选");
+            dto.setModelConfig(Map.of(
+                    "provider", "custom-openai",
+                    "baseUrl", "https://example.test/v1",
+                    "apiKey", "user-secret-key",
+                    "modelName", "moonshot-v1-8k",
+                    "temperature", 0.4D,
+                    "timeoutSeconds", 45
+            ));
+
+            AiAssistTaskVO result = service.creatorAssist(dto);
+
+            assertNotNull(result);
+            JsonNode payload = OBJECT_MAPPER.readTree(capturedBody.get());
+            assertEquals("custom-openai", payload.get("modelConfig").get("provider").asText());
+            assertEquals("https://example.test/v1", payload.get("modelConfig").get("baseUrl").asText());
+            assertEquals("user-secret-key", payload.get("modelConfig").get("apiKey").asText());
+            assertEquals("moonshot-v1-8k", payload.get("modelConfig").get("modelName").asText());
+            assertEquals(0.4D, payload.get("modelConfig").get("temperature").asDouble(), 0.001D);
+            assertEquals(45, payload.get("modelConfig").get("timeoutSeconds").asInt());
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     void shouldExposeRiskLevelSeparatelyWhenNpcRespondReturnsRiskFlag() throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/internal/ai/npc/respond", exchange -> {

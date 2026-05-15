@@ -1,4 +1,6 @@
 import type {
+  AiModelConfigSaveDTO,
+  AiModelConfigVO,
   ClueDefinitionSaveDTO,
   CreatorAiAssistResult,
   CreatorAiAssistTaskDTO,
@@ -15,17 +17,21 @@ import type {
   ScriptReleaseDTO,
   ScriptReleaseResult,
 } from './types';
+
+import { requestClient } from '#/api/request';
+
 import {
   normalizeCreatorScriptDetail,
   normalizeCreatorScriptPage,
   normalizeCreatorVersionWorkspace,
 } from './creator-adapter';
 
-import { requestClient } from '#/api/request';
-
 const CREATOR_BASE_URL = '/larp/creator';
+const AI_MODEL_CONFIG_URL = `${CREATOR_BASE_URL}/ai-model-configs`;
 
 export type {
+  AiModelConfigSaveDTO,
+  AiModelConfigVO,
   ClueDefinitionSaveDTO,
   CreatorAiAssistResult,
   CreatorAiAssistTaskDTO,
@@ -70,10 +76,9 @@ export async function createCreatorVersion(
   scriptId: string,
   data?: CreatorVersionCreateDTO,
 ) {
-  const response = await requestClient.post<{ versionId: string } | number | string>(
-    `${CREATOR_BASE_URL}/scripts/${scriptId}/versions`,
-    data ?? {},
-  );
+  const response = await requestClient.post<
+    number | string | { versionId: string }
+  >(`${CREATOR_BASE_URL}/scripts/${scriptId}/versions`, data ?? {});
   if (typeof response === 'string' || typeof response === 'number') {
     return { versionId: String(response) };
   }
@@ -121,6 +126,26 @@ export async function createAiAssistTask(data: CreatorAiAssistTaskDTO) {
     data,
     { timeout: 60_000 },
   );
+}
+
+export async function getAiModelConfigs() {
+  return requestClient.get<AiModelConfigVO[]>(AI_MODEL_CONFIG_URL);
+}
+
+export async function saveAiModelConfig(data: AiModelConfigSaveDTO) {
+  return requestClient.post<AiModelConfigVO>(AI_MODEL_CONFIG_URL, data);
+}
+
+export async function deleteAiModelConfig(id: string) {
+  return requestClient.delete<null>(`${AI_MODEL_CONFIG_URL}/${id}`);
+}
+
+export async function setDefaultAiModelConfig(id: string) {
+  return requestClient.post<null>(`${AI_MODEL_CONFIG_URL}/${id}/set-default`);
+}
+
+export async function useSystemDefaultAiModel() {
+  return requestClient.post<null>(`${AI_MODEL_CONFIG_URL}/use-system-default`);
 }
 
 export async function submitScriptRelease(

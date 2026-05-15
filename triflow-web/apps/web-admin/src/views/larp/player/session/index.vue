@@ -41,6 +41,9 @@ const openingGuide = ref<RoomOpeningVO | null>(null);
 const openingGuideRoomId = ref('');
 const guideExpanded = ref(false);
 const guideLoading = ref(false);
+const endDialogVisible = ref(false);
+const settlementRedirecting = ref(false);
+const ENDED_SESSION_STATUSES = new Set(['FINISHED', 'SETTLED', 'SETTLING']);
 
 // TTS state
 const ttsSupported = computed(() => typeof window !== 'undefined' && typeof window.speechSynthesis !== 'undefined');
@@ -202,6 +205,19 @@ const nextActionCue = computed(() => {
   return hint;
 });
 
+const sessionEnded = computed(() => {
+  const sessionStatus = context.value?.sessionStatus?.trim().toUpperCase() ?? '';
+  return ENDED_SESSION_STATUSES.has(sessionStatus) || context.value?.currentStageId === 'stage-ending';
+});
+
+const sessionStatusLabel = computed(() => sessionEnded.value || endDialogVisible.value ? '已结束' : '进行中');
+
+const sessionStatusBadgeClass = computed(() =>
+  sessionEnded.value || endDialogVisible.value
+    ? 'bg-[var(--larp-danger-bg)] text-[var(--larp-danger-text)]'
+    : 'bg-[var(--larp-success-bg)] text-[var(--larp-success-text)]',
+);
+
 // Map timeline items to chat messages
 const chatMessages = computed(() => {
   const msgs: Array<{
@@ -275,6 +291,13 @@ const chatMessages = computed(() => {
   }
 
   return msgs;
+});
+
+const latestHistoryRecord = computed(() => {
+  if (chatMessages.value.length === 0) {
+    return null;
+  }
+  return chatMessages.value[chatMessages.value.length - 1] ?? null;
 });
 
 function formatTime(iso: string): string {
@@ -453,6 +476,9 @@ async function loadSession(options: LoadSessionOptions = {}) {
     });
     larpStore.setPageStatus('playerSession', nextContext.sessionStatus as never);
     await ensureOpeningGuideLoaded(String(nextContext.roomId));
+    if (isFinishedSessionStatus(nextContext.sessionStatus) || nextContext.currentStageId === 'stage-ending') {
+      showEndDialog();
+    }
 
     const newTimelineItems = resolveNewTimelineItems(previousTimeline, mergedTimeline);
     const incomingMessages = newTimelineItems
@@ -520,7 +546,7 @@ function scrollToBottom() {
 }
 
 async function refreshSessionSilently() {
-  if (sessionRefreshing.value || submitting.value || document.hidden) {
+  if (sessionRefreshing.value || submitting.value || endDialogVisible.value || sessionEnded.value || document.hidden) {
     return;
   }
   sessionRefreshing.value = true;
@@ -546,7 +572,7 @@ function stopSessionRefreshLoop() {
 }
 
 function handleVisibilityChange() {
-  if (!document.hidden) {
+  if (!document.hidden && !endDialogVisible.value && !sessionEnded.value) {
     void refreshSessionSilently();
   }
 }
@@ -568,6 +594,9 @@ async function handleSubmitAction() {
     actionForm.content = '';
     await loadSession({ forceScrollToBottom: true, showLoading: false });
     lastResult.value = result;
+    if (result.settlementReady) {
+      showEndDialog();
+    }
 
     // TTS on reply
     if (ttsEnabled.value && lastResult.value) {
@@ -592,6 +621,7 @@ async function handleSubmitAction() {
 }
 
 function goToSettlement() {
+  settlementRedirecting.value = true;
   router.push(`/player/sessions/${sessionId.value}/settlement`);
 }
 
@@ -625,6 +655,8 @@ watch(sessionId, (nextSessionId, previousSessionId) => {
   shouldStickToBottom.value = true;
   openingGuide.value = null;
   openingGuideRoomId.value = '';
+  endDialogVisible.value = false;
+  settlementRedirecting.value = false;
   stopSpeaking();
   void loadSession({ forceScrollToBottom: true });
 }, { immediate: true });
@@ -644,6 +676,20 @@ onUnmounted(() => {
   }
   stopSpeaking();
 });
+
+function isFinishedSessionStatus(status?: string) {
+  return ENDED_SESSION_STATUSES.has(status?.trim().toUpperCase() ?? '');
+}
+
+function showEndDialog() {
+  if (endDialogVisible.value) {
+    return;
+  }
+  stopSessionRefreshLoop();
+  endDialogVisible.value = true;
+  larpStore.setPageStatus('playerSession', 'FINISHED');
+}
+
 </script>
 
 <template>
@@ -664,7 +710,9 @@ onUnmounted(() => {
         </button>
         <div>
           <h1 class="text-lg font-semibold text-[var(--larp-text-primary)]">{{ context?.selfRole?.roleName ?? '加载中...' }}</h1>
-          <p class="text-xs text-[var(--larp-text-secondary)]">剧本进行中 · {{ context?.currentStageName ?? '' }}</p>
+          <p class="text-xs text-[var(--larp-text-secondary)]">
+            {{ sessionStatusLabel === '已结束' ? '剧本已结束' : '剧本进行中' }} · {{ context?.currentStageName ?? '' }}
+          </p>
         </div>
       </div>
         <div class="flex items-center gap-3">
@@ -714,7 +762,12 @@ onUnmounted(() => {
         <div class="flex items-center gap-2 rounded-xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-4 py-2">
           <span class="text-xs text-[var(--larp-text-secondary)]">会话</span>
           <span class="text-sm font-medium text-[var(--larp-text-primary)]">{{ context?.sessionId ?? '--' }}</span>
-          <span class="rounded bg-[var(--larp-success-bg)] px-2 py-0.5 text-xs text-[var(--larp-success-text)]">进行中</span>
+          <span
+            class="rounded px-2 py-0.5 text-xs"
+            :class="sessionStatusBadgeClass"
+          >
+            {{ sessionStatusLabel }}
+          </span>
         </div>
       </div>
       </div>
@@ -900,6 +953,14 @@ onUnmounted(() => {
             {{ errorMessage }}
           </div>
 
+          <div
+            v-if="sessionEnded || endDialogVisible"
+            data-testid="session-ended-inline"
+            class="mb-3 rounded-xl border border-[var(--larp-success-border)] bg-[var(--larp-success-bg)] px-4 py-2 text-sm text-[var(--larp-success-text)]"
+          >
+            本局已达成终局条件，互动输入已关闭，请点击“进入结算”查看最终结果。
+          </div>
+
           <!-- Input + Submit -->
           <div class="flex gap-3">
             <textarea
@@ -908,12 +969,12 @@ onUnmounted(() => {
               class="flex-1 resize-none rounded-2xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-5 py-3 text-sm text-[var(--larp-text-primary)] outline-none placeholder-[var(--larp-text-muted)] focus:border-[var(--larp-panel-border-strong)]"
               :placeholder="actionForm.actionType === 'SPEAK' ? '输入你要说的话...' : actionForm.actionType === 'INSPECT' ? '描述你要调查的内容...' : '描述你如何使用线索...'"
               rows="2"
-              :disabled="submitting"
+              :disabled="submitting || sessionEnded || endDialogVisible"
               @keydown.enter.exact.prevent="handleSubmitAction"
             />
             <button
               data-testid="submit-session-action"
-              :disabled="submitting || !actionForm.content?.trim()"
+              :disabled="submitting || sessionEnded || endDialogVisible || !actionForm.content?.trim()"
               class="flex h-[72px] w-16 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--larp-gold-strong)] px-4 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
               @click="handleSubmitAction"
             >
@@ -1216,6 +1277,49 @@ onUnmounted(() => {
           查看结算页
         </button>
       </aside>
+    </div>
+
+    <div
+      v-if="endDialogVisible"
+      data-testid="session-ended-dialog"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="session-ended-title"
+    >
+      <section class="w-full max-w-xl rounded-[28px] border border-[var(--larp-panel-border-strong)] bg-[var(--larp-panel-bg-strong)] p-6 shadow-2xl">
+        <p class="text-xs uppercase tracking-[0.32em] text-[var(--larp-text-muted)]">Session Complete</p>
+        <h2 id="session-ended-title" class="mt-2 text-2xl font-semibold text-[var(--larp-text-primary)]">剧本已结束</h2>
+        <p class="mt-3 text-sm leading-6 text-[var(--larp-text-secondary)]">
+          当前剧情已达到终局条件，本局互动已锁定，接下来进入结算页查看阵营结果、角色结果和复盘摘要。
+        </p>
+
+        <div
+          v-if="latestHistoryRecord"
+          class="mt-5 rounded-2xl border border-[var(--larp-panel-border)] bg-[var(--larp-panel-bg)] px-4 py-3"
+        >
+          <p class="text-xs uppercase tracking-[0.24em] text-[var(--larp-text-muted)]">最后一条历史记录</p>
+          <p class="mt-2 text-sm leading-6 text-[var(--larp-text-primary)]">
+            {{ latestHistoryRecord.speakerName }}：{{ latestHistoryRecord.content }}
+          </p>
+          <p class="mt-1 text-xs text-[var(--larp-text-muted)]">{{ latestHistoryRecord.time }}</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-[var(--larp-text-muted)]">
+            {{ settlementRedirecting ? '正在进入结算...' : '确认后进入结算页。' }}
+          </p>
+          <button
+            data-testid="session-ended-settlement"
+            class="rounded-2xl bg-[var(--larp-gold-strong)] px-5 py-3 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+            type="button"
+            :disabled="settlementRedirecting"
+            @click="goToSettlement"
+          >
+            {{ settlementRedirecting ? '进入中...' : '进入结算' }}
+          </button>
+        </div>
+      </section>
     </div>
   </div>
 </template>

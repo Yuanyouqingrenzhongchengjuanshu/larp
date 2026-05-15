@@ -30,8 +30,10 @@ class NpcInteractionService:
         evidence_refs = self.retrieval_service.retrieve_for_npc(request)
         prepared = self.tool_orchestrator.prepare(request, evidence_refs)
         prepared_request = prepared.request
-        provider = request.outputConstraint.get("provider")
-        adapter = self.model_registry.resolve(provider)
+        raw_model_config = request.outputConstraint.get("modelConfig")
+        model_config = raw_model_config if isinstance(raw_model_config, dict) else {}
+        provider = model_config.get("provider") or request.outputConstraint.get("provider")
+        adapter = self.model_registry.resolve(provider, model_config)
         generated = adapter.generate_npc_reply(prepared_request, evidence_refs)
         normalized_visible_clues = self._normalize_visible_clues(
             prepared_request.hardState.get("visibleClues", [])

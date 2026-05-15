@@ -1,44 +1,49 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import type {
+  CreatorAiAssistResult,
+  CreatorScriptDetail,
+  CreatorVersionWorkspaceVO,
+} from '#/api/larp/creator';
+
+import { computed, onMounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 import {
   createAiAssistTask,
   getCreatorScriptDetail,
   getCreatorVersionWorkspace,
   submitScriptRelease,
-} from "#/api/larp/creator";
-import type {
-  CreatorAiAssistResult,
-  CreatorScriptDetail,
-  CreatorVersionWorkspaceVO,
-} from "#/api/larp/creator";
-import { useLarpStore } from "#/store/larp";
+} from '#/api/larp/creator';
+import { useLarpStore } from '#/store/larp';
 
-import CreatorWorkbenchLayout from "../creator-workbench-layout.vue";
+import CreatorAiModelSelect from '../components/creator-ai-model-select.vue';
+import { useCreatorAiModelSelection } from '../creator-ai-model-selection';
+import CreatorWorkbenchLayout from '../creator-workbench-layout.vue';
 
 const route = useRoute();
 const router = useRouter();
 const larpStore = useLarpStore();
+const { getSelectedAiModelConfigId, selectedAiModelConfigId } =
+  useCreatorAiModelSelection();
 
 const versionId = computed(() =>
   String(
     route.params.versionId ??
       larpStore.currentContext.versionId ??
-      larpStore.sampleRouteParams.versionId
-  )
+      larpStore.sampleRouteParams.versionId,
+  ),
 );
 
-const releaseNote = ref("");
+const releaseNote = ref('');
 const enableMatching = ref(false);
 const submitting = ref(false);
-const releaseStatus = ref("待提交");
+const releaseStatus = ref('待提交');
 const reviewRequired = ref<boolean | null>(null);
-const errorMessage = ref("");
-const contextErrorMessage = ref("");
+const errorMessage = ref('');
+const contextErrorMessage = ref('');
 const contextLoading = ref(false);
 const evaluating = ref(false);
-const evaluationErrorMessage = ref("");
+const evaluationErrorMessage = ref('');
 const releaseWorkspace = ref<CreatorVersionWorkspaceVO | null>(null);
 const scriptDetail = ref<CreatorScriptDetail | null>(null);
 const playabilityResult = ref<CreatorAiAssistResult | null>(null);
@@ -57,24 +62,24 @@ interface PlayabilityPayload {
   grade: string;
   missingSections: string[];
   recommendedNextActions: string[];
-  score: number | null;
+  score: null | number;
 }
 
-larpStore.markVisited("creatorVersionRelease");
+larpStore.markVisited('creatorVersionRelease');
 larpStore.updateCurrentContext({ versionId: versionId.value });
 
 function readRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value)
+  return value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
 }
 
 function readString(value: unknown): string {
-  return typeof value === "string" ? value : "";
+  return typeof value === 'string' ? value : '';
 }
 
-function readNumber(value: unknown): number | null {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
+function readNumber(value: unknown): null | number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 function readStringArray(value: unknown): string[] {
@@ -98,7 +103,7 @@ function normalizePlayabilityPayload(value: unknown): PlayabilityPayload {
   const record = readRecord(value);
   return {
     checks: Array.isArray(record.checks)
-      ? record.checks.map(normalizePlayabilityCheck)
+      ? record.checks.map((item) => normalizePlayabilityCheck(item))
       : [],
     demoPath: readStringArray(record.demoPath),
     grade: readString(record.grade),
@@ -109,7 +114,7 @@ function normalizePlayabilityPayload(value: unknown): PlayabilityPayload {
 }
 
 const playabilityPayload = computed(() =>
-  normalizePlayabilityPayload(playabilityResult.value?.structuredPayload)
+  normalizePlayabilityPayload(playabilityResult.value?.structuredPayload),
 );
 
 const resolvedScriptId = computed(() =>
@@ -117,24 +122,24 @@ const resolvedScriptId = computed(() =>
     releaseWorkspace.value?.scriptId ??
       scriptDetail.value?.scriptId ??
       larpStore.currentContext.scriptId ??
-      ""
-  )
+      '',
+  ),
 );
 
 const resolvedWorldType = computed(
-  () => scriptDetail.value?.worldType || "待确认"
+  () => scriptDetail.value?.worldType || '待确认',
 );
 const releaseContextReady = computed(() =>
   Boolean(
-    releaseWorkspace.value && scriptDetail.value && resolvedScriptId.value
-  )
+    releaseWorkspace.value && scriptDetail.value && resolvedScriptId.value,
+  ),
 );
 const canEvaluatePlayability = computed(
-  () => !contextLoading.value && !evaluating.value && releaseContextReady.value
+  () => !contextLoading.value && !evaluating.value && releaseContextReady.value,
 );
 
 async function loadReleaseContext() {
-  contextErrorMessage.value = "";
+  contextErrorMessage.value = '';
   contextLoading.value = true;
   try {
     const workspace = await getCreatorVersionWorkspace(versionId.value);
@@ -157,7 +162,7 @@ async function loadReleaseContext() {
     contextErrorMessage.value =
       error instanceof Error
         ? error.message
-        : "版本上下文加载失败，可直接提交，但暂不能做 AI 评估。";
+        : '版本上下文加载失败，可直接提交，但暂不能做 AI 评估。';
   } finally {
     contextLoading.value = false;
   }
@@ -165,8 +170,8 @@ async function loadReleaseContext() {
 
 async function handleSubmit() {
   submitting.value = true;
-  errorMessage.value = "";
-  larpStore.setPageStatus("creatorVersionRelease", "SUBMITTING");
+  errorMessage.value = '';
+  larpStore.setPageStatus('creatorVersionRelease', 'SUBMITTING');
 
   try {
     const result = await submitScriptRelease(versionId.value, {
@@ -176,11 +181,11 @@ async function handleSubmit() {
     });
     releaseStatus.value = result.releaseStatus;
     reviewRequired.value = result.reviewRequired;
-    larpStore.setPageStatus("creatorVersionRelease", "PENDING_REVIEW");
+    larpStore.setPageStatus('creatorVersionRelease', 'PENDING_REVIEW');
   } catch (error) {
     errorMessage.value =
-      error instanceof Error ? error.message : "发布申请提交失败，请稍后重试。";
-    larpStore.setPageStatus("creatorVersionRelease", "ERROR");
+      error instanceof Error ? error.message : '发布申请提交失败，请稍后重试。';
+    larpStore.setPageStatus('creatorVersionRelease', 'ERROR');
   } finally {
     submitting.value = false;
   }
@@ -188,7 +193,7 @@ async function handleSubmit() {
 
 async function handleEvaluatePlayability() {
   evaluating.value = true;
-  evaluationErrorMessage.value = "";
+  evaluationErrorMessage.value = '';
   playabilityResult.value = null;
 
   try {
@@ -197,14 +202,15 @@ async function handleEvaluatePlayability() {
     }
     if (!releaseContextReady.value) {
       throw new Error(
-        "缺少剧本主档或版本工作区信息，无法进行发布前可玩性评估。"
+        '缺少剧本主档或版本工作区信息，无法进行发布前可玩性评估。',
       );
     }
     playabilityResult.value = await createAiAssistTask({
       scriptId: resolvedScriptId.value,
       scriptVersionId: versionId.value,
-      assistType: "PLAYABILITY_EVALUATION",
-      scene: "PLAYABILITY_EVALUATION",
+      assistType: 'PLAYABILITY_EVALUATION',
+      scene: 'PLAYABILITY_EVALUATION',
+      modelConfigId: getSelectedAiModelConfigId(),
       contextPayload: {
         releaseIntent: {
           enableMatching: enableMatching.value,
@@ -215,24 +221,24 @@ async function handleEvaluatePlayability() {
       },
       worldType: resolvedWorldType.value,
       instruction:
-        "请基于当前版本内容评估提交前可玩性，指出缺口、可演示路径和优先修复建议。",
+        '请基于当前版本内容评估提交前可玩性，指出缺口、可演示路径和优先修复建议。',
       constraints: [
-        "只输出候选评估，不自动覆盖创作者内容",
-        "评估必须关联人数、角色、NPC、线索、分支、终局和玩家游玩路径",
-        "允许创作者评估后继续调整，也允许直接提交发布申请",
+        '只输出候选评估，不自动覆盖创作者内容',
+        '评估必须关联人数、角色、NPC、线索、分支、终局和玩家游玩路径',
+        '允许创作者评估后继续调整，也允许直接提交发布申请',
       ],
     });
   } catch (error) {
     evaluationErrorMessage.value =
       error instanceof Error
         ? error.message
-        : "AI 可玩性评估失败，请稍后重试。";
+        : 'AI 可玩性评估失败，请稍后重试。';
   } finally {
     evaluating.value = false;
   }
 }
 
-function goToCreatorStep(step: "clues" | "plot" | "roles") {
+function goToCreatorStep(step: 'clues' | 'plot' | 'roles') {
   router.push(`/creator/script-versions/${versionId.value}/${step}`);
 }
 
@@ -271,7 +277,7 @@ onMounted(() => {
           v-model="releaseNote"
           class="min-h-32 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="说明本版本已完成的主链路范围与待确认项"
-        />
+        ></textarea>
       </label>
 
       <label class="mt-4 block space-y-2">
@@ -312,13 +318,15 @@ onMounted(() => {
         >
           {{
             evaluating
-              ? "评估中..."
+              ? '评估中...'
               : contextLoading
-              ? "加载版本中..."
-              : "先做 AI 评估"
+                ? '加载版本中...'
+                : '先做 AI 评估'
           }}
         </button>
       </div>
+
+      <CreatorAiModelSelect v-model="selectedAiModelConfigId" class="mt-5" />
 
       <p
         v-if="contextErrorMessage"
@@ -344,7 +352,7 @@ onMounted(() => {
             <p class="mt-2 text-2xl font-semibold">
               {{
                 playabilityPayload.score === null
-                  ? "待确认"
+                  ? '待确认'
                   : `${playabilityPayload.score}/100`
               }}
             </p>
@@ -352,29 +360,29 @@ onMounted(() => {
           <article class="rounded-2xl bg-[var(--el-fill-color-light)] p-4">
             <p class="text-xs text-[var(--el-text-color-secondary)]">等级</p>
             <p class="mt-2 text-2xl font-semibold">
-              {{ playabilityPayload.grade || "待确认" }}
+              {{ playabilityPayload.grade || '待确认' }}
             </p>
           </article>
           <article class="rounded-2xl bg-[var(--el-fill-color-light)] p-4">
             <p class="text-xs text-[var(--el-text-color-secondary)]">风险</p>
             <p class="mt-2 text-2xl font-semibold">
-              {{ playabilityResult.riskFlag || "待确认" }}
+              {{ playabilityResult.riskFlag || '待确认' }}
             </p>
           </article>
         </div>
 
         <div
-          v-if="playabilityPayload.missingSections.length"
+          v-if="playabilityPayload.missingSections.length > 0"
           class="rounded-2xl bg-[var(--el-color-warning-light-9)] p-4"
         >
           <p class="text-sm font-medium">优先缺口</p>
           <p class="mt-2 text-sm leading-6">
-            {{ playabilityPayload.missingSections.join("；") }}
+            {{ playabilityPayload.missingSections.join('；') }}
           </p>
         </div>
 
         <div
-          v-if="playabilityPayload.checks.length"
+          v-if="playabilityPayload.checks.length > 0"
           class="grid gap-3 md:grid-cols-2"
         >
           <article
@@ -386,8 +394,9 @@ onMounted(() => {
               <p class="font-medium">{{ check.label }}</p>
               <span
                 class="rounded-full bg-[var(--el-fill-color-light)] px-3 py-1 text-xs"
-                >{{ check.status }}</span
               >
+                {{ check.status }}
+              </span>
             </div>
             <p
               class="mt-2 text-sm leading-6 text-[var(--el-text-color-secondary)]"
@@ -401,12 +410,12 @@ onMounted(() => {
         </div>
 
         <div
-          v-if="playabilityPayload.recommendedNextActions.length"
+          v-if="playabilityPayload.recommendedNextActions.length > 0"
           class="rounded-2xl bg-[var(--el-fill-color-light)] p-4"
         >
           <p class="text-sm font-medium">建议下一步</p>
           <p class="mt-2 text-sm leading-6">
-            {{ playabilityPayload.recommendedNextActions.join("；") }}
+            {{ playabilityPayload.recommendedNextActions.join('；') }}
           </p>
         </div>
 
@@ -451,7 +460,7 @@ onMounted(() => {
           v-if="reviewRequired !== null"
           class="mt-2 text-sm text-[var(--el-text-color-secondary)]"
         >
-          审核要求：{{ reviewRequired ? "需要审核" : "待确认" }}
+          审核要求：{{ reviewRequired ? '需要审核' : '待确认' }}
         </p>
       </template>
     </section>
@@ -464,7 +473,7 @@ onMounted(() => {
         type="button"
         @click="handleSubmit"
       >
-        {{ submitting ? "提交中..." : "提交发布申请" }}
+        {{ submitting ? '提交中...' : '提交发布申请' }}
       </button>
     </div>
   </CreatorWorkbenchLayout>

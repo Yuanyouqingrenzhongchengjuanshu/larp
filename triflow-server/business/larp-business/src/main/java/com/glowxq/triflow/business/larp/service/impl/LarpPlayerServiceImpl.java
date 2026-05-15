@@ -60,6 +60,9 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
     private static final String STAGE_INVESTIGATION = "stage-investigation";
     private static final String STAGE_CONFRONTATION = "stage-confrontation";
     private static final String STAGE_ENDING = "stage-ending";
+    private static final String SESSION_STATUS_PLAYING = "PLAYING";
+    private static final String SESSION_STATUS_FINISHED = "FINISHED";
+    private static final Set<String> ENDED_SESSION_STATUSES = Set.of("FINISHED", "SETTLED", "SETTLING");
     private static final List<String> NPC_RELEVANCE_KEYWORDS = List.of(
             "账房", "账册", "钥匙", "登记", "门角", "掌灯", "灯会", "内院",
             "人物", "情绪", "更夫", "报更", "夜巡", "木牌", "交接", "口供", "三更", "值夜"
@@ -415,6 +418,11 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
             clearStoredActiveSession(userId);
             return buildActiveSessionFromRuntime(userId);
         }
+        if (isEndedSession(session)) {
+            clearStoredActiveSession(userId);
+            clearedActiveSessionUsers.add(userId);
+            return null;
+        }
         activeSession.setRoomId(session.getRoomId());
         activeSession.setScriptId(session.getScriptId());
         activeSession.setSessionStatus(session.getSessionStatus());
@@ -505,6 +513,11 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
         session.setCurrentStageName(currentStageName);
         roomRuntime.currentStageId = currentStageId;
         roomRuntime.currentStageName = currentStageName;
+        boolean settlementReady = Objects.equals(STAGE_CONFRONTATION, currentStageId)
+                || Objects.equals(STAGE_ENDING, currentStageId);
+        if (settlementReady) {
+            session.setSessionStatus(SESSION_STATUS_FINISHED);
+        }
 
         appendNpcReplyEvents(sessionId, aiResponse);
 
@@ -526,7 +539,7 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
         response.setSceneAction(aiResponse.getSceneAction());
         response.setClueUpdates(clueUpdates);
         response.setMemoryWrites(memoryWrites);
-        response.setSettlementReady(Objects.equals(STAGE_CONFRONTATION, currentStageId) || Objects.equals(STAGE_ENDING, currentStageId));
+        response.setSettlementReady(settlementReady);
         response.setRiskLevel(aiResponse.getRiskLevel());
         if (!Objects.equals(previousStageId, currentStageId)) {
             NpcResponseVO.StageTransition stageTransition = new NpcResponseVO.StageTransition();
@@ -547,6 +560,14 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
         if (consistencyCheck != null && Boolean.FALSE.equals(consistencyCheck.getPassed())) {
             response.setRiskLevel(firstNonBlank(consistencyCheck.getRiskFlag(), response.getRiskLevel()));
             response.setRiskNotice(String.join("；", consistencyCheck.getWarnings()));
+        }
+        if (settlementReady) {
+            appendTimeline(
+                    sessionId,
+                    "SYSTEM",
+                    "SYSTEM",
+                    "本局已达成终局条件，系统将进入结算。"
+            );
         }
 
         session.setRecentEvents(buildRecentEvents(sessionId));
@@ -584,7 +605,7 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
         if (dto == null || isBlank(dto.getContent())) {
             throw new BusinessException("互动内容不能为空");
         }
-        if (!Objects.equals("PLAYING", session.getSessionStatus())) {
+        if (!Objects.equals(SESSION_STATUS_PLAYING, session.getSessionStatus())) {
             throw new BusinessException("当前会话状态不允许继续互动");
         }
         if (dto.getExpectedStageId() != null
@@ -1944,6 +1965,11 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
             if (assignment == null || assignment.userId == null) {
                 continue;
             }
+            if (isEndedSession(sessionContext)) {
+                clearedActiveSessionUsers.add(assignment.userId);
+                clearStoredActiveSession(assignment.userId);
+                continue;
+            }
             clearedActiveSessionUsers.remove(assignment.userId);
             PlayerActiveSessionVO activeSessionVO = new PlayerActiveSessionVO();
             activeSessionVO.setSessionId(sessionContext.getSessionId());
@@ -1965,6 +1991,7 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
                 .filter(roomRuntime -> roomRuntime.playerAssignments != null
                         && roomRuntime.playerAssignments.stream().anyMatch(assignment ->
                         assignment != null && Objects.equals(userId, assignment.userId)))
+                .filter(roomRuntime -> !isEndedSession(sessionContextMap.get(roomRuntime.sessionId)))
                 .max(Comparator.comparingLong(roomRuntime -> roomRuntime.sessionId))
                 .map(roomRuntime -> {
                     SessionContextVO sessionContext = sessionContextMap.get(roomRuntime.sessionId);
@@ -1982,6 +2009,15 @@ public class LarpPlayerServiceImpl implements LarpPlayerService {
                     return activeSessionVO;
                 })
                 .orElse(null);
+    }
+
+    private boolean isEndedSession(SessionContextVO sessionContext) {
+        if (sessionContext == null) {
+            return false;
+        }
+        String sessionStatus = firstNonBlank(sessionContext.getSessionStatus()).toUpperCase(Locale.ROOT);
+        return ENDED_SESSION_STATUSES.contains(sessionStatus)
+                || Objects.equals(STAGE_ENDING, sessionContext.getCurrentStageId());
     }
 
     private LarpSessionRuntimeSnapshot buildSessionSnapshot(RoomRuntime roomRuntime, SessionContextVO sessionContext) {

@@ -1,6 +1,7 @@
 import os
 import unittest
 
+from app.adapters.registry import ModelAdapterRegistry
 from app.adapters.qwen_adapter import QwenAdapter
 from app.core.config import Settings
 from app.schemas.creator_assist import CreatorAssistRequest
@@ -79,6 +80,41 @@ class ModelConfigAndAdapterTest(unittest.TestCase):
 
         self.assertTrue(assist.suggestions)
         self.assertTrue(npc_reply.reply_text)
+
+    def test_registry_should_use_request_scoped_model_config(self) -> None:
+        settings = Settings(
+            service_name="Triflow AI Service",
+            api_prefix="/internal/ai",
+            internal_service_token="dev-internal-token",
+            default_model_provider="qwen",
+            memory_recent_limit=5,
+            openai_base_url="",
+            openai_api_key="",
+            qwen_model="qwen-turbo",
+            llama_model="llama-3.1-8b-instruct",
+            openai_timeout_seconds=30.0,
+            openai_temperature=0.2,
+        )
+        registry = ModelAdapterRegistry(default_provider="qwen", settings=settings)
+
+        adapter = registry.resolve(
+            model_config={
+                "provider": "custom-openai",
+                "baseUrl": "https://example.test/v1",
+                "apiKey": "user-secret-key",
+                "modelName": "moonshot-v1-8k",
+                "temperature": 0.4,
+                "timeoutSeconds": 45,
+            },
+        )
+
+        self.assertEqual("custom-openai", adapter.provider_name)
+        self.assertEqual("moonshot-v1-8k", adapter.model_name)
+        self.assertEqual("https://example.test/v1", adapter.settings.openai_base_url)
+        self.assertEqual("user-secret-key", adapter.settings.openai_api_key)
+        self.assertEqual(45.0, adapter.settings.openai_timeout_seconds)
+        self.assertEqual(0.4, adapter.settings.openai_temperature)
+        self.assertTrue(adapter._is_configured())
 
     def test_adapter_should_fallback_when_openai_chat_raises_exception(self) -> None:
         settings = Settings(

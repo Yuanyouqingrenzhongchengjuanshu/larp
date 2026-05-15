@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import type { CreatorAiAssistResult } from '#/api/larp/types';
+
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+
+import { ElMessageBox } from 'element-plus';
 
 import {
   createAiAssistTask,
@@ -8,18 +12,25 @@ import {
   getCreatorVersionWorkspace,
   saveVersionRoles,
 } from '#/api/larp/creator';
-import type { CreatorAiAssistResult } from '#/api/larp/types';
 import { useLarpStore } from '#/store/larp';
 
 import CreatorAiInlinePanel from '../components/creator-ai-inline-panel.vue';
+import CreatorAiModelSelect from '../components/creator-ai-model-select.vue';
+import { useCreatorAiModelSelection } from '../creator-ai-model-selection';
 import { extractAiField, parseAiLineList } from '../creator-ai-parser';
 import CreatorWorkbenchLayout from '../creator-workbench-layout.vue';
 
 const route = useRoute();
 const larpStore = useLarpStore();
+const { getSelectedAiModelConfigId, selectedAiModelConfigId } =
+  useCreatorAiModelSelection();
 
 const versionId = computed(() =>
-  String(route.params.versionId ?? larpStore.currentContext.versionId ?? larpStore.sampleRouteParams.versionId),
+  String(
+    route.params.versionId ??
+      larpStore.currentContext.versionId ??
+      larpStore.sampleRouteParams.versionId,
+  ),
 );
 
 interface RoleDraft {
@@ -53,14 +64,14 @@ function createEmptyRole(roleType: 'AI_NPC' | 'PLAYER' = 'PLAYER'): RoleDraft {
 const roles = ref<RoleDraft[]>([createEmptyRole()]);
 const npcRoles = computed(() =>
   roles.value
-    .filter(role => role.roleType === 'AI_NPC')
-    .map(role => ({
+    .filter((role) => role.roleType === 'AI_NPC')
+    .map((role) => ({
       roleName: role.roleName.trim() || '未命名 NPC',
       publicSetting: role.publicSetting.trim(),
       speakingStyle: role.speakingStyle.trim(),
       goals: role.goalsText
         .split('\n')
-        .map(item => item.trim())
+        .map((item) => item.trim())
         .filter(Boolean),
     })),
 );
@@ -71,28 +82,35 @@ const successMessage = ref('');
 const aiInstruction = ref('');
 const aiGenerating = ref(false);
 const aiErrorMessage = ref('');
-const aiTargetIndex = ref<number | null>(null);
+const aiTargetIndex = ref<null | number>(null);
 const aiCandidates = ref<RoleCandidate[]>([]);
 
 const aiTargetRole = computed(() =>
-  aiTargetIndex.value === null ? null : roles.value[aiTargetIndex.value] ?? null,
+  aiTargetIndex.value === null
+    ? null
+    : (roles.value[aiTargetIndex.value] ?? null),
 );
 
 function addRole(roleType: 'AI_NPC' | 'PLAYER' = 'AI_NPC') {
-  roles.value = [
-    ...roles.value,
-    createEmptyRole(roleType),
-  ];
+  roles.value = [...roles.value, createEmptyRole(roleType)];
   successMessage.value = '';
   errorMessage.value = '';
 }
 
-function removeRole(index: number) {
+async function removeRole(index: number) {
   if (!roles.value[index]) {
     return;
   }
-  const roleName = roles.value[index].roleName.trim() || `未命名角色 ${index + 1}`;
-  if (!window.confirm(`确认删除「${roleName}」吗？`)) {
+  const roleName =
+    roles.value[index].roleName.trim() || `未命名角色 ${index + 1}`;
+
+  try {
+    await ElMessageBox.confirm(`确认删除「${roleName}」吗？`, '删除确认', {
+      cancelButtonText: '取消',
+      confirmButtonText: '删除',
+      type: 'warning',
+    });
+  } catch {
     return;
   }
 
@@ -114,38 +132,37 @@ function removeRole(index: number) {
 
 function applyPersistedRoles(
   definitions: Array<{
+    goals: string[];
+    privateSetting: string;
+    publicSetting: string;
     roleId: string;
     roleName: string;
-    roleType: 'PLAYER' | 'AI_NPC';
-    publicSetting: string;
-    privateSetting: string;
+    roleType: 'AI_NPC' | 'PLAYER';
     speakingStyle: string;
-    goals: string[];
     taboos: string[];
   }>,
 ) {
-  roles.value = definitions.length
-    ? definitions.map((role) => ({
-        roleId: role.roleId,
-        roleName: role.roleName,
-        roleType: role.roleType,
-        publicSetting: role.publicSetting,
-        privateSetting: role.privateSetting,
-        speakingStyle: role.speakingStyle || (role.roleType === 'AI_NPC' ? '古雅含蓄' : '克制沉稳'),
-        goalsText: role.goals.join('\n'),
-        taboosText: role.taboos.join('\n'),
-      }))
-    : [createEmptyRole()];
+  roles.value =
+    definitions.length > 0
+      ? definitions.map((role) => ({
+          roleId: role.roleId,
+          roleName: role.roleName,
+          roleType: role.roleType,
+          publicSetting: role.publicSetting,
+          privateSetting: role.privateSetting,
+          speakingStyle:
+            role.speakingStyle ||
+            (role.roleType === 'AI_NPC' ? '古雅含蓄' : '克制沉稳'),
+          goalsText: role.goals.join('\n'),
+          taboosText: role.taboos.join('\n'),
+        }))
+      : [createEmptyRole()];
 }
 
 function normalizeAiListText(value: unknown) {
   if (Array.isArray(value)) {
-    const rawItems = value
-      .map(item => String(item))
-      .filter(item => item.length > 0);
-    const trimmedItems = rawItems
-      .map(item => item.trim())
-      .filter(Boolean);
+    const rawItems = value.map(String).filter((item) => item.length > 0);
+    const trimmedItems = rawItems.map((item) => item.trim()).filter(Boolean);
     const rawText = isLikelyCharacterFragments(trimmedItems)
       ? rawItems.join('').trim()
       : trimmedItems.join('\n');
@@ -161,13 +178,21 @@ function isLikelyCharacterFragments(items: string[]) {
   if (items.length < 8) {
     return false;
   }
-  const contentItems = items.filter(item => item.replace(/\s/g, '').length > 0);
-  if (!contentItems.length) {
+  const contentItems = items.filter(
+    (item) => item.replaceAll(/\s/g, '').length > 0,
+  );
+  if (contentItems.length === 0) {
     return false;
   }
-  const shortItemCount = contentItems.filter(item => Array.from(item).length <= 2).length;
-  const meaningfulItemCount = contentItems.filter(item => /[\u4e00-\u9fffA-Za-z0-9]/.test(item)).length;
-  return shortItemCount / contentItems.length >= 0.9 && meaningfulItemCount >= 6;
+  const shortItemCount = contentItems.filter(
+    (item) => [...item].length <= 2,
+  ).length;
+  const meaningfulItemCount = contentItems.filter((item) =>
+    /[\u4E00-\u9FFFA-Z0-9]/i.test(item),
+  ).length;
+  return (
+    shortItemCount / contentItems.length >= 0.9 && meaningfulItemCount >= 6
+  );
 }
 
 function parseRoleCandidate(
@@ -176,24 +201,37 @@ function parseRoleCandidate(
 ): RoleCandidate {
   const suggestions = response.suggestions ?? [];
   const structuredPayload = response.structuredPayload ?? {};
-  const structuredRoleType = typeof structuredPayload.roleType === 'string'
-    && ['AI_NPC', 'PLAYER'].includes(structuredPayload.roleType)
-    ? (structuredPayload.roleType as 'AI_NPC' | 'PLAYER')
-    : roleType;
-  const roleName = (typeof structuredPayload.roleName === 'string' ? structuredPayload.roleName.trim() : '')
-    || extractAiField(suggestions, '角色名称')
-    || (structuredRoleType === 'AI_NPC' ? '候选 AI 角色' : '候选玩家角色');
-  const publicSetting = (typeof structuredPayload.publicSetting === 'string' ? structuredPayload.publicSetting.trim() : '')
-    || extractAiField(suggestions, '公开设定');
-  const privateSetting = (typeof structuredPayload.privateSetting === 'string' ? structuredPayload.privateSetting.trim() : '')
-    || extractAiField(suggestions, '私有设定');
-  const speakingStyle = (typeof structuredPayload.speakingStyle === 'string' ? structuredPayload.speakingStyle.trim() : '')
-    || extractAiField(suggestions, '说话风格')
-    || (structuredRoleType === 'AI_NPC' ? '古雅含蓄' : '克制沉稳');
-  const goalsText = normalizeAiListText(structuredPayload.goals)
-    || parseAiLineList(extractAiField(suggestions, '角色目标')).join('\n');
-  const taboosText = normalizeAiListText(structuredPayload.taboos)
-    || parseAiLineList(extractAiField(suggestions, '禁忌边界')).join('\n');
+  const structuredRoleType =
+    typeof structuredPayload.roleType === 'string' &&
+    ['AI_NPC', 'PLAYER'].includes(structuredPayload.roleType)
+      ? (structuredPayload.roleType as 'AI_NPC' | 'PLAYER')
+      : roleType;
+  const roleName =
+    (typeof structuredPayload.roleName === 'string'
+      ? structuredPayload.roleName.trim()
+      : '') ||
+    extractAiField(suggestions, '角色名称') ||
+    (structuredRoleType === 'AI_NPC' ? '候选 AI 角色' : '候选玩家角色');
+  const publicSetting =
+    (typeof structuredPayload.publicSetting === 'string'
+      ? structuredPayload.publicSetting.trim()
+      : '') || extractAiField(suggestions, '公开设定');
+  const privateSetting =
+    (typeof structuredPayload.privateSetting === 'string'
+      ? structuredPayload.privateSetting.trim()
+      : '') || extractAiField(suggestions, '私有设定');
+  const speakingStyle =
+    (typeof structuredPayload.speakingStyle === 'string'
+      ? structuredPayload.speakingStyle.trim()
+      : '') ||
+    extractAiField(suggestions, '说话风格') ||
+    (structuredRoleType === 'AI_NPC' ? '古雅含蓄' : '克制沉稳');
+  const goalsText =
+    normalizeAiListText(structuredPayload.goals) ||
+    parseAiLineList(extractAiField(suggestions, '角色目标')).join('\n');
+  const taboosText =
+    normalizeAiListText(structuredPayload.taboos) ||
+    parseAiLineList(extractAiField(suggestions, '禁忌边界')).join('\n');
 
   return {
     roleId: '',
@@ -229,10 +267,10 @@ function handleAiInstructionUpdate(value: string) {
 
 async function ensureCreatorScriptContext() {
   if (
-    larpStore.currentContext.scriptId
-    && larpStore.creatorScriptDraft.title
-    && larpStore.creatorScriptDraft.theme
-    && larpStore.creatorScriptDraft.worldType
+    larpStore.currentContext.scriptId &&
+    larpStore.creatorScriptDraft.title &&
+    larpStore.creatorScriptDraft.theme &&
+    larpStore.creatorScriptDraft.worldType
   ) {
     return;
   }
@@ -272,6 +310,7 @@ async function handleGenerateRoleCandidate() {
       scriptVersionId: versionId.value,
       assistType: 'REWRITE_SETTING',
       scene: 'ROLE_EDITOR',
+      modelConfigId: getSelectedAiModelConfigId(),
       contextPayload: {
         currentRole: {
           roleType: targetRole.roleType,
@@ -301,11 +340,12 @@ async function handleGenerateRoleCandidate() {
       ],
     });
 
-    aiCandidates.value = [
-      parseRoleCandidate(response, targetRole.roleType),
-    ];
+    aiCandidates.value = [parseRoleCandidate(response, targetRole.roleType)];
   } catch (error) {
-    aiErrorMessage.value = error instanceof Error ? error.message : '角色 AI 候选生成失败，请稍后重试。';
+    aiErrorMessage.value =
+      error instanceof Error
+        ? error.message
+        : '角色 AI 候选生成失败，请稍后重试。';
   } finally {
     aiGenerating.value = false;
   }
@@ -346,7 +386,8 @@ async function loadPersistedRoles() {
     applyPersistedRoles(workspace.roleDefinitions);
     larpStore.setPageStatus('creatorVersionRoles', 'EDITING');
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : '角色设定加载失败，请稍后重试。';
+    errorMessage.value =
+      error instanceof Error ? error.message : '角色设定加载失败，请稍后重试。';
     larpStore.setPageStatus('creatorVersionRoles', 'ERROR');
   }
 }
@@ -380,7 +421,8 @@ async function handleSave() {
     successMessage.value = '已保存';
     larpStore.setPageStatus('creatorVersionRoles', 'READY');
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : '角色设定保存失败，请稍后重试。';
+    errorMessage.value =
+      error instanceof Error ? error.message : '角色设定保存失败，请稍后重试。';
     larpStore.setPageStatus('creatorVersionRoles', 'ERROR');
   } finally {
     saving.value = false;
@@ -402,21 +444,32 @@ onMounted(async () => {
     :version-id="versionId"
     description="这里承接玩家角色与 AI NPC 的设定录入，优先服务主链路演示，不扩展高级关系网与协同编辑。"
   >
-    <section class="rounded-2xl border border-[var(--el-border-color)] bg-[var(--el-fill-color-extra-light)] p-6">
+    <section
+      class="rounded-2xl border border-[var(--el-border-color)] bg-[var(--el-fill-color-extra-light)] p-6"
+    >
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-2">
-          <p class="text-xs uppercase tracking-[0.24em] text-[var(--el-text-color-secondary)]">AI NPC 出场说明</p>
-          <h3 class="text-lg font-semibold text-[var(--el-text-color-primary)]">先明确有哪些 NPC、他们承担什么作用、如何辅助玩家</h3>
+          <p
+            class="text-xs uppercase tracking-[0.24em] text-[var(--el-text-color-secondary)]"
+          >
+            AI NPC 出场说明
+          </p>
+          <h3 class="text-lg font-semibold text-[var(--el-text-color-primary)]">
+            先明确有哪些 NPC、他们承担什么作用、如何辅助玩家
+          </h3>
           <p class="text-sm leading-6 text-[var(--el-text-color-secondary)]">
-            这里汇总当前版本的 AI NPC。创作者应至少说明每个 NPC 的公开身份、可提供的信息或推进作用，避免玩家进入房间后不知道该向谁提问。
+            这里汇总当前版本的 AI NPC。创作者应至少说明每个 NPC
+            的公开身份、可提供的信息或推进作用，避免玩家进入房间后不知道该向谁提问。
           </p>
         </div>
-        <div class="rounded-full border border-[var(--el-border-color)] bg-white px-4 py-2 text-sm text-[var(--el-text-color-secondary)]">
+        <div
+          class="rounded-full border border-[var(--el-border-color)] bg-white px-4 py-2 text-sm text-[var(--el-text-color-secondary)]"
+        >
           当前 AI NPC：{{ npcRoles.length }} 位
         </div>
       </div>
 
-      <div v-if="npcRoles.length" class="mt-5 grid gap-4 xl:grid-cols-2">
+      <div v-if="npcRoles.length > 0" class="mt-5 grid gap-4 xl:grid-cols-2">
         <article
           v-for="npc in npcRoles"
           :key="npc.roleName"
@@ -424,23 +477,46 @@ onMounted(async () => {
         >
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h4 class="text-base font-semibold text-[var(--el-text-color-primary)]">{{ npc.roleName }}</h4>
-              <p class="mt-1 text-sm text-[var(--el-text-color-secondary)]">说话风格：{{ npc.speakingStyle || '待补充' }}</p>
+              <h4
+                class="text-base font-semibold text-[var(--el-text-color-primary)]"
+              >
+                {{ npc.roleName }}
+              </h4>
+              <p class="mt-1 text-sm text-[var(--el-text-color-secondary)]">
+                说话风格：{{ npc.speakingStyle || '待补充' }}
+              </p>
             </div>
-            <span class="rounded-full bg-[var(--el-color-primary-light-9)] px-3 py-1 text-xs font-medium text-[var(--el-color-primary)]">AI NPC</span>
+            <span
+              class="rounded-full bg-[var(--el-color-primary-light-9)] px-3 py-1 text-xs font-medium text-[var(--el-color-primary)]"
+            >
+              AI NPC
+            </span>
           </div>
 
           <div class="mt-4 space-y-3">
             <div>
-              <p class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]">作用定位</p>
-              <p class="mt-2 text-sm leading-6 text-[var(--el-text-color-primary)]">
-                {{ npc.publicSetting || '待补充 NPC 的公开身份、掌握的信息与登场职责。' }}
+              <p
+                class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]"
+              >
+                作用定位
+              </p>
+              <p
+                class="mt-2 text-sm leading-6 text-[var(--el-text-color-primary)]"
+              >
+                {{
+                  npc.publicSetting ||
+                  '待补充 NPC 的公开身份、掌握的信息与登场职责。'
+                }}
               </p>
             </div>
 
             <div>
-              <p class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]">可如何辅助玩家</p>
-              <ul v-if="npc.goals.length" class="mt-2 space-y-1">
+              <p
+                class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]"
+              >
+                可如何辅助玩家
+              </p>
+              <ul v-if="npc.goals.length > 0" class="mt-2 space-y-1">
                 <li
                   v-for="goal in npc.goals"
                   :key="`${npc.roleName}-${goal}`"
@@ -449,8 +525,12 @@ onMounted(async () => {
                   - {{ goal }}
                 </li>
               </ul>
-              <p v-else class="mt-2 text-sm leading-6 text-[var(--el-text-color-secondary)]">
-                待补充 NPC 能回答哪些问题、能解释哪些线索、会在什么阶段推动剧情。
+              <p
+                v-else
+                class="mt-2 text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                待补充 NPC
+                能回答哪些问题、能解释哪些线索、会在什么阶段推动剧情。
               </p>
             </div>
           </div>
@@ -458,9 +538,12 @@ onMounted(async () => {
       </div>
 
       <p v-else class="mt-5 text-sm text-[var(--el-text-color-secondary)]">
-        当前还没有 AI NPC。至少补一位能承接开局口供或线索解释的 NPC，再进入剧情编排会更稳。
+        当前还没有 AI NPC。至少补一位能承接开局口供或线索解释的
+        NPC，再进入剧情编排会更稳。
       </p>
     </section>
+
+    <CreatorAiModelSelect v-model="selectedAiModelConfigId" class="mb-6" />
 
     <section
       v-for="(role, index) in roles"
@@ -469,8 +552,14 @@ onMounted(async () => {
     >
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]">Role {{ index + 1 }}</p>
-          <h3 class="mt-1 text-base font-semibold text-[var(--el-text-color-primary)]">
+          <p
+            class="text-xs uppercase tracking-[0.18em] text-[var(--el-text-color-secondary)]"
+          >
+            Role {{ index + 1 }}
+          </p>
+          <h3
+            class="mt-1 text-base font-semibold text-[var(--el-text-color-primary)]"
+          >
             {{ role.roleName.trim() || `未命名角色 ${index + 1}` }}
           </h3>
         </div>
@@ -493,7 +582,7 @@ onMounted(async () => {
             class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             placeholder="输入角色名"
             type="text"
-          >
+          />
         </label>
         <label class="space-y-2">
           <span class="text-sm font-medium">角色类型</span>
@@ -534,64 +623,88 @@ onMounted(async () => {
         @generate="handleGenerateRoleCandidate"
         @update:instruction="handleAiInstructionUpdate"
       >
-          <div
-            v-for="(candidate, candidateIndex) in aiCandidates"
-            :key="`${candidateIndex}-${candidate.roleName}`"
-            class="mt-4 rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm"
-          >
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-2">
-                <h4 class="text-base font-medium">{{ candidate.roleName }}</h4>
-                <p class="text-sm text-[var(--el-text-color-secondary)]">{{ candidate.roleType }}</p>
-              </div>
-              <button
-                :data-testid="`adopt-role-ai-candidate-${candidateIndex}`"
-                class="larp-creator-btn-primary rounded-full px-4 py-2 text-sm font-medium"
-                type="button"
-                @click="adoptRoleCandidate(candidateIndex)"
-              >
-                采纳到当前角色
-              </button>
+        <div
+          v-for="(candidate, candidateIndex) in aiCandidates"
+          :key="`${candidateIndex}-${candidate.roleName}`"
+          class="mt-4 rounded-2xl border border-[var(--el-border-color)] bg-white p-5 shadow-sm"
+        >
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-2">
+              <h4 class="text-base font-medium">{{ candidate.roleName }}</h4>
+              <p class="text-sm text-[var(--el-text-color-secondary)]">
+                {{ candidate.roleType }}
+              </p>
             </div>
-
-            <dl class="mt-4 grid gap-4 md:grid-cols-2">
-              <div class="space-y-2">
-                <dt class="text-sm font-medium">公开设定</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.publicSetting }}</dd>
-              </div>
-              <div class="space-y-2">
-                <dt class="text-sm font-medium">私有设定</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.privateSetting }}</dd>
-              </div>
-              <div class="space-y-2">
-                <dt class="text-sm font-medium">说话风格</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)]">{{ candidate.speakingStyle }}</dd>
-              </div>
-              <div class="space-y-2">
-                <dt class="text-sm font-medium">角色目标</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)] whitespace-pre-line">{{ candidate.goalsText }}</dd>
-              </div>
-              <div class="space-y-2 md:col-span-2">
-                <dt class="text-sm font-medium">禁忌边界</dt>
-                <dd class="text-sm leading-6 text-[var(--el-text-color-secondary)] whitespace-pre-line">{{ candidate.taboosText }}</dd>
-              </div>
-            </dl>
-
-            <div
-              v-if="candidate.riskNotes.length"
-              class="mt-4 rounded-2xl bg-[var(--el-color-warning-light-9)] p-4"
+            <button
+              :data-testid="`adopt-role-ai-candidate-${candidateIndex}`"
+              class="larp-creator-btn-primary rounded-full px-4 py-2 text-sm font-medium"
+              type="button"
+              @click="adoptRoleCandidate(candidateIndex)"
             >
-              <h5 class="text-sm font-medium">风险提示</h5>
-              <ul class="mt-2 space-y-2 text-sm leading-6 text-[var(--el-text-color-secondary)]">
-                <li
-                  v-for="(riskNote, riskIndex) in candidate.riskNotes"
-                  :key="`${riskIndex}-${riskNote}`"
-                >
-                  {{ riskNote }}
-                </li>
-              </ul>
-            </div>
+              采纳到当前角色
+            </button>
           </div>
+
+          <dl class="mt-4 grid gap-4 md:grid-cols-2">
+            <div class="space-y-2">
+              <dt class="text-sm font-medium">公开设定</dt>
+              <dd
+                class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                {{ candidate.publicSetting }}
+              </dd>
+            </div>
+            <div class="space-y-2">
+              <dt class="text-sm font-medium">私有设定</dt>
+              <dd
+                class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                {{ candidate.privateSetting }}
+              </dd>
+            </div>
+            <div class="space-y-2">
+              <dt class="text-sm font-medium">说话风格</dt>
+              <dd
+                class="text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                {{ candidate.speakingStyle }}
+              </dd>
+            </div>
+            <div class="space-y-2">
+              <dt class="text-sm font-medium">角色目标</dt>
+              <dd
+                class="whitespace-pre-line text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                {{ candidate.goalsText }}
+              </dd>
+            </div>
+            <div class="space-y-2 md:col-span-2">
+              <dt class="text-sm font-medium">禁忌边界</dt>
+              <dd
+                class="whitespace-pre-line text-sm leading-6 text-[var(--el-text-color-secondary)]"
+              >
+                {{ candidate.taboosText }}
+              </dd>
+            </div>
+          </dl>
+
+          <div
+            v-if="candidate.riskNotes.length > 0"
+            class="mt-4 rounded-2xl bg-[var(--el-color-warning-light-9)] p-4"
+          >
+            <h5 class="text-sm font-medium">风险提示</h5>
+            <ul
+              class="mt-2 space-y-2 text-sm leading-6 text-[var(--el-text-color-secondary)]"
+            >
+              <li
+                v-for="(riskNote, riskIndex) in candidate.riskNotes"
+                :key="`${riskIndex}-${riskNote}`"
+              >
+                {{ riskNote }}
+              </li>
+            </ul>
+          </div>
+        </div>
       </CreatorAiInlinePanel>
 
       <label class="mt-4 block space-y-2">
@@ -601,7 +714,7 @@ onMounted(async () => {
           v-model="role.publicSetting"
           class="min-h-28 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="描述身份、表面立场与他人可知信息"
-        />
+        ></textarea>
       </label>
 
       <label class="mt-4 block space-y-2">
@@ -611,7 +724,7 @@ onMounted(async () => {
           v-model="role.privateSetting"
           class="min-h-24 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
           placeholder="描述仅角色本人知晓的秘密、限制与隐瞒信息"
-        />
+        ></textarea>
       </label>
 
       <div class="mt-4 grid gap-4 md:grid-cols-3">
@@ -623,7 +736,7 @@ onMounted(async () => {
             class="w-full rounded-xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             placeholder="如：克制沉稳"
             type="text"
-          >
+          />
         </label>
         <label class="space-y-2 md:col-span-1">
           <span class="text-sm font-medium">角色目标</span>
@@ -632,7 +745,7 @@ onMounted(async () => {
             v-model="role.goalsText"
             class="min-h-24 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             placeholder="每行一个目标"
-          />
+          ></textarea>
         </label>
         <label class="space-y-2 md:col-span-1">
           <span class="text-sm font-medium">禁忌边界</span>
@@ -641,10 +754,9 @@ onMounted(async () => {
             v-model="role.taboosText"
             class="min-h-24 w-full rounded-2xl border border-[var(--el-border-color)] px-4 py-3 outline-none"
             placeholder="每行一个禁忌"
-          />
+          ></textarea>
         </label>
       </div>
-
     </section>
 
     <div class="flex flex-wrap justify-center gap-3">
@@ -667,8 +779,12 @@ onMounted(async () => {
     </div>
 
     <section class="larp-creator-note rounded-2xl p-5">
-      <p v-if="successMessage" class="text-sm text-[var(--el-color-success)]">{{ successMessage }}</p>
-      <p v-else-if="errorMessage" class="text-sm text-[var(--el-color-danger)]">{{ errorMessage }}</p>
+      <p v-if="successMessage" class="text-sm text-[var(--el-color-success)]">
+        {{ successMessage }}
+      </p>
+      <p v-else-if="errorMessage" class="text-sm text-[var(--el-color-danger)]">
+        {{ errorMessage }}
+      </p>
       <p v-else class="text-sm text-[var(--el-text-color-secondary)]">
         先完成主角色录入即可进入下一步，关系网与复杂阵营联动本轮不展开。
       </p>
